@@ -1,0 +1,375 @@
+---
+interface Props {
+  lang: 'vi' | 'en';
+}
+
+const { lang } = Astro.props;
+const isVi = lang === 'vi';
+
+const t = isVi
+  ? {
+      btnText: 'Tìm kiếm',
+      placeholder: 'Nhập tên máy, mã lỗi, phụ kiện, mã hàng (ví dụ: Beiren, 600 m/min, BST, dao gạt)...',
+      all: 'Tất cả',
+      docs: 'Bài viết',
+      machines: '20 Dòng máy',
+      accessories: 'Phụ kiện & Spare Parts',
+      empty: 'Không tìm thấy bài viết, dòng máy hay phụ kiện phù hợp.',
+      hint: 'Nhấn Esc để đóng · Ctrl+K để mở nhanh',
+      closeLabel: 'Đóng tìm kiếm',
+    }
+  : {
+      btnText: 'Search',
+      placeholder: 'Search machine model, specs, defects, or spare part (e.g. BOBST, Beiren, BST, blade)...',
+      all: 'All',
+      docs: 'Guides',
+      machines: '20 Presses',
+      accessories: 'Accessories & Spares',
+      empty: 'No matching articles, machines, or spare parts found.',
+      hint: 'Press Esc to close · Ctrl+K to open',
+      closeLabel: 'Close search',
+    };
+---
+
+<button
+  type="button"
+  class="search-trigger"
+  data-search-open
+  aria-label={t.btnText}
+>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20L16.2 16.2" stroke-linecap="round" />
+  </svg>
+  <span class="search-trigger-label">{t.btnText}</span>
+  <kbd class="search-kbd">Ctrl K</kbd>
+</button>
+
+<dialog class="search-dialog" data-search-dialog aria-label={t.btnText}>
+  <div class="search-modal">
+    <div class="search-input-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20L16.2 16.2" stroke-linecap="round" />
+      </svg>
+      <input
+        type="search"
+        class="search-field"
+        placeholder={t.placeholder}
+        data-global-search-input
+        autocomplete="off"
+      />
+      <button type="button" class="search-close" data-search-close aria-label={t.closeLabel}>
+        Esc
+      </button>
+    </div>
+
+    <div class="search-kinds" role="tablist" aria-label={t.all}>
+      <button type="button" class="kind-pill is-active" data-kind="all">{t.all}</button>
+      <button type="button" class="kind-pill" data-kind="doc">{t.docs}</button>
+      <button type="button" class="kind-pill" data-kind="machine">{t.machines}</button>
+      <button type="button" class="kind-pill" data-kind="accessory">{t.accessories}</button>
+    </div>
+
+    <div class="search-results" data-search-results></div>
+
+    <div class="search-footer">
+      <span>{t.hint}</span>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+  }
+
+  .search-trigger:hover {
+    border-color: var(--border-strong);
+    color: var(--accent-blue);
+    background: #ffffff;
+  }
+
+  .search-kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid var(--border-glass);
+    color: var(--text-muted);
+  }
+
+  .search-dialog {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 72px auto auto;
+    width: min(740px, calc(100vw - 24px));
+    max-height: calc(100vh - 104px);
+    overflow: visible;
+  }
+
+  .search-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(4px);
+  }
+
+  .search-modal {
+    background: #ffffff;
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    max-height: calc(100vh - 104px);
+    overflow: hidden;
+  }
+
+  .search-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .search-field {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: transparent;
+  }
+
+  .search-close {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .search-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .kind-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: #ffffff;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .kind-pill.is-active {
+    background: #eff6ff;
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+
+  .search-results {
+    padding: 12px;
+    overflow-y: auto;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+
+  .search-results :global(.search-item) {
+    display: grid;
+    gap: 3px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: background-color 0.14s var(--ease-out), border-color 0.14s var(--ease-out);
+  }
+
+  .search-results :global(.search-item:hover),
+  .search-results :global(.search-item:focus-visible) {
+    background: #eff6ff;
+    border-color: rgba(37, 99, 235, 0.25);
+    outline: none;
+  }
+
+  .search-results :global(.search-item-cat) {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  .search-results :global(.search-item-title) {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+  }
+
+  .search-results :global(.search-item-sub) {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .search-results :global(.search-empty) {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .search-footer {
+    padding: 10px 18px;
+    border-top: 1px solid var(--border-glass);
+    background: #f8fafc;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .search-kbd,
+    .search-trigger-label {
+      display: none;
+    }
+
+    .search-trigger {
+      width: 38px;
+      min-height: 38px;
+      padding: 0;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script define:vars={{ lang, emptyMsg: t.empty }}>
+  const openBtns = document.querySelectorAll('[data-search-open]');
+  const dialog = document.querySelector('[data-search-dialog]');
+  const closeBtn = document.querySelector('[data-search-close]');
+  const input = document.querySelector('[data-global-search-input]');
+  const resultsEl = document.querySelector('[data-search-results]');
+  const kindBtns = document.querySelectorAll('.kind-pill');
+
+  let indexCache = null;
+  let activeKind = 'all';
+
+  const loadIndex = async () => {
+    if (indexCache) return indexCache;
+    try {
+      const res = await fetch('/search-index.json');
+      const data = await res.json();
+      indexCache = data.filter((item) => item.lang === lang);
+      return indexCache;
+    } catch {
+      return [];
+    }
+  };
+
+  const escapeHtml = (str) =>
+    str
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
+  const renderResults = async () => {
+    if (!resultsEl) return;
+    const entries = await loadIndex();
+    const q = (input?.value || '').trim().toLowerCase();
+
+    const filtered = entries.filter((entry) => {
+      const kindMatch =
+        activeKind === 'all' ||
+        entry.kind === activeKind ||
+        (activeKind === 'accessory' && entry.kind === 'spare-part');
+      const textMatch = !q || entry.keywords.includes(q);
+      return kindMatch && textMatch;
+    });
+
+    const top = filtered.slice(0, 24);
+    if (top.length === 0) {
+      resultsEl.innerHTML = `<div class="search-empty">${escapeHtml(emptyMsg)}</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = top
+      .map(
+        (item) => `
+      <a class="search-item" href="${escapeHtml(item.url)}">
+        <span class="search-item-cat">${escapeHtml(item.category)}</span>
+        <span class="search-item-title">${escapeHtml(item.title)}</span>
+        <span class="search-item-sub">${escapeHtml(item.subtitle)}</span>
+      </a>`
+      )
+      .join('');
+  };
+
+  const openModal = async () => {
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    await renderResults();
+    setTimeout(() => input?.focus(), 30);
+  };
+
+  openBtns.forEach((btn) => btn.addEventListener('click', openModal));
+  closeBtn?.addEventListener('click', () => dialog?.close());
+
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  input?.addEventListener('input', renderResults);
+
+  kindBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeKind = btn.getAttribute('data-kind') || 'all';
+      kindBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderResults();
+    });
+  });
+
+  resultsEl?.addEventListener('click', (e) => {
+    if (e.target.closest('.search-item')) {
+      dialog?.close();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openModal();
+    } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')) {
+      e.preventDefault();
+      openModal();
+    }
+  });
+</script>

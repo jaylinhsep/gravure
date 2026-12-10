@@ -1,0 +1,184 @@
+---
+title: "Gravure Viscosity & Ink Flow Troubleshooting Guide (Norcross NVC — 28 Defects)"
+description: "Complete 28-defect rotogravure troubleshooting manual from Norcross / Saint Clair Systems covering viscosity control, solvent balance, doctor blade wiping, and cylinder wear."
+lang: "en"
+slugKey: "viscosity-gravure-troubleshooting"
+order: 11
+section: "operation"
+keywords: "gravure troubleshooting guide, rotogravure ink viscosity defects, cell plugging, doctor blade streaking, dot skip, Norcross NVC eGuide"
+ogImage: "/images/manuals/nvc/ink-fountain-nozzle.webp"
+sourcePdf: "Norcross / Saint Clair Systems — Updated NVC Gravure Troubleshooting eGuide (20 pages)"
+searchTags:
+  - abrasion
+  - bleeding
+  - cell plugging
+  - color shift
+  - cylinder wear
+  - dot skip
+  - fisheyes
+  - foaming
+  - misting
+  - mottling
+  - pinholes
+  - scumming
+  - streaking
+  - trapping
+  - viscosity
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+
+Compiled by **Norcross & Saint Clair Systems**, this troubleshooting manual addresses the ink flow, viscosity stability, and mechanical root causes behind the **28 most common rotogravure printing defects**. Pair it with our [5-stage press SOP](/en/docs/operation/) and the visual macro library in the [EUROSAC 17-Defect Guide](/en/docs/eurosac-printing-defects/).
+
+<PdfFigure
+  src="/images/manuals/nvc/ink-fountain-nozzle.webp"
+  alt="Rotogravure ink applicator nozzle and recirculating blue ink fountain"
+  title="Gravure Ink Flow & Viscosity Stabilization (Norcross / Saint Clair Systems)"
+  caption="Maintaining consistent ink viscosity and temperature at the applicator prevents cell plugging, dot skip, and tonal drift at production speeds."
+/>
+
+## Part 1: Viscosity, Color Control & Ink Surface Defects (1–14)
+
+### 1. Abrasion
+* **Problem:** Intermittent, non-uniform marks on printed image; premature roller wear.
+* **Cause:** (1) Ink pigment not correctly ground; (2) Ink incorrect for job or incompatible with solvent; (3) Ink drying too slow; (4) Mixing incompatible inks.
+* **Solution:** Grind pigment to meet ink specifications; verify ink compatibility for job & solvent; check solvent compatibility; ensure unlike inks are never mixed together.
+
+### 2. Bleeding or Smearing
+* **Problem:** Color spreads into subsequently applied coating or adhesive.
+* **Cause:** (1) Improper pigment use; (2) Coating or adhesive re-wetting the printed ink; (3) Ink viscosity too high; (4) Incorrect solvent formulation.
+* **Solution:** Reformulate ink with ink supplier; reduce viscosity or deposited ink film thickness; switch to faster or slower drying solvents as required.
+
+### 3. Cell Plugging (Drying-In)
+* **Problem:** Weak, non-uniform dots; ink and coating residue fails to re-wet inside engraved cells.
+* **Cause:** Engraved cells plugged with paper fibers, dried ink, or coating particles.
+* **Solution:** Check paper/coating integrity; increase ink fountain temperature slightly and **ensure ink fountain temperature stays above the ambient dew point** to prevent moisture condensation; add retarder solvent during slow speeds.
+
+### 4. Color / Hue Shift
+* **Problem:** Register movement or press drift causes shade changes during a run.
+* **Cause:** (1) Improper cylinder cell configurations; (2) Register sensors misaligned; (3) Dryer too hot for the web; (4) Improper register; (5) Ink viscosity too high.
+* **Solution:** Confirm the correct cylinder is mounted; clean and align [BST / auto-register sensors](/en/accessories/#register-drive-electronics); reduce dryer heat for heat-sensitive films; correct register and bring ink viscosity to target.
+
+### 5. Color Too Strong
+* **Problem:** Printed color density is heavier/darker than approved standard.
+* **Cause:** (1) Cell volume too great; (2) Ink viscosity too high; (3) Incorrect cylinder etch or engraving; (4) Wrong substrate for job; (5) Ink pigmentation too strong.
+* **Solution:** Reduce cell volume or adjust viscosity to standard; confirm right cylinder and stock; add appropriate clear extender/varnish.
+
+### 6. Color Too Weak
+* **Problem:** Printed color falls short of optical density target.
+* **Cause:** (1) Worn gravure cylinder; (2) Ink viscosity too low; (3) Incorrect or plugged/dirty cylinder; (4) Impression roller durometer too hard; (5) Ink pigmentation too weak.
+* **Solution:** Inspect and re-etch/re-engrave cylinder; raise viscosity to target; thoroughly clean cylinder cells; verify [impression roller Shore A hardness](/en/accessories/#ink-pumps-pneumatics); add toner or reduce extender ratio.
+
+### 7. Color Variation
+* **Problem:** Inconsistent color reproduction across a roll or between runs.
+* **Cause:** (1) Lack of continuous viscosity measurement/control; (2) Inconsistent ink, solvent, or varnish flow; (3) Inconsistent setup procedures; (4) Mixing incompatible or aged inks; (5) Inadequate agitation.
+* **Solution:** Establish automatic or timed manual viscosity checks; calibrate [ink pumps & circulation flow](/en/accessories/#ink-pumps-pneumatics); enforce a pre-run checklist; mix pails thoroughly and keep batches uniform.
+
+### 8. Cylinder Wear
+* **Problem:** Premature abrasive wear and damage to the cylinder chrome plating.
+* **Cause:** (1) Inadequate chrome plating thickness/hardness; (2) Foreign particles deforming the doctor blade; (3) Irregular cylinder surface / TIR; (4) Parting shell separation; (5) Ink drying too fast; (6) Abrasive ink pigments.
+* **Solution:** Verify cylinder thickness, hardness, and ductility; filter and replace contaminated ink; polish, re-cut, or re-chrome cylinder; optimize solvent evaporation rate and pigment grind.
+
+### 9. Dot Skip
+* **Problem:** Random unprinted spots or missing engraved dots in solid or screened regions.
+* **Cause:** (1) Ink drying too fast; (2) Incorrect impression pressure to substrate; (3) Insufficient ink application onto cylinder; (4) Viscosity too high; (5) Inadequate pump flow.
+* **Solution:** Verify solvent/ink compatibility; recalibrate impression nip pressure; inspect fountain level, applicator, tote, and circulation pump rate; reduce viscosity to window.
+
+### 10. Excessive Ink Consumption
+* **Problem:** Fewer printed impressions achieved per volume of ink.
+* **Cause:** (1) Viscosity too high; (2) Ink strength overly concentrated; (3) Aged ink; (4) Excessive cell/anilox volume; (5) Metering/impression roll too soft; (6) Ink losses at startup/shutdown.
+* **Solution:** Lower viscosity; add extender to match shade; verify ink batch age; adjust cell geometry and roller durometer; tighten make-ready and wash-up handling.
+
+### 11. Fisheyes
+* **Problem:** Print breaks up into isolated screen dots or circular voids.
+* **Cause:** (1) Ink drying too fast; (2) Incompatible additive or silicone contamination; (3) Improper mixing.
+* **Solution:** Re-balance solvent/ink ratio; verify additives with ink tech; agitate thoroughly.
+
+### 12. Float / Film on Ink
+* **Problem:** Ink shows surface skinning, pigment separation, or contamination.
+* **Cause:** (1) Old or contaminated ink; (2) Incompatible additive; (3) Poor agitation.
+* **Solution:** Inspect chemistry in ink lab and replace with fresh supply; audit additives; maintain constant agitation.
+
+### 13. Foaming
+* **Problem:** Foam builds up in ink pail, pump, or fountain, causing ink starvation and false viscosity readings.
+* **Cause:** (1) Air leaks on suction hoses/seals; (2) Fountain level too low; (3) Return line drop too long; (4) Viscosity too high trapping air; (5) Wrong ink formulation; (6) Detergent residue from cleanup.
+* **Solution:** Check pump seals and suction fittings; maintain proper fountain level; submerge and shorten return hose; adjust viscosity so entrained air escapes; enforce thorough rinsing after cleanup. *(See [EUROSAC Item 3 visual sample](/en/docs/eurosac-printing-defects/#3-foaming)).*
+
+### 14. Gloss Too High or Low
+* **Problem:** Printed specular gloss misses target specification.
+* **Cause:** Incorrect viscosity (too low lowers gloss), incorrect gloss/matte extender balance, or poor mixing.
+* **Solution:** Adjust viscosity to spec; modify pigmented or clear extender balance; agitate pail thoroughly.
+
+---
+
+## Part 2: Drying, Surface, Static & Doctoring Defects (15–28)
+
+### 15. Ink Drying Too Fast
+* **Problem:** Ink skins in cells before nip transfer.
+* **Cause:** Wrong ink/solvent ratio; moisture pickup; uncovered ink fountain; mixing unlike inks; poor agitation; dirty plate/rollers.
+* **Solution:** Switch to slower solvent; keep fountain shields closed; verify ink/solvent compatibility and thorough cleaning prior to startup.
+
+### 16. Ink Drying Too Slow
+* **Problem:** Color bleed, ink pick-off, or blocking on rewind roll.
+* **Cause:** Slow solvent blend; excess moisture; insufficient dryer heat/airflow; mixing incompatible inks; high viscosity.
+* **Solution:** Check solvent speed; inspect dryer output following the [Three Ts drying rule (Time, Temperature, Turbulence)](/en/docs/gravure-engineering-textbook/#gravure-drying-system-the-three-ts); bring viscosity back to target.
+
+### 17. Ink Settling
+* **Problem:** Pigment drops out of suspension in pail or tray.
+* **Cause:** Incorrect solvent compatibility; weak mixer speed/direction; low circulation pump velocity; old ink; improper setup.
+* **Solution:** Check solvent compatibility, mixer direction/RPM, and loop flow rate; replace expired ink batches.
+
+### 18. Misting or Cobwebs
+* **Problem:** Filmy or web-like ink threads accumulating on doctor blade, impression roller, and frame.
+* **Cause:** Wrong solvent balance; faulty ink applicator; air drafts hitting the nip; viscosity too high; cylinder overheated by dryer; improper setup.
+* **Solution:** Check solvent compatibility; repair applicator; baffle dryer air drafts away from the printing nip; lower viscosity; prevent dryer heat from baking ink onto the cylinder.
+
+### 19. Mottling / Puddling
+* **Problem:** Uneven ink wet-out and blotchy solid appearance on the finished print.
+* **Cause:** Poor wetting; viscosity too low; coarse cylinder engraving pattern; mixed inks; excessive nip pressure; press speed too slow.
+* **Solution:** Adjust doctor blade angle and solvent blend; raise viscosity to standard; match engraving screen to substrate; reduce excessive impression pressure; run press at normal speed. *(See macro samples in [EUROSAC Mottling](/en/docs/eurosac-printing-defects/#11-lay--mottling)).*
+
+### 20. Offset / Set Off
+* **Problem:** Ink transfers onto back of web in rewind roll.
+* **Cause:** Undried ink; poor mixing; insufficient dryer heat/air; excessive rewind tension; old ink.
+* **Solution:** Use faster solvent blend; increase dryer temperature and air velocity; reduce rewind taper tension; verify fresh ink supply.
+
+### 21. Picking
+* **Problem:** Non-uniform ink lift-off leaving noticeable voids on the web.
+* **Cause:** Slow drying ink; low oven heat; high tack/viscosity; high impression pressure; excessive speed.
+* **Solution:** Speed up solvent evaporation; raise dryer output; lower viscosity; balance nip pressure and press speed.
+
+### 22. Pinholes
+* **Problem:** Tiny unprinted pinholes scattered across solid printed areas.
+* **Cause:** Poorly soluble ink; rough or pitted substrate; mismatched ink/solvent; missing or decayed surface corona treatment.
+* **Solution:** Adjust solvent ratio and viscosity; inspect stock and blade angle; verify film compatibility and dyne treatment level. *(See [EUROSAC Pinholing photos](/en/docs/eurosac-printing-defects/#6-pinholing)).*
+
+### 23. Screening
+* **Problem:** Printed tone breaks apart showing coarse screen texture instead of smooth laydown.
+* **Cause:** Viscosity too high; ink drying too fast; blade wipe angle too steep/sharp.
+* **Solution:** Reduce viscosity to standard; balance ink/solvent blend; adjust doctor blade counter angle.
+
+### 24. Scumming
+* **Problem:** Faint haze of ink toning onto non-image areas of the web.
+* **Cause:** Porous cylinder chrome; insufficient doctor blade wipe; poorly mixed/soluble ink; unground pigments.
+* **Solution:** Re-polish or re-chrome cylinder; adjust blade pressure/angle or install a new [doctor blade](/en/accessories/#doctor-blades); verify agitation and pigment dispersion.
+
+### 25. Skipping
+* **Problem:** Localized cell transfer failure leaving speckles and bare spots.
+* **Cause:** Porous chrome; high viscosity; overly fast drying; incorrect ink formula.
+* **Solution:** Inspect screen/chrome condition; adjust viscosity; lower fountain temperature and tune solvent evaporation; reformulate if needed.
+
+### 26. Static
+* **Problem:** Hair-like ink whiskers or fuzz radiating from printed text and solids.
+* **Cause:** Ink contamination; low ambient humidity; viscosity too low; incompatible solvent; press dust/debris.
+* **Solution:** Filter ink; operate press-room humidifiers/misting; add fresh virgin ink; verify ink/solvent pairing and housekeeping. *(Compare with [AGPC Whiskers magnification](/en/docs/gravure-engineering-textbook/#electrostatic-whiskers--snowflaking)).*
+
+### 27. Streaking / Lines / Railroads
+* **Problem:** Continuous or intermittent longitudinal lines along the print direction.
+* **Cause:** Scored cylinder surface; dried ink or foreign particle trapped under a nicked doctor blade; flaking chrome; incompatible inks causing precipitation.
+* **Solution:** Inspect and polish cylinder surface; clean holder and replace doctor blade; check chrome integrity; never mix incompatible ink systems. *(See [Scoring / Streaking macro photos](/en/docs/eurosac-printing-defects/#16-scoring--streaking)).*
+
+### 28. Trapping
+* **Problem:** Second-down ink fails to wet cleanly over first-down ink.
+* **Cause:** Viscosity too high; base ink not dried before next station; base film re-softened by acetate solvent; wrong wax/silicone/slip levels.
+* **Solution:** Adjust viscosity; boost inter-color dryer air velocity; balance **acetate / alcohol** solvent ratio; adjust extender or fresh ink; review wax/slip formulation with ink vendor.

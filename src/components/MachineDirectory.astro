@@ -1,0 +1,381 @@
+---
+import models from '../data/machines/models.json';
+
+interface Props {
+  lang: 'vi' | 'en';
+}
+
+const { lang } = Astro.props;
+const isVi = lang === 'vi';
+
+const groups = [
+  {
+    id: 'eu',
+    title: isVi ? 'Nhóm 1: Máy in ống đồng Châu Âu (9 dòng máy)' : 'Group 1: European Tier-1 Rotogravure Presses (9 Models)',
+    desc: isVi
+      ? 'Các dây chuyền tốc độ cao 350–600 m/min từ Ý, Đức và Tây Ban Nha (BOBST, W&H, Uteco, Comexi, Cerutti).'
+      : 'High-speed 350–600 m/min packaging lines engineered in Italy, Germany, and Spain.',
+  },
+  {
+    id: 'jp-kr',
+    title: isVi ? 'Nhóm 2: Máy in ống đồng Nhật Bản & Hàn Quốc (2 dòng máy)' : 'Group 2: Japan & South Korea Precision Presses (2 Models)',
+    desc: isVi
+      ? 'Nổi bật về độ chính xác lực căng cho màng mỏng, thay trục công thái học và ứng dụng kỹ thuật cao.'
+      : 'Engineered for ultra-thin film tension precision, ergonomic cylinder handling, and R2R coating.',
+  },
+  {
+    id: 'tw-in',
+    title: isVi ? 'Nhóm 3: Máy in ống đồng Đài Loan & Ấn Độ (4 dòng máy)' : 'Group 3: Taiwan & India High-Value Presses (4 Models)',
+    desc: isVi
+      ? 'Rất phổ biến tại các xưởng bao bì Đông Nam Á với dải tốc độ 250–450 m/min và truyền động ELS.'
+      : 'Widely deployed across Asian flexible packaging plants from 250 to 450 m/min.',
+  },
+  {
+    id: 'cn',
+    title: isVi ? 'Nhóm 4: Máy in ống đồng Trung Quốc (5 dòng máy)' : 'Group 4: Chinese High-Adoption Presses (5 Models)',
+    desc: isVi
+      ? 'Các model trục điện tử ELS và trục cơ MLS có mặt rộng rãi nhất tại Việt Nam (Shaanxi Beiren, Songde, Fangbang, Kete).'
+      : 'High-adoption ELS and MLS models widely operated in Vietnam and regional converting plants.',
+  },
+];
+
+const t = isVi
+  ? {
+      all: 'Tất cả 20 dòng máy',
+      filterPlaceholder: 'Lọc theo tên máy, hãng, tốc độ, khổ màng...',
+      speed: 'Tốc độ',
+      width: 'Khổ màng',
+      drive: 'Truyền động',
+      readGuide: 'Xem tài liệu & Spare Parts →',
+    }
+  : {
+      all: 'All 20 models',
+      filterPlaceholder: 'Filter by model, brand, speed, web width...',
+      speed: 'Max speed',
+      width: 'Web width',
+      drive: 'Drive',
+      readGuide: 'Open manual & spares →',
+    };
+
+const dirId = `machine-dir-${lang}`;
+---
+
+<div class="mdir-root" id={dirId}>
+  <div class="mdir-controls glass-panel">
+    <div class="mdir-tabs" role="tablist" aria-label={t.all}>
+      <button type="button" role="tab" class="mdir-tab is-active" aria-selected="true" data-mgroup="all">
+        {t.all}
+      </button>
+      {groups.map((g) => (
+        <button type="button" role="tab" class="mdir-tab" aria-selected="false" data-mgroup={g.id}>
+          {g.title.split(':')[0]}
+        </button>
+      ))}
+    </div>
+
+    <input
+      type="search"
+      class="mdir-search"
+      placeholder={t.filterPlaceholder}
+      data-mdir-search
+    />
+  </div>
+
+  <div class="mdir-groups">
+    {groups.map((group) => {
+      const groupModels = models.filter((m) => m.group === group.id);
+      return (
+        <section class="mdir-section" data-msection={group.id}>
+          <div class="mdir-sec-head">
+            <h2>{group.title}</h2>
+            <p>{group.desc}</p>
+          </div>
+
+          <div class="mdir-grid">
+            {groupModels.map((m) => {
+              const searchBlob = `${m.brand} ${m.model} ${m.origin[lang]} ${m.maxSpeed} ${m.webWidth} ${m.driveType} ${m.summary[lang]}`.toLowerCase();
+              return (
+                <a
+                  class="mdir-card"
+                  href={`/${lang}/docs/machines/${m.group}/${m.id}/`}
+                  data-mcard
+                  data-mcard-group={m.group}
+                  data-msearch={searchBlob}
+                >
+                  <div class="mdir-thumb">
+                    <img
+                      src={m.image}
+                      alt={`${m.brand} ${m.model}`}
+                      width="720"
+                      height="540"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+
+                  <div class="mdir-card-head">
+                    <span class="mdir-brand">{m.brand} · {m.origin[lang]}</span>
+                    <h3>{m.model}</h3>
+                  </div>
+
+                  <p class="mdir-summary">{m.summary[lang]}</p>
+
+                  <dl class="mdir-specs">
+                    <div>
+                      <dt>{t.speed}</dt>
+                      <dd>{m.maxSpeed}</dd>
+                    </div>
+                    <div>
+                      <dt>{t.width}</dt>
+                      <dd>{m.webWidth}</dd>
+                    </div>
+                    <div>
+                      <dt>{t.drive}</dt>
+                      <dd>{m.driveType}</dd>
+                    </div>
+                  </dl>
+
+                  <span class="mdir-link">{t.readGuide}</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .mdir-root {
+    display: grid;
+    gap: 28px;
+  }
+
+  .mdir-controls {
+    padding: 16px 20px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .mdir-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mdir-tab {
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+  }
+
+  .mdir-tab.is-active {
+    background: #eff6ff;
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+
+  .mdir-search {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+    background: #ffffff;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .mdir-search:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+  }
+
+  .mdir-groups {
+    display: grid;
+    gap: 40px;
+  }
+
+  .mdir-section[hidden] {
+    display: none;
+  }
+
+  .mdir-sec-head {
+    margin-bottom: 16px;
+  }
+
+  .mdir-sec-head h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .mdir-sec-head p {
+    color: var(--text-secondary);
+    font-size: var(--text-body);
+  }
+
+  .mdir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 16px;
+  }
+
+  .mdir-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.18s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+  }
+
+  .mdir-card[hidden] {
+    display: none;
+  }
+
+  .mdir-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.1);
+  }
+
+  .mdir-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    overflow: hidden;
+  }
+
+  .mdir-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .mdir-card:hover .mdir-thumb img {
+    transform: scale(1.02);
+  }
+
+  .mdir-brand {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    margin-bottom: 4px;
+  }
+
+  .mdir-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .mdir-summary {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .mdir-specs {
+    display: grid;
+    gap: 6px;
+    padding-block: 10px;
+    border-top: 1px solid var(--border-glass);
+    border-bottom: 1px solid var(--border-glass);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mdir-specs div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mdir-specs dt {
+    color: var(--text-muted);
+  }
+
+  .mdir-specs dd {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .mdir-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+</style>
+
+<script define:vars={{ dirId }}>
+  const root = document.getElementById(dirId);
+  if (root) {
+    const tabs = root.querySelectorAll('[data-mgroup]');
+    const input = root.querySelector('[data-mdir-search]');
+    const sections = root.querySelectorAll('[data-msection]');
+
+    let activeGroup = 'all';
+    let term = '';
+
+    const update = () => {
+      sections.forEach((sec) => {
+        const gId = sec.getAttribute('data-msection');
+        const gMatch = activeGroup === 'all' || activeGroup === gId;
+        let visibleCards = 0;
+
+        sec.querySelectorAll('[data-mcard]').forEach((card) => {
+          const text = card.getAttribute('data-msearch') || '';
+          const show = gMatch && (!term || text.includes(term));
+          card.hidden = !show;
+          if (show) visibleCards += 1;
+        });
+
+        sec.hidden = visibleCards === 0;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeGroup = tab.getAttribute('data-mgroup') || 'all';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        update();
+      });
+    });
+
+    input?.addEventListener('input', () => {
+      term = input.value.trim().toLowerCase();
+      update();
+    });
+  }
+</script>

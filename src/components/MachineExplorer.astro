@@ -1,0 +1,643 @@
+---
+import { getCollection } from 'astro:content';
+import DiagramArtwork from './DiagramArtwork.astro';
+
+interface Props {
+  lang: 'vi' | 'en';
+  initialKey?: 'press-line' | 'printing-unit' | 'cylinder-structure';
+  singleMode?: boolean;
+}
+
+const { lang, initialKey = 'press-line', singleMode = false } = Astro.props;
+const allDiagrams = await getCollection('diagrams');
+
+const localeDiagrams = allDiagrams
+  .filter((d) => d.data.lang === lang)
+  .sort((a, b) => {
+    const order = ['press-line', 'printing-unit', 'cylinder-structure'];
+    return order.indexOf(a.data.diagramKey) - order.indexOf(b.data.diagramKey);
+  });
+
+const visibleDiagrams = singleMode
+  ? localeDiagrams.filter((d) => d.data.diagramKey === initialKey)
+  : localeDiagrams;
+
+const activeDiagram = visibleDiagrams[0] ?? localeDiagrams[0];
+const explorerId = `explorer-${lang}-${initialKey}-${singleMode ? 'single' : 'full'}`;
+
+const labels = lang === 'vi'
+  ? {
+      partList: 'Cụm linh kiện & bộ phận',
+      specs: 'Thông số chuẩn',
+      maintenance: 'Kiểm tra & bảo trì',
+      defects: 'Lỗi thường gặp',
+      pickerBtn: 'Lấy tọa độ (x, y)',
+      pickerHint: 'Chế độ lấy tọa độ bật: click lên sơ đồ để sao chép JSON',
+      copied: 'Đã sao chép tọa độ',
+    }
+  : {
+      partList: 'Components & Assemblies',
+      specs: 'Standard parameters',
+      maintenance: 'Inspection & maintenance',
+      defects: 'Common defects',
+      pickerBtn: 'Pick (x, y)',
+      pickerHint: 'Coordinate picker active: click anywhere on diagram to copy JSON',
+      copied: 'Copied coordinates',
+    };
+---
+
+<section class="explorer-shell glass-panel" id={explorerId} data-explorer>
+  <div class="explorer-toolbar">
+    {!singleMode && visibleDiagrams.length > 1 ? (
+      <div class="diagram-tabs" role="tablist" aria-label={lang === 'vi' ? 'Chọn góc nhìn mô hình' : 'Select diagram view'}>
+        {visibleDiagrams.map((diag, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class={`diagram-tab ${idx === 0 ? 'is-active' : ''}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-tab-target={diag.data.diagramKey}
+          >
+            {diag.data.title}
+          </button>
+        ))}
+      </div>
+    ) : (
+      <div class="diagram-single-title">{activeDiagram?.data.title}</div>
+    )}
+
+    <button type="button" class="picker-toggle" data-picker-toggle aria-pressed="false">
+      {labels.pickerBtn}
+    </button>
+  </div>
+
+  <div class="picker-banner" data-picker-banner hidden>
+    <span data-picker-status>{labels.pickerHint}</span>
+  </div>
+
+  {visibleDiagrams.map((diag, diagIdx) => {
+    const firstPart = diag.data.parts[0];
+    return (
+      <div
+        class={`explorer-stage ${diagIdx === 0 ? 'is-visible' : ''}`}
+        data-stage={diag.data.diagramKey}
+        hidden={diagIdx !== 0}
+      >
+        <div class="stage-canvas-col">
+          <div class="stage-canvas" data-canvas>
+            <DiagramArtwork diagramKey={diag.data.diagramKey} />
+
+            {diag.data.parts.map((part, partIdx) => (
+              <button
+                type="button"
+                class={`hotspot-pin ${partIdx === 0 ? 'is-active' : ''}`}
+                style={`left: ${part.x}%; top: ${part.y}%;`}
+                data-part-id={part.id}
+                aria-label={`${part.code}: ${part.name}`}
+                aria-pressed={partIdx === 0 ? 'true' : 'false'}
+              >
+                <span class="hotspot-num">{partIdx + 1}</span>
+              </button>
+            ))}
+          </div>
+          <p class="stage-subtitle">{diag.data.subtitle}</p>
+        </div>
+
+        <div class="stage-info-col">
+          <div class="part-list-label">{labels.partList}</div>
+          <div class="part-list" role="listbox" aria-label={labels.partList}>
+            {diag.data.parts.map((part, partIdx) => (
+              <button
+                type="button"
+                class={`part-row ${partIdx === 0 ? 'is-active' : ''}`}
+                data-part-select={part.id}
+                aria-selected={partIdx === 0 ? 'true' : 'false'}
+              >
+                <span class="part-index">{partIdx + 1}</span>
+                <span class="part-row-text">
+                  <strong>{part.name}</strong>
+                  <span>{part.zone}</span>
+                </span>
+                <span class="part-code">{part.code}</span>
+              </button>
+            ))}
+          </div>
+
+          {diag.data.parts.map((part, partIdx) => (
+            <div
+              class={`part-detail ${partIdx === 0 ? 'is-active' : ''}`}
+              data-part-detail={part.id}
+              hidden={partIdx !== 0}
+            >
+              <div class="detail-head">
+                <h3>{part.name}</h3>
+                <span class="detail-code">{part.code}</span>
+              </div>
+              <p class="detail-summary">{part.summary}</p>
+
+              <dl class="detail-specs">
+                {part.specs.map((sp) => (
+                  <div class="spec-row">
+                    <dt>{sp.label}</dt>
+                    <dd>{sp.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div class="detail-notes">
+                <div>
+                  <strong>{labels.maintenance}:</strong> {part.maintenance}
+                </div>
+                <div>
+                  <strong>{labels.defects}:</strong> {part.defects}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  })}
+</section>
+
+<style>
+  .explorer-shell {
+    padding: 20px;
+    display: grid;
+    gap: 18px;
+  }
+
+  .explorer-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .diagram-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .diagram-tab {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+  }
+
+  .diagram-tab:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .diagram-tab.is-active {
+    background: #eff6ff;
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+
+  .diagram-single-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .picker-toggle {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+  }
+
+  .picker-toggle[aria-pressed='true'] {
+    border-color: var(--accent-blue);
+    background: #eff6ff;
+    color: var(--accent-blue);
+  }
+
+  .picker-banner {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    color: var(--accent-blue);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .explorer-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .explorer-stage[hidden] {
+    display: none;
+  }
+
+  .stage-canvas-col {
+    display: grid;
+    gap: 10px;
+  }
+
+  .stage-canvas {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: #f8fbff;
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    overflow: hidden;
+  }
+
+  .stage-canvas.is-picking {
+    cursor: crosshair;
+  }
+
+  .stage-canvas :global(.diagram-svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .stage-canvas :global(.svg-part) {
+    transition: opacity 0.2s var(--ease-out), filter 0.2s var(--ease-out);
+  }
+
+  .stage-canvas :global(.svg-part.is-dimmed) {
+    opacity: 0.42;
+  }
+
+  .stage-canvas :global(.svg-part.is-highlighted) {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.35));
+  }
+
+  .hotspot-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 2px solid #1d4ed8;
+    background: #ffffff;
+    color: #1d4ed8;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    z-index: 4;
+    transition: transform 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+  }
+
+  .hotspot-pin:hover,
+  .hotspot-pin.is-active {
+    transform: translate(-50%, -50%) scale(1.18);
+    background: #1d4ed8;
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.24);
+    z-index: 6;
+  }
+
+  .hotspot-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #0f172a;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.16s var(--ease-out);
+  }
+
+  .hotspot-pin:hover .hotspot-tooltip,
+  .hotspot-pin:focus-visible .hotspot-tooltip {
+    opacity: 1;
+  }
+
+  .stage-subtitle {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .stage-info-col {
+    display: grid;
+    gap: 14px;
+  }
+
+  .part-list-label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .part-list {
+    display: grid;
+    gap: 6px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .part-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-inline-start: 3px solid transparent;
+    background: #f8fafc;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+  }
+
+  .part-row:hover {
+    background: #f1f5f9;
+  }
+
+  .part-row.is-active {
+    background: #eff6ff;
+    border-color: rgba(37, 99, 235, 0.28);
+    border-inline-start-color: var(--accent-blue);
+  }
+
+  .part-index {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background: #e2e8f0;
+    color: var(--text-primary);
+  }
+
+  .part-row.is-active .part-index {
+    background: var(--accent-blue);
+    color: #ffffff;
+  }
+
+  .part-row-text {
+    display: grid;
+    min-width: 0;
+  }
+
+  .part-row-text strong {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .part-row-text span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .part-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .part-detail {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: #f8fafc;
+    border: 1px solid var(--border-glass);
+    display: grid;
+    gap: 12px;
+  }
+
+  .part-detail[hidden] {
+    display: none;
+  }
+
+  .detail-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .detail-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .detail-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .detail-summary {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .detail-specs {
+    display: grid;
+    gap: 6px;
+    padding-block: 10px;
+    border-top: 1px solid var(--border-glass);
+    border-bottom: 1px solid var(--border-glass);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--text-sm);
+  }
+
+  .spec-row dt {
+    color: var(--text-muted);
+  }
+
+  .spec-row dd {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .detail-notes {
+    display: grid;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .detail-notes strong {
+    color: var(--text-primary);
+  }
+
+  :global(.docs-article) .explorer-stage {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 980px) {
+    .explorer-stage {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hotspot-pin {
+      width: 22px;
+      height: 22px;
+      border-width: 1.5px;
+      font-size: 0.6875rem;
+    }
+  }
+</style>
+
+<script define:vars={{ explorerId, copiedLabel: labels.copied }}>
+  const root = document.getElementById(explorerId);
+  if (root) {
+    const tabs = root.querySelectorAll('[data-tab-target]');
+    const stages = root.querySelectorAll('[data-stage]');
+    const pickerBtn = root.querySelector('[data-picker-toggle]');
+    const pickerBanner = root.querySelector('[data-picker-banner]');
+    const pickerStatus = root.querySelector('[data-picker-status]');
+    let pickMode = false;
+
+    const selectPart = (stage, partId) => {
+      stage.querySelectorAll('[data-part-id]').forEach((btn) => {
+        const match = btn.getAttribute('data-part-id') === partId;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', String(match));
+      });
+
+      stage.querySelectorAll('[data-part-select]').forEach((row) => {
+        const match = row.getAttribute('data-part-select') === partId;
+        row.classList.toggle('is-active', match);
+        row.setAttribute('aria-selected', String(match));
+      });
+
+      stage.querySelectorAll('[data-part-detail]').forEach((panel) => {
+        const match = panel.getAttribute('data-part-detail') === partId;
+        panel.classList.toggle('is-active', match);
+        panel.hidden = !match;
+      });
+
+      stage.querySelectorAll('.svg-part').forEach((g) => {
+        const match = g.getAttribute('data-part-target') === partId;
+        g.classList.toggle('is-highlighted', match);
+        g.classList.toggle('is-dimmed', !match);
+      });
+    };
+
+    stages.forEach((stage) => {
+      const firstPin = stage.querySelector('[data-part-id]');
+      if (firstPin) {
+        selectPart(stage, firstPin.getAttribute('data-part-id'));
+      }
+
+      stage.querySelectorAll('[data-part-id]').forEach((pin) => {
+        pin.addEventListener('click', (e) => {
+          if (pickMode) return;
+          e.stopPropagation();
+          selectPart(stage, pin.getAttribute('data-part-id'));
+        });
+      });
+
+      stage.querySelectorAll('[data-part-select]').forEach((row) => {
+        row.addEventListener('click', () => {
+          selectPart(stage, row.getAttribute('data-part-select'));
+        });
+      });
+
+      const canvas = stage.querySelector('[data-canvas]');
+      if (canvas) {
+        canvas.addEventListener('click', async (e) => {
+          if (!pickMode) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+          const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+          const payload = `"x": ${x}, "y": ${y}`;
+          try {
+            await navigator.clipboard.writeText(payload);
+          } catch {}
+          if (pickerStatus) {
+            pickerStatus.textContent = `${copiedLabel}: { ${payload} }`;
+          }
+        });
+      }
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-tab-target');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        stages.forEach((st) => {
+          const active = st.getAttribute('data-stage') === key;
+          st.classList.toggle('is-visible', active);
+          st.hidden = !active;
+        });
+      });
+    });
+
+    if (pickerBtn && pickerBanner) {
+      pickerBtn.addEventListener('click', () => {
+        pickMode = !pickMode;
+        pickerBtn.setAttribute('aria-pressed', String(pickMode));
+        pickerBanner.hidden = !pickMode;
+        root.querySelectorAll('[data-canvas]').forEach((c) => {
+          c.classList.toggle('is-picking', pickMode);
+        });
+      });
+    }
+  }
+</script>

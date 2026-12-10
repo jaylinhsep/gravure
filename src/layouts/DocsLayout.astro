@@ -1,0 +1,219 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SeoRelatedLinks from '../components/SeoRelatedLinks.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: 'vi' | 'en';
+  slugKey: string;
+  keywords?: string;
+  ogImage?: string;
+  sourcePdf?: string;
+}
+
+const { title, description, lang, slugKey, keywords, ogImage, sourcePdf } = Astro.props;
+const allDocs = await getCollection('docs');
+
+const localeDocs = allDocs
+  .filter((doc) => doc.data.lang === lang)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const otherLang = lang === 'vi' ? 'en' : 'vi';
+const siblingDoc = allDocs.find(
+  (doc) => doc.data.lang === otherLang && doc.data.slugKey === slugKey
+);
+
+const currentPath = `/${lang}/docs/${slugKey}/`;
+const alternateUrl = siblingDoc ? `/${otherLang}/docs/${siblingDoc.data.slugKey}/` : `/${otherLang}/`;
+
+const groups = [
+  {
+    key: 'general',
+    label: lang === 'vi' ? '1. Tài liệu kỹ thuật & Nguyên lý' : '1. Technical Manuals & Basics',
+  },
+  {
+    key: 'operation',
+    label: lang === 'vi' ? '2. Sửa lỗi & Khắc phục sự cố' : '2. Troubleshooting & Defects',
+  },
+  {
+    key: 'sig-specific',
+    label: lang === 'vi' ? '3. Đặc thù SIG V7' : '3. SIG V7 Specifics',
+  },
+  {
+    key: 'machines-eu',
+    label: lang === 'vi' ? '4. Máy Châu Âu (Tier-1)' : '4. European Presses',
+  },
+  {
+    key: 'machines-jp-kr',
+    label: lang === 'vi' ? '5. Máy Nhật Bản & Hàn Quốc' : '5. Japan & Korea Presses',
+  },
+  {
+    key: 'machines-tw-in',
+    label: lang === 'vi' ? '6. Máy Đài Loan & Ấn Độ' : '6. Taiwan & India Presses',
+  },
+  {
+    key: 'machines-cn',
+    label: lang === 'vi' ? '7. Máy Trung Quốc' : '7. Chinese Presses',
+  },
+];
+
+const currentDoc = localeDocs.find((d) => d.data.slugKey === slugKey);
+const currentGroup = groups.find((g) => g.key === currentDoc?.data.section);
+const isMachine = currentDoc?.data.section.startsWith('machines-') ?? false;
+
+const breadcrumbs = [
+  {
+    label: lang === 'vi' ? 'Tài liệu kỹ thuật máy in ống đồng' : 'Rotogravure Technical Docs',
+    href: `/${lang}/`,
+  },
+  ...(isMachine
+    ? [{ label: lang === 'vi' ? '20 Dòng máy' : '20 Press Models', href: `/${lang}/machines/` }]
+    : currentGroup
+      ? [{ label: currentGroup.label.replace(/^\d+\.\s*/, ''), href: `/${lang}/docs/fundamentals/` }]
+      : []),
+  { label: title },
+];
+
+const techArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  inLanguage: lang === 'vi' ? 'vi-VN' : 'en-US',
+  mainEntityOfPage: `https://gravuredocs.com${currentPath}`,
+  ...(ogImage ? { image: `https://gravuredocs.com${ogImage}` } : {}),
+  publisher: {
+    '@type': 'Organization',
+    name: 'GravureDocs',
+  },
+};
+---
+
+<BaseLayout
+  title={`${title} | GravureDocs`}
+  description={description}
+  lang={lang}
+  currentPath={currentPath}
+  alternateUrl={alternateUrl}
+  keywords={keywords}
+  ogImage={ogImage}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  jsonLd={techArticleSchema}
+>
+  <div class="container docs-layout">
+    <aside class="docs-sidebar" aria-label={lang === 'vi' ? 'Mục lục tài liệu' : 'Documentation navigation'}>
+      <div class="sidebar-tools">
+        <a class="sidebar-dir-link" href={`/${lang}/machines/`}>
+          {lang === 'vi' ? 'Thư viện so sánh 20 dòng máy →' : 'Compare all 20 press models →'}
+        </a>
+        <a class="sidebar-dir-link" href={`/${lang}/docs/operation/`}>
+          {lang === 'vi' ? 'Sửa lỗi trên máy in ống đồng →' : 'Rotogravure troubleshooting hub →'}
+        </a>
+      </div>
+
+      {groups.map((group) => {
+        const items = localeDocs.filter((doc) => doc.data.section === group.key);
+        if (items.length === 0) return null;
+        const containsCurrent = items.some((doc) => doc.data.slugKey === slugKey);
+        const isCore = !group.key.startsWith('machines-');
+        return (
+          <details class="docs-sidebar-group" open={containsCurrent || isCore}>
+            <summary class="docs-sidebar-label">{group.label} ({items.length})</summary>
+            <ul>
+              {items.map((doc) => {
+                const href = `/${lang}/docs/${doc.data.slugKey}/`;
+                return (
+                  <li>
+                    <a
+                      href={href}
+                      aria-current={doc.data.slugKey === slugKey ? 'page' : undefined}
+                    >
+                      {doc.data.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        );
+      })}
+    </aside>
+
+    <article class="docs-article">
+      <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+        {breadcrumbs.map((b, i) => (
+          <>
+            {i > 0 && <span class="crumb-sep" aria-hidden="true">/</span>}
+            {b.href ? (
+              <a href={b.href}>{b.label}</a>
+            ) : (
+              <span aria-current="page">{b.label}</span>
+            )}
+          </>
+        ))}
+      </nav>
+
+      <h1>{title}</h1>
+      <p class="docs-article-desc">{description}</p>
+
+      {sourcePdf && (
+        <div class="seo-source-badge">
+          <span>{lang === 'vi' ? 'Nguồn tài liệu gốc:' : 'Primary Technical Source:'}</span>
+          <strong>{sourcePdf}</strong>
+          <span>·</span>
+          <a href={alternateUrl}>
+            {lang === 'vi' ? 'Đọc bản tiếng Anh (EN) →' : 'Switch to Vietnamese (VI) →'}
+          </a>
+        </div>
+      )}
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <SeoRelatedLinks lang={lang} currentSlug={slugKey} />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .sidebar-tools {
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-glass);
+    display: grid;
+    gap: 6px;
+  }
+
+  .sidebar-dir-link {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  .docs-sidebar-group summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .docs-sidebar-group summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .docs-sidebar-group summary::after {
+    content: '+';
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .docs-sidebar-group[open] summary::after {
+    content: '−';
+  }
+</style>

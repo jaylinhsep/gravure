@@ -1,0 +1,39 @@
+---
+title: "Rotogravure Press Technical Manual: Fundamentals & 3-Layer Cylinder"
+description: "Rotogravure printing technical guide covering direct intaglio cell transfer, doctor blade doctoring, three-layer copper/chrome cylinder structure, and web path."
+lang: "en"
+slugKey: "fundamentals"
+order: 1
+section: "general"
+keywords: "rotogravure printing technical manual, gravure cylinder layers, doctor blade mechanics, impression roller"
+ogImage: "/images/manuals/agpc-gravure/two-colour-press.webp"
+---
+
+import MachineExplorer from '../../../components/MachineExplorer.astro';
+
+**Rotogravure printing** is a direct intaglio printing process engineered for long, high-speed runs on plastic films (BOPP, PET, PE, CPP) and PE-coated aseptic carton laminates. Every image and text element is engraved below the cylinder surface as millions of microscopic ink-carrying cells.
+
+## Ink transfer inside a printing unit
+
+Each colour station operates as a continuous transfer loop between four tightly aligned mechanical components. Select any hotspot on the diagram below to inspect tolerances and maintenance notes.
+
+<MachineExplorer lang="en" initialKey="printing-unit" singleMode={true} />
+
+1. **Cell flooding:** The engraved printing cylinder rotates directly inside an ink trough filled with low-viscosity ink, filling every cell pocket.
+2. **Doctor blade wiping:** A steel **doctor blade** wipes surplus ink off the non-printing surface, metering ink volume strictly by cell depth and area.
+3. **Nip transfer:** The rubber-covered **impression cylinder** presses the moving web against the engraved cylinder so ink transfers onto the substrate.
+4. **Inter-station drying:** The web climbs immediately through a hot-air drying hood to flash off solvents before reaching the next printing unit.
+
+## Three-layer rotogravure cylinder structure
+
+Print repeatability and blade life rely on precise plating and engraving across three layers:
+
+<MachineExplorer lang="en" initialKey="cylinder-structure" singleMode={true} />
+
+* **Steel core:** Dynamically balanced base cylinder designed for 150 to 300 m/min line speeds; stripped and re-plated at end of job life.
+* **Copper engraving layer:** Electroplated copper shell where a diamond-head stylus cuts a mirror image directly from digital prepress separations.
+* **Chrome plating:** Hard chrome surface applied after engraving to shield copper cell walls from continuous doctor-blade friction.
+
+<div class="callout">
+  <strong>Fine typography &amp; Further Reading:</strong> Because rotogravure reproduces every shape through discrete cells, positive line work below 0.2 mm requires high-precision laser engraving (such as HQH or Xtrem) to avoid serrated edges. Continue to the <a href="/en/docs/gravure-engineering-textbook/">AGPC Gravure Engineering Textbook</a>, <a href="/en/docs/hell-engraving-service/">HELL Engraving Head Guide</a>, and our <a href="/en/docs/operation/">Rotogravure Troubleshooting Hub</a>.
+</div>

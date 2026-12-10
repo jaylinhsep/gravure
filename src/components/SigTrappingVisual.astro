@@ -1,0 +1,139 @@
+---
+interface Props {
+  lang: 'vi' | 'en';
+}
+
+const { lang } = Astro.props;
+const isVi = lang === 'vi';
+---
+
+<div class="trap-card">
+  <div class="trap-head">
+    <strong>{isVi ? 'Bù tràn màu (Trapping / Spreading) chống hở mép trắng (Trang 32–33 PDF)' : 'Trapping & Spreading Examples Preventing White Flashes (PDF Pages 32–33)'}</strong>
+    <p>{isVi ? 'Do dung sai chồng màu giữa các trạm in đạt ± 0.25 mm, các mảng màu tiếp giáp cần được tràn lấn nhẹ khi chế bản.' : 'Because press register tolerance is ± 0.25 mm per colour, contacting colours require trapping overlaps.'}</p>
+  </div>
+
+  <div class="trap-grid">
+    <!-- Panel 1: Epsonproof vs White flash vs Trapped -->
+    <div class="trap-panel">
+      <h4>{isVi ? '1–3. Hiện tượng hở viền trắng & Xử lý Trapping' : '1–3. White Flash Risk & Trapping Solution'}</h4>
+      <svg viewBox="0 0 540 310" class="trap-svg" role="img" aria-label="Trapping comparison">
+        <!-- 1. Without trapping in proof -->
+        <rect x="16" y="12" width="508" height="84" rx="8" fill="#e0f2fe" stroke="#93c5fd" />
+        <rect x="30" y="24" width="18" height="18" rx="3" fill="#ec4899" />
+        <text x="39" y="37" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text>
+        <rect x="76" y="24" width="160" height="60" rx="10" fill="#ea580c" />
+        <text x="156" y="61" text-anchor="middle" fill="#1d4ed8" font-size="22" font-weight="800">Typo Juice</text>
+        <text x="256" y="48" fill="#0f172a" font-size="11" font-weight="700">{isVi ? 'Bản proof chưa trapping' : 'Epsonproof without trapping'}</text>
+        <text x="256" y="66" fill="#475569" font-size="10">{isVi ? 'Chưa thấy mép trắng trên bản in thử kỹ thuật số' : 'No white flashes visible on static proof'}</text>
+
+        <!-- 2. Register shift ±0.25 mm -> white flashes -->
+        <rect x="16" y="110" width="508" height="84" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+        <rect x="30" y="122" width="18" height="18" rx="3" fill="#ec4899" />
+        <text x="39" y="135" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text>
+        <rect x="76" y="122" width="160" height="60" rx="10" fill="#ea580c" />
+        <text x="156" y="159" text-anchor="middle" fill="#1d4ed8" font-size="22" font-weight="800" stroke="#ffffff" stroke-width="2" paint-order="stroke">Typo Juice</text>
+        <text x="256" y="146" fill="#991b1b" font-size="11" font-weight="700">{isVi ? 'Lệch ± 0.25 mm → Hở viền trắng' : '± 0.25 mm shift → White flashes'}</text>
+        <text x="256" y="164" fill="#475569" font-size="10">{isVi ? 'Màu nền và chữ bị tách khe hở khi chạy cuộn' : 'Gaps open up along colour edges on press'}</text>
+
+        <!-- 3. Trapped overlap -->
+        <rect x="16" y="198" width="508" height="96" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+        <rect x="30" y="210" width="18" height="18" rx="3" fill="#ec4899" />
+        <text x="39" y="223" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text>
+        <rect x="76" y="214" width="160" height="60" rx="10" fill="#ea580c" />
+        <text x="156" y="251" text-anchor="middle" fill="#1d4ed8" font-size="22" font-weight="800" stroke="#7c2d12" stroke-width="1.4" paint-order="stroke">Typo Juice</text>
+        <text x="256" y="238" fill="#065f46" font-size="11" font-weight="700">{isVi ? 'Đã Trapping → Che kín khe trắng' : 'With Trapping → Zero White Flashes'}</text>
+        <text x="256" y="256" fill="#475569" font-size="10">{isVi ? 'Chấp nhận viền chồng đậm mỏng thay vì hở trắng' : 'Controlled dark overlap avoids distracting flashes'}</text>
+      </svg>
+    </div>
+
+    <!-- Panel 2: Spreading, Pull-back, Negative text contour -->
+    <div class="trap-panel">
+      <h4>{isVi ? 'Kỹ thuật tràn màu, rút nét & Viền bảo vệ chữ âm bản' : 'Spreading, Pull-back & Negative Text Contour'}</h4>
+      <svg viewBox="0 0 540 310" class="trap-svg" role="img" aria-label="Spreading and negative text contour rules">
+        <!-- 1. Spreading bright green under darker -->
+        <rect x="16" y="12" width="508" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+        <rect x="30" y="24" width="18" height="18" rx="3" fill="#ec4899" />
+        <text x="39" y="37" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text>
+        <rect x="76" y="24" width="160" height="60" rx="10" fill="#84cc16" stroke="#1e3a8a" stroke-width="1.5" />
+        <text x="156" y="61" text-anchor="middle" fill="#1e3a8a" font-size="22" font-weight="800">Typo Juice</text>
+        <text x="256" y="48" fill="#0f172a" font-size="11" font-weight="700">{isVi ? 'Tràn màu sáng vào nền ảnh' : 'Spread lighter tone under darker edge'}</text>
+        <text x="256" y="66" fill="#475569" font-size="10">{isVi ? 'Màu xanh lá sáng tràn nhẹ vào vùng cam/nền' : 'Bright green spreads beneath adjacent picture'}</text>
+
+        <!-- 2. Pull back yellow inside red (100% M + 100% Y) -->
+        <rect x="16" y="110" width="508" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+        <rect x="30" y="122" width="18" height="18" rx="3" fill="#ec4899" />
+        <text x="39" y="135" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text>
+        <rect x="76" y="122" width="160" height="60" rx="10" fill="#ef4444" />
+        <text x="156" y="159" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" stroke="#ec4899" stroke-width="1.2" paint-order="stroke">Typo Juice</text>
+        <text x="256" y="146" fill="#0f172a" font-size="11" font-weight="700">{isVi ? 'Rút nhẹ màu sáng ở chữ âm 2 màu' : 'Pull back brighter ink on 2-colour text'}</text>
+        <text x="256" y="164" fill="#475569" font-size="10">{isVi ? 'Rút bớt Vàng (Y) để viền Magenta sắc nét' : 'Yellow pulled back so Magenta stays crisp'}</text>
+
+        <!-- 3. Dark supporting contour for small negative text -->
+        <rect x="16" y="208" width="508" height="88" rx="8" fill="#c2410c" />
+        <rect x="30" y="220" width="18" height="18" rx="3" fill="#ec4899" />
+        <text x="39" y="233" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text>
+        <text x="156" y="256" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800" stroke="#451a03" stroke-width="3" paint-order="stroke">dolor sit</text>
+        <text x="256" y="244" fill="#ffffff" font-size="11" font-weight="700">{isVi ? 'Viền tối đỡ chữ âm bản nhỏ' : 'Dark supporting contour on negative text'}</text>
+        <text x="256" y="264" fill="#fed7aa" font-size="10">{isVi ? 'Hạn chế chữ âm bản nhỏ trên nền đa sắc' : 'Avoid small negative text across 3+ inks'}</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .trap-card {
+    margin-block: 22px;
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .trap-head strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .trap-head p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .trap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .trap-panel {
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .trap-panel h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .trap-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+title: "Hướng dẫn trực quan Chế bản & Màu sắc (SIG Designing V7)"
+description: "Trọn bộ hình ảnh so sánh Đúng / Sai trực tiếp từ phần Designing (Trang 24–41 PDF SIG V7): Thứ tự màu, lệch tông sữa/ca cao, 5%–18%, Gradations, Trapping, Mã vạch và Test Proof 60%."
+lang: "vi"
+slugKey: "sig-designing"
+order: 5
+section: "sig-specific"
+keywords: "chế bản máy in ống đồng, hướng dẫn SIG V7, sửa lỗi lệch tông màu, trapping in ống đồng, tràn ô mực 60%"
+ogImage: "/images/sig-v7/gradations-rules.webp"
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+import SigTrappingVisual from '../../../components/SigTrappingVisual.astro';
+
+Phần này tổng hợp toàn bộ **hình ảnh hướng dẫn Đúng (`✓`) / Sai (`🚫`)** từ mục *Designing* trong tài liệu **SIG Artwork Manual V7**, giúp kỹ thuật viên chế bản và vận hành máy in ống đồng nhận diện ngay các lỗi dễ gặp trước khi khắc trục.
+
+## 1. Thứ tự màu & Quy tắc mực nhũ (Trang 24 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/colour-sequence-priorities.webp"
+  alt="Thứ tự màu in ống đồng SIG và quy tắc mực nhũ Vàng Bạc"
+  title="Ưu tiên thứ tự các trạm màu (M, C, Y, PMS, Black)"
+  caption="Sắp xếp màu từ sáng đến tối. Màu Đỏ/Magenta chạy trạm 1 làm màu mốc chồng màu; màu Đen hoặc tối nhất chạy trạm 5. Mực nhũ Vàng/Bạc chỉ in 100% fulltone (không tram hóa vì hạt sắc tố lớn gây sọc dao) và không đặt ở trạm 1."
+/>
+
+## 2. Lệch tông màu Xám / Nâu & Ngưỡng tràn ô mực (Trang 27–28 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/colour-drift-glasses.webp"
+  alt="Minh họa lệch màu ly sữa và ly ca cao khi in tách màu CMY"
+  title="Lệch tông màu Xám / Nâu (Colour Drift) trên nền sữa, sứ, ca cao"
+  caption="Nếu ghép màu xám hoặc nâu từ 3 màu CMY, sản phẩm giữa các lô rất dễ bị ngả xanh, ngả vàng hoặc ngả đỏ (🚫). Bắt buộc tách thành 1 màu đặc biệt (Spot/PMS) riêng để giữ sắc độ đồng nhất (✓)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/flooding-limit-drift.webp"
+  alt="Minh họa trôi tông màu ở ngưỡng tràn ô mực 55% đến 65%"
+  title="Trôi tông màu do chạm ngưỡng tràn ô mực (Flooding limit 55%–65%)"
+  caption="Các mảng màu nền hoặc logo pha nhiều lớp mực (như 37% C + 100% M + 26% K hoặc 60% M + 60% Y) khi rơi vào vùng tràn 55%–65% sẽ làm mực tràn khỏi miệng ô khắc và đổi tông ngay trong cùng một cuộn."
+/>
+
+## 3. Điểm tram đầu tiên (5%) & Ngưỡng ổn định (18%) (Trang 29 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/first-tone-5-18.webp"
+  alt="So sánh điểm tram 5 phần trăm và ngưỡng ổn định 18 phần trăm"
+  title="Ngưỡng 5% (First tone printed) và 18% (Minimum stable tone)"
+  caption="5% là điểm tram nhỏ nhất trục đồng truyền lên được nhưng không ổn định. Với các mảng nền hoặc chi tiết lớn (bầu trời, vân gỗ, nền nhiều màu), diện tích tram phải đạt từ 18% trở lên để mực truyền đều không bị loang lổ."
+/>
+
+## 4. Quy tắc chuyển sắc Gradations & Chống sọc (Trang 30 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/gradations-rules.webp"
+  alt="Hướng dẫn xử lý chuyển sắc Gradations trong in ống đồng SIG"
+  title="4 quy tắc vàng khi thiết kế chuyển sắc (Gradations)"
+  caption="1) Chuyển sắc 2 màu xanh: phải lót lớp màu sáng trải đều bên dưới toàn vùng (✓). 2) Chuyển 2 màu bổ túc (xanh dương–vàng): dễ bị xám xỉn ở giữa, cần chỉnh lại đường cong tram. 3) Chuyển song song 2 màu: dễ lộ viền lệch màu, tốt nhất in bằng 1 màu Spot (✓). 4) Chống sọc streaking (1–2): thiết kế chuyển sắc hơi chéo góc (3) để giảm sọc dọc chiều chạy in."
+/>
+
+## 5. Bù tràn màu (Trapping / Spreading) (Trang 32–33 PDF)
+
+<SigTrappingVisual lang="vi" />
+
+## 6. Vị trí đặt mã vạch EAN / UPC (Trang 34 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/barcode-orientation.webp"
+  alt="Hướng dẫn xoay hướng mã vạch song song chiều in"
+  title="Đặt mã vạch song song chiều in (✓) vs Vuông góc chiều in (🚫)"
+  caption="Mã vạch bắt buộc đặt song song với chiều chạy màng (vị trí 1 ✓) trên nền trắng hoàn toàn, màu đen/cyan/xanh đậm và giảm độ rộng thanh 30 µm. Tuyệt đối tránh đặt ngang chiều in (2 🚫) hoặc ở vùng đáy hẹp (3 🚫)."
+/>
+
+## 7. Tối ưu chi phí khắc trục khi sửa nội dung (Trang 39 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/save-money-cylinders.webp"
+  alt="Cách bố trí chữ một màu để tiết kiệm chi phí khắc trục"
+  title="Thiết kế chữ thành phần / dinh dưỡng bằng 1 màu để tiết kiệm trục"
+  caption="Khi sau này cần sửa bảng thành phần hoặc thông tin dinh dưỡng: nếu chữ chỉ in bằng 1 màu Đen trên nền sáng (✓), bạn chỉ phải khắc lại 1 trục in. Nếu dùng chữ 2 màu hoặc chữ âm bản trắng đục thủng nền nhiều màu (🚫), bạn phải khắc lại nhiều trục cùng lúc."
+/>
+
+## 8. Kiểm tra Test Proof 60% & Dấu kiểm soát màu (Trang 40–41 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/flooding-test-proof.webp"
+  alt="Góc tram chuẩn và kiểm tra tràn mực 60 phần trăm bằng kính soi tram"
+  title="Góc tram chuẩn & Kiểm tra mức tràn mực 60% bằng kính soi tram"
+  caption="Kiểm tra ô Test Proof mức 60% bằng kính lúp (linen tester): mực tràn nhẹ ở mép ô tạo bề mặt gần kín nhưng vẫn nhìn rõ các chấm trắng sắc nét ở tâm (trạng thái target state ✓), không bị bít đặc hoàn toàn (🚫)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/control-marks.webp"
+  alt="Kích thước dấu chồng màu 5.5 x 5.5 mm và dải thang xám"
+  title="Dấu chồng màu (Register Marks 5.5 x 5.5 mm) & Thang kiểm tra tram"
+  caption="Mỗi ô dấu có kích thước 5.5 x 5.5 mm, viền trắng 0.25 mm, nét khung 0.3 mm, sắp xếp theo số trạm màu (1 đến 6) ở góc trái đáy hộp, kết hợp dải thang tram (halftone wedge) dọc mép dán dọc."
+/>

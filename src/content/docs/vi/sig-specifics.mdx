@@ -1,0 +1,60 @@
+---
+title: "Đặc thù quy trình và tiêu chuẩn SIG V7"
+description: "Tổng hợp thông số kỹ thuật bắt buộc từ tài liệu Artwork Manual for Rotogravure Printing V7 (I-G-0146-en) dành cho bao bì carton tiệt trùng."
+lang: "vi"
+slugKey: "sig-specifics"
+order: 3
+section: "sig-specific"
+keywords: "tiêu chuẩn in ống đồng SIG V7, tài liệu kỹ thuật máy in ống đồng, chế bản in ống đồng, sai lệch đường hàn, dung sai chồng màu"
+ogImage: "/images/sig-v7/carton-structure.webp"
+---
+
+import MachineExplorer from '../../../components/MachineExplorer.astro';
+
+Khác với in màng nhựa dẻo thông thường, dây chuyền in ống đồng cho bao bì carton tiệt trùng **SIG** (các dòng **SIG Bloc** và **SIG Fit**) phải đáp ứng đồng thời chất lượng đồ họa, độ chính xác bế gấp, hàn siêu âm và tiệt trùng vô trùng bằng H<sub>2</sub>O<sub>2</sub>.
+
+<MachineExplorer lang="vi" initialKey="press-line" singleMode={true} />
+
+## Cấu trúc vật liệu carton và quy trình vô trùng
+
+* **5 lớp cấu tạo (từ trong ra ngoài):** Lớp PE trong cùng tiếp xúc thực phẩm, lớp màng nhôm siêu mỏng cản sáng/khí, lớp PE giữa kết dính, lớp giấy bìa cứng (**raw board**) tạo form hộp và lớp PE ngoài cùng là bề mặt nhận mực in ống đồng.
+* **Gia công sau in:** Sau khi in ống đồng trên lớp PE ngoài, cuộn bìa được bế tạo nếp gấp (**creasing & punching**), gấp và hàn đường dọc thành phôi hộp dẹt (**sleeve**) trước khi giao đến máy chiết rót của khách hàng.
+* **Chiết rót vô trùng 9 bước tại nhà máy:** Phôi được tách mở đáy, gia nhiệt khí nóng ép đáy lõm, đi vào vùng vô trùng tiệt trùng bằng H<sub>2</sub>O<sub>2</sub> rồi sấy khô bằng khí nóng vô trùng, rót sản phẩm 2 giai đoạn, **hàn kín đỉnh bằng sóng siêu âm** (có bơm hơi nước hoặc nitơ giảm khoảng trống) và gập tai hộp hoàn thiện. Xem sơ đồ tương tác từng bước tại trang [Quy trình vận hành, Chiết rót & Chế bản SIG V7](/vi/docs/sig-workflow/).
+
+## Thứ tự màu và quy tắc mực đặc biệt
+
+| Quy tắc | Yêu cầu kỹ thuật theo SIG V7 | Lý do sản xuất |
+| :--- | :--- | :--- |
+| **Thứ tự các trạm màu** | In màu Process (M, C, Y) trước, màu đặc biệt (PMS) ở giữa, màu Đen (hoặc màu tối nhất) luôn đặt ở **trạm số 5**. | Đảm bảo độ chồng mực chuẩn từ sáng đến tối, giữ sắc độ ổn định kể cả trên máy 6 màu. |
+| **Màu chuẩn chồng màu (Register)** | Nếu thiết kế có màu Magenta hoặc Đỏ, phải chạy ở **trạm số 1**. | Cung cấp dấu đọc quang học độ tương phản cao nhất cho toàn dây chuyền. |
+| **Tông xám và nâu** | Không nên ghép từ 3 màu CMY mà phải tách dùng **màu đặc biệt (Spot/PMS)**. | Tránh hiện tượng lệch tông sang xanh, vàng hoặc đỏ giữa các lô cuộn khác nhau. |
+| **Mực nhũ Vàng / Bạc** | Chỉ in **100% fulltone**, không tram hóa và **không đặt ở trạm số 1**. Dùng khắc cơ điện tử tram 54. | Hạt pigment kim loại quá lớn không lọt được vào ô tram nhỏ và sẽ gây sọc dao gạt. |
+| **Màu đen 100%** | Lót thêm 50% Cyan hoặc 50% màu nền khác dưới vùng đen 100%. | Tăng độ sâu, độ phủ kín của mảng đen lớn. |
+
+## Bảng giá trị chuẩn bắt buộc (Standard Values)
+
+Mọi thông số dưới đây trích trực tiếp từ bảng tiêu chuẩn in và chế bản **SIG V7**:
+
+| Thông số kỹ thuật | Giá trị tiêu chuẩn SIG V7 | Ghi chú áp dụng |
+| :--- | :--- | :--- |
+| **Dung sai chồng màu (Register)** | `± 0.25 mm` | Cần tính toán bù tràn nét (**trapping/spreading**) giữa các mảng màu tiếp giáp. |
+| **Điểm tram đầu tiên in được** | `5%` | Giá trị tông nhỏ nhất trục đồng truyền lên bìa; không ổn định cho mảng lớn. |
+| **Ngưỡng tông tối thiểu ổn định** | `18%` | Bắt buộc đạt ít nhất 18% cho mảng màu hoặc chi tiết đồ họa rời. |
+| **Ngưỡng tràn ô mực (Flooding limit)** | `55% đến 65%` | Mực có xu hướng tràn mép ô gây trôi tông; kiểm tra mẫu proof bằng kính soi tram ở mức 60%. |
+| **Tổng lượng mực tối đa** | `300%` | Áp dụng cho cả vùng có chồng lấn trapping. |
+| **Nét mảnh 1 màu (dương / âm)** | Tối thiểu `0.2 mm` | Với đường trắng phân định (**white keyline**) tối thiểu `0.5 mm`. |
+| **Chữ 1 màu (dương / âm)** | Cao chữ hoa tối thiểu `1.6 mm`, nét `0.2 mm` | Tương đương `6.5 pt` Helvetica Regular; nếu dùng khắc đặc biệt giảm còn `1.2 mm` / `0.12 mm`. |
+| **Chữ / nét mực nhũ Vàng, Bạc** | Cao tối thiểu `3.0 mm`, nét `0.35 mm` | Tương đương `12 pt` Helvetica Regular; tránh chữ có chân (serif) mảnh dưới `0.2 mm`. |
+| **Sai lệch đường hàn dọc** | Ngang `± 2.0 mm` / Dọc `± 0.75 mm` | Giữ khoảng an toàn tối thiểu `2.5 mm` cách đường nối dọc (**connection line**), bleed đáy `2.0 mm`. |
+| **Ô dấu chồng màu (Control marks)** | `5.5 x 5.5 mm` | Đặt góc trái đáy hộp, viền trắng `0.25 mm`, nét khung `0.3 mm`. |
+
+## Quy chuẩn mã vạch, vùng cấm in và khắc đặc biệt
+
+* **Mã vạch EAN / UPC:** Luôn đặt **song song với chiều chạy in** (`direction of printing`), kích thước tối thiểu `91% SC 01` (`85%` cho `cb12`, `100% SC 02` cho chuẩn ALDI/Lidl với khoảng trắng hai đầu tối thiểu `4.0 mm`), giảm độ dày thanh mã `30 µm`. Chỉ in trên nền trắng hoàn toàn bằng màu tương phản cao (**đen, cyan, xanh dương đậm, xanh lá đậm**), tuyệt đối tránh màu vàng, cam, đỏ vì tia laser đỏ không nhận diện được.
+* **Mã QR:** Kích thước mô-đun tối thiểu `0.47`, cấp chất lượng `Q`, vùng trắng bao quanh `5 modules`.
+* **Vùng cấm in (Print-free areas):** Chừa trắng hoàn toàn vùng dán tai hộp, vùng hàn siêu âm đỉnh và đáy, vùng mở nắp chuẩn **EDF** (`SIG Lift`, `SwiftCap`, `MaxxCap`, `SmartCap`) và quanh lỗ cắm ống hút (`6 mm` hoặc `8 mm` cần vùng trắng `9 x 16 mm` hoặc `11 x 18 mm`). Tuyệt đối không đặt mã vạch ở vị trí dán ống hút mặt sau.
+* **Khắc laser đặc biệt:** Áp dụng công nghệ **HQH** cho độ nét `0.15 đến < 0.20 mm` và **Xtrem (XT)** cho nét nhỏ hơn `0.15 mm` (chỉ áp dụng phần tử rộng tối đa `3 mm`), kèm ký hiệu `HQ` hoặc `XT` cỡ `8 pt semi-bold` cạnh dấu chồng màu.
+
+<div class="callout">
+  <strong>Xem bộ hình ảnh hướng dẫn Đúng / Sai trực tiếp từ PDF:</strong> Mở trang <a href="/vi/docs/sig-designing/">Hướng dẫn trực quan Chế bản & Màu sắc (SIG Designing V7)</a> để xem minh họa ly sữa/ca cao lệch tông, ngưỡng 5%–18%, quy tắc chuyển sắc Gradations, hướng mã vạch và kiểm tra tràn mực 60%.
+</div>

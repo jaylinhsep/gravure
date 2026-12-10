@@ -1,0 +1,356 @@
+---
+title: "Khắc phục lỗi máy in ống đồng & In bao bì qua 17 ảnh mẫu thực tế (EUROSAC)"
+description: "Tài liệu dịch trọn bộ 17 lỗi in ấn công nghiệp từ EUROSAC Troubleshooting Guide (2008) kèm ảnh chụp soi mẫu thực tế: In bẩn, Lỗ kim, Bết cầu tram, Halo, Bouncing, Ghosting, Scoring & Gear marks."
+lang: "vi"
+slugKey: "eurosac-printing-defects"
+order: 12
+section: "operation"
+keywords: "khắc phục lỗi máy in ống đồng, sửa lỗi trên máy in ống đồng, tài liệu kỹ thuật máy in ống đồng, lỗi in bẩn, lỗi lỗ kim pinholing, lỗi sọc dao scoring streaking, lỗi bouncing, lỗi moiré"
+ogImage: "/images/manuals/eurosac/16-scoring-streaking.webp"
+sourcePdf: "EUROSAC Troubleshooting Guide: Printing Issues (First Edition, 21 trang, kèm 17 bộ ảnh mẫu)"
+searchTags:
+  - dirty printing
+  - colour strength
+  - foaming
+  - gloss
+  - dot gain
+  - pinholing
+  - bridging
+  - halo
+  - skip out
+  - trapping
+  - mottling
+  - bouncing
+  - ghosting
+  - slur
+  - moire
+  - scoring
+  - streaking
+  - gear marks
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+
+Tài liệu **EUROSAC Troubleshooting Guide: Printing Issues** được liên hiệp bao bì EUROSAC phối hợp cùng các chuyên gia từ **Windmöller & Hölscher, Siegwerk, Sun Chemical, Billerud, UPM Kymmene** biên soạn nhằm giúp kỹ thuật viên nhận diện chuẩn xác **17 khuyết tật bề mặt bản in bằng hình ảnh phóng đại thực tế**, từ đó **khắc phục lỗi máy in ống đồng** và máy in cuộn công nghiệp (flexo/gravure) ngay tại chuyền sản xuất.
+
+> **Ghi chú đối chiếu công nghệ Ống đồng – Flexo:** Tài liệu gốc EUROSAC sử dụng thuật ngữ chuẩn của in cuộn bao bì giấy/màng (trục anilox / trục khắc, dao gạt, khuôn/trục, lô ép, mực lỏng gốc nước/dung môi). Với máy in ống đồng, phần **"Anilox / Plate"** tương ứng trực tiếp với **ô khắc trên trục đồng (Gravure Cylinder Cell Volume)** và **lưỡi dao gạt mực (Doctor Blade)**. Kết hợp tra chéo thêm với [28 lỗi độ nhớt NVC](/vi/docs/viscosity-gravure-troubleshooting/) và [Ma trận 12 lỗi phổ biến](/vi/docs/common-printing-defects-12/).
+
+---
+
+### 1. In bẩn nền / Lem mép nét chữ (Dirty Printing)
+**Mô tả hiện tượng:** Dư mực đọng quanh đường viền vùng in rồi truyền bẩn sang bề mặt vật liệu (xem kèm lỗi số 7: Bridging).
+
+<PdfFigure
+  src="/images/manuals/eurosac/01-dirty-printing.webp"
+  alt="Ảnh mẫu lỗi In bẩn nền Dirty Printing từ tài liệu EUROSAC"
+  title="Mẫu thực tế Lỗi 1: In bẩn nền (Dirty Printing)"
+  caption="Vết mực thừa và hạt hickies bám loang lổ quanh nét chữ đỏ và vùng chuyển tông chữ 'le'."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Trục cấp mực** | Thể tích ô cấp mực quá lớn → Kiểm tra lưỡi gạt sạch hay đổi trục có thể tích ô nhỏ hơn; kiểm tra/thay mới [dao gạt mực chuẩn](/vi/accessories/#doctor-blades). |
+| **Bề mặt trục / Bản** | Bề mặt trục/bản bị bẩn, hư hỏng hoặc mòn → Rửa sạch triệt để hoặc thay trục/bản mới. |
+| **Mực in** | Độ nhớt quá cao hoặc mực khô quá nhanh trên bề mặt trục → Đo và hạ độ nhớt chuẩn; bổ sung dung môi làm chậm khô (retarder). |
+| **Giấy / Màng vật liệu** | Bụi giấy gây đốm mực có quầng trắng xung quanh ("hickies") → Chọn giấy ít bụi, vệ sinh trục định kỳ hoặc lắp bộ làm sạch bề mặt màng/giấy (**web cleaner**). |
+| **Thợ đứng máy** | Áp lực ép giữa trục in và trục ép cao su quá lớn → Hiệu chỉnh áp lực ép về ngưỡng tối ưu. |
+
+---
+
+### 2. Sai cường độ màu & Tông sắc L.a.b (Colour Strength & Shade Defects)
+**Mô tả hiện tượng:** **Cường độ màu (Colour strength):** giá trị mật độ quang (OD) quá nhạt hoặc quá đậm. **Tông màu (Colour shade):** sai lệch tọa độ màu L*a*b* (ví dụ ngả xanh hoặc ngả đỏ so với chuẩn).
+
+<PdfFigure
+  src="/images/manuals/eurosac/02-colour-strength-shade.webp"
+  alt="Biểu đồ quang phổ phản xạ so sánh Standard và Batch 1 của lỗi Colour Strength"
+  title="Mẫu thực tế Lỗi 2: Biểu đồ phổ màu Standard vs Batch 1"
+  caption="Đường cong phản xạ bước sóng (400–700 nm) thể hiện độ lệch cường độ màu giữa mẫu chuẩn (Standard) và lô sản xuất (Batch 1)."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Trục cấp mực** | Thể tích ô mực sai chuẩn → Đổi trục nếu đã mòn hoặc sai thể tích ô; vệ sinh tẩy cặn nếu ô bị bít bẩn. |
+| **Chế bản / Độ cứng** | Sai đường cong dot gain so với máy chuẩn (press fingerprint) hoặc độ cứng băng keo/lớp đệm không đạt → Rà soát lại đường cong hiệu chỉnh chế bản và độ cứng vật tư đệm. |
+| **Mực in** | Sai độ nhớt; mực quá đậm hoặc quá nhạt → Chỉnh độ nhớt về chuẩn; thêm **extender** nếu quá đậm hoặc châm mực tinh mới nếu quá nhạt. |
+| **Giấy / Vật liệu** | Màu nền giấy biến thiên (đặc biệt giấy Kraft nâu), độ thấm hồ (sizing), sức căng bề mặt thấp (giấy chống dầu) hoặc độ đục thấp → Dùng giấy đồng nhất 1 lô cho đơn hàng; tăng định lượng/độ đục giấy hoặc tinh chỉnh mực. |
+| **Thợ đứng máy** | Trên hệ thống 2 lô: lô cao su không song song với lô định lượng/trục → Căn chỉnh lại độ song song hai đầu trục. |
+
+---
+
+### 3. Tạo bọt mực (Foaming)
+**Mô tả hiện tượng:** Hình thành bọt khí trong mực lỏng ở hệ thống cấp mực, gây tràn máng mực hoặc kẹt khí trong buồng dao gạt kín; làm sai kết quả đo độ nhớt và gây lỗ kim/mất nét (xem thêm mục 6: Pinholing và 9: Missing Print).
+
+<PdfFigure
+  src="/images/manuals/eurosac/03-foaming.webp"
+  alt="Ảnh mẫu bọt khí hình thành trong máng mực lỏng Foaming"
+  title="Mẫu thực tế Lỗi 3: Tạo bọt khí trong mực lỏng (Foaming)"
+  caption="Bọt khí li ti nổi thành mảng trong máng tuần hoàn mực gây rỗ màng mực và mất ổn định độ nhớt."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy & Đường ống** | Hở làm kín buồng dao gạt; hở gioăng phớt bơm/đường ống phía hút; khuấy quá mạnh → Kiểm tra độ song song & làm kín buồng dao; kiểm tra rò khí ở [bơm mực màng & khớp nối hút](/vi/accessories/#ink-pumps-pneumatics); giảm tốc độ bơm/khuấy vừa đủ và luôn **ngập đầu ống hồi dưới mực**. |
+| **Mực in** | Độ nhớt quá cao hoặc quá thấp; nước pha quá mềm → Hiệu chỉnh độ nhớt bằng nước/dung môi hoặc mực mới; cân nhắc thêm chất phá bọt (antifoam) liều lượng kiểm soát chặt. |
+| **Giấy / Màng** | Bản thân bọt khí không do giấy nhưng rất dễ bị nhầm với hiện tượng bụi giấy! |
+| **Thợ đứng máy** | Khuấy mực chuẩn bị trước khi in quá tốc độ gây sục khí → Khuấy ở vòng tua chậm hơn. |
+
+---
+
+### 4. Độ bóng quá cao hoặc quá mờ (Gloss)
+**Mô tả hiện tượng:** Bề mặt bản in thực tế bóng hơn hoặc lì mờ hơn tiêu chuẩn đặt ra.
+
+<PdfFigure
+  src="/images/manuals/eurosac/04-gloss.webp"
+  alt="So sánh vùng in không phủ bóng và có phủ bóng trên mẫu cam vàng"
+  title="Mẫu thực tế Lỗi 4: Khác biệt vùng Không bóng (Trên) vs Có bóng (Dưới)"
+  caption="Sự chênh lệch độ bóng phản xạ giữa phần chưa phủ bóng và phần có lớp varnish đúng chuẩn."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Trục cấp** | Thể tích ô cấp mực không đều dọc chiều khổ trục → Đổi trục nếu mòn không đều hoặc vệ sinh sạch ô khắc. |
+| **Mực & Phủ bóng** | Chọn sai hệ mực; thiếu lớp phủ bóng (varnish) hoặc dùng sai mã varnish → Đổi đúng loại mực, primer hoặc overprint varnish. |
+| **Giấy / Vật liệu** | Độ láng và tính chất tráng phủ của giấy quyết định độ bóng cuối cùng → Chọn đúng chủng loại giấy (tráng phủ/không tráng phủ) theo spec đơn hàng. |
+| **Thợ đứng máy** | Sai lượng mực/varnish truyền sang màng → Điều chỉnh lại thể tích ô trục và độ nhớt. |
+
+---
+
+### 5. Nở điểm tram (Dot Gain)
+**Mô tả hiện tượng:** Điểm tram thực tế lớn hơn thiết kế, dẫn đến bít lấp vùng tối (xem thêm mục 14: Dot deformation, 12: Bouncing và 8: Halo).
+
+<PdfFigure
+  src="/images/manuals/eurosac/05-dot-gain.webp"
+  alt="So sánh ảnh kính lúp điểm tram chuẩn và điểm tram bị nở to Dot Gain"
+  title="Mẫu thực tế Lỗi 5: Hạt tram chuẩn (Trên) vs Hạt tram nở to (Dưới)"
+  caption="Soi dưới kính lúp cho thấy hạt tram vùng tối bị phình kích thước làm mất chi tiết vùng chuyển tông."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Trục** | Độ đảo hướng tâm (**TIR — Total Indicated Run-out**) của trục/ống lót vượt dung sai; thể tích mực quá lớn; bước tram lô cấp quá thô → Kiểm tra độ đồng tâm trục; giảm thể tích ô cấp mực; chọn tỷ lệ bước tram chuẩn. |
+| **Băng keo / Bản** | Độ cứng băng keo hoặc bản in quá mềm/quá dày hoặc bị trương nở do dung môi → Đổi độ cứng băng keo/bản phù hợp; thay bản mới nếu đã trương dung môi. |
+| **Mực in** | Tốc độ khô & tái hòa tan của mực không chuẩn; độ nhớt sai → Dùng mực chuyên cho in tầng thứ halftone; chỉnh lại độ nhớt chuẩn. |
+| **Giấy / Màng** | Giấy nhám/thấm hút cao đòi hỏi lượng mực lớn → Đổi sang giấy láng hơn hoặc hạ tần số tram (LPI). |
+| **Thợ đứng máy** | Lực ép in quá nặng; bọt khí kẹt dưới bản → Giảm lực ép về ngưỡng tối thiểu ("kiss print"); dán/lắp lại bản chuẩn. |
+
+---
+
+### 6. Lỗ kim (Pinholing)
+**Mô tả hiện tượng:** Xuất hiện ngẫu nhiên các chấm trắng nhỏ không bám mực trên nền in bệt (có thể liên quan lỗi 10: Trapping hoặc bụi giấy "hickies" ở mục 1).
+
+<PdfFigure
+  src="/images/manuals/eurosac/06-pinholing.webp"
+  alt="So sánh bản in xanh bệt đạt chuẩn và bản in bị lỗ kim li ti Pinholing"
+  title="Mẫu thực tế Lỗi 6: Bản in chuẩn (Trên) vs Bản in bị Lỗ kim (Dưới)"
+  caption="Các lỗ trắng li ti xuyên qua lớp nền xanh do độ thấm ướt bề mặt kém hoặc bọt khí/khô mực nhanh."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Trục** | Chọn sai mật độ ô khắc (screen count) và thể tích mực → Tối ưu thông số ô khắc theo vật liệu và thiết kế. |
+| **Độ cứng đệm/ép** | Độ cứng Shore A giữa trục ép/đệm chưa tương thích bề mặt nhám → Chọn độ cứng phù hợp (chú ý cân bằng tránh tăng dot gain). |
+| **Mực in** | Dư phụ gia sáp hoặc chất phá bọt; mực khô quá nhanh trên bề mặt vật liệu thấm ướt kém → Dùng mực mới đúng khuyến cáo; tăng tốc độ máy hoặc thêm dung môi chậm. |
+| **Thợ đứng máy** | Mực nhiễm bẩn dung môi rửa, dầu mỡ silicone hoặc dầu bôi trơn → Kiểm tra vệ sinh và thay mực sạch. |
+
+---
+
+### 7. Bết cầu tram (Bridging)
+**Mô tả hiện tượng:** Các điểm tram riêng lẻ bị mực nối cầu dính liền với nhau bất thường.
+
+<PdfFigure
+  src="/images/manuals/eurosac/07-bridging.webp"
+  alt="Ảnh phóng đại điểm tram xanh bị dính cầu mực vào nhau lỗi Bridging"
+  title="Mẫu thực tế Lỗi 7: Bết cầu tram (Bridging)"
+  caption="Các hạt tram liền kề bị nối cầu mực thành mảng bệt loang, làm sai tông màu và mất chi tiết hình ảnh."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Trục** | Lượng mực quá lớn hoặc tần số ô trục cấp quá thưa → Giảm thể tích ô cấp; kiểm tra tỷ lệ tram chế bản/trục. |
+| **Mực in** | Độ nhớt quá cao hoặc mực không thiết kế cho vùng tram mịn → Hạ độ nhớt; đổi hệ mực phù hợp. |
+| **Giấy / Vật liệu** | Bề mặt giấy thô nhám hoặc bụi giấy tích tụ → Không tăng mực quá đà để bù giấy nhám; vệ sinh trục thường xuyên và dùng web cleaner. |
+| **Thợ đứng máy** | Lực ép quá nặng hoặc trục/bản bẩn → Tách riêng trục cho vùng tram và vùng bệt; giảm lực ép và rửa sạch trục. |
+
+---
+
+### 8. Viền quầng quanh nét in (Halo)
+**Mô tả hiện tượng:** Xung quanh chữ hoặc hình ảnh xuất hiện một đường viền mực thừa không mong muốn.
+
+<PdfFigure
+  src="/images/manuals/eurosac/08-halo.webp"
+  alt="Ảnh mẫu lỗi viền quầng Halo quanh nét chữ cam"
+  title="Mẫu thực tế Lỗi 8: Viền quầng (Halo)"
+  caption="Đường viền mực bị ép tràn ra mép ngoài ký tự do áp lực khe ép hoặc độ đảo trục quá cao."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy & Độ đảo trục** | Lực ép không đều dọc/ngang khổ hoặc sai độ đồng tâm **TIR** của trục/ống lót → Kiểm tra và hiệu chuẩn lại độ trụ/đồng tâm (cylindricity). |
+| **Vật liệu đệm/lô** | Bề mặt lô/khuôn quá cứng hoặc lớp đệm quá mỏng → Chọn vật liệu đệm có độ đàn hồi phù hợp hơn. |
+| **Thợ đứng máy** | Dư mực, kẹt khí dưới lớp lót hoặc ép khe nip quá nặng → Giảm lượng mực cấp và hạ lực ép khe nip. |
+
+---
+
+### 9. Mất nét / Nhảy mực / Thiếu mực (Missing Print / Skip Out)
+**Mô tả hiện tượng:** Mực không truyền hoặc truyền rất yếu lên một phần vùng hình ảnh trên vật liệu.
+
+<PdfFigure
+  src="/images/manuals/eurosac/09-missing-print.webp"
+  alt="Hai ảnh mẫu lỗi mất nét Skip out và thiếu mực Ink Starvation"
+  title="Mẫu thực tế Lỗi 9: Mất nét & Thiếu mực (Ink Starvation)"
+  caption="Vùng chữ và nền vàng bị khuyết trắng từng khoảng do mất áp lực ở tốc độ cao, bít khô ô khắc hoặc lọt khí vào máng mực."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Cấp mực** | Mất lực ép khi tăng tốc; kẹt bọt khí trong buồng dao gạt → Điều chỉnh lại áp lực ép theo tốc độ chạy máy; kiểm tra hở ống hút và tăng lưu lượng bơm cấp mực. |
+| **Trục / Ống lót** | Vết lõm cục bộ trên bề mặt trục, ống lót hoặc băng keo → Kiểm tra thay thế chi tiết bị lõm/móp. |
+| **Mực in** | Mực khô quá nhanh ngay trong ô khắc → Chuyển dung môi chậm hoặc thay hệ mực ổn định hơn. |
+| **Thợ đứng máy** | Khóa cụm trạm in chưa siết chặt; trục/lô bẩn hoặc ô bị khô mực đóng két → Kiểm tra khóa trạm, rửa sạch hoàn toàn ô khắc bằng hóa chất chuyên dụng. |
+
+---
+
+### 10. Lỗi chồng đè màu trên nền mực (Trapping)
+**Mô tả hiện tượng:** Tại vùng độ phủ mực cao, lớp màu in sau không bám/chồng đè chuẩn lên lớp màu in trước (đặc biệt khi in màu đậm lên nền màu sáng).
+
+<PdfFigure
+  src="/images/manuals/eurosac/10-trapping.webp"
+  alt="Ảnh mẫu lỗi chồng đè màu Trapping giữa hai lớp mực vàng và đen"
+  title="Mẫu thực tế Lỗi 10: Lỗi Trapping chồng màu kém"
+  caption="Mực in sau bị đẩy/lọt hạt không phủ đều lên lớp mực nền bên dưới do mực nền chưa khô hoặc sai độ nhớt."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy & Sấy** | Lớp màu in trước chưa khô đủ trước khi sang trạm sau → Giảm chiều dày màng mực, tăng nhiệt & gió thổi [buồng sấy](/vi/docs/gravure-engineering-textbook/#hệ-thống-sấy-ống-đồng-three-ts); tận dụng buồng sấy của trạm trống giữa 2 màu. |
+| **Chế bản** | Tổng lượng mực chồng đè quá cao (trên 300% theo [chuẩn SIG V7](/vi/docs/sig-specifics/)) → Chuyển sang lọc tram giảm độ phủ mực nền. |
+| **Mực in** | Độ nhớt mực lớp 2 quá thấp hoặc khả năng in đè (overprintability) của mực lớp 1 kém → Làm khô nhanh lớp 1, tăng độ nhớt lớp 2 hoặc đổi thứ tự màu in. |
+| **Giấy / Vật liệu** | Mực không khô thấm trên giấy chống dầu → Kiểm tra sức căng bề mặt giấy. |
+
+---
+
+### 11. Loang màu / Vỏ cam (Lay / Mottling)
+**Mô tả hiện tượng:** Mật độ màu trên mảng bệt loang lổ không đồng đều giống bề mặt vỏ cam.
+
+<PdfFigure
+  src="/images/manuals/eurosac/11-mottling.webp"
+  alt="Ảnh mẫu lỗi loang màu Mottling trên nền đỏ và đen"
+  title="Mẫu thực tế Lỗi 11: Loang vỏ cam (Mottling)"
+  caption="Mảng màu bệt xuất hiện các đốm đậm nhạt loang lổ do mực pha quá loãng hoặc sức căng bề mặt vật liệu không đều."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Bề mặt trục / Bản** | Bề mặt trục bị hỏng, biến chất hoặc sai sức căng bề mặt → Rửa sạch hoặc thay mới trục/bản. |
+| **Mực in** | Mực pha quá loãng dẫn tới co rút màng mực trên vật liệu → Nâng lại độ nhớt chuẩn và kiểm tra độ thấm ướt của mực. |
+| **Giấy / Màng** | Sức căng bề mặt vật liệu không ổn định (đặc biệt giấy chống dầu / màng chưa đạt dyne) → Tối ưu công thức mực hoặc kiểm tra lại xử lý Corona. |
+| **Thợ đứng máy** | Tốc độ in chưa phù hợp tốc độ khô mực → Hiệu chỉnh lại tốc độ chạy máy. |
+
+---
+
+### 12. Vằn ngang do rung máy (Bouncing)
+**Mô tả hiện tượng:** Xuất hiện các đường sọc ngang lặp lại trên toàn khổ màng (hoặc tập trung ở một biên). *Lưu ý: phân biệt kỹ với lỗi 17: Gear Marks.*
+
+<PdfFigure
+  src="/images/manuals/eurosac/12-bouncing.webp"
+  alt="Ảnh mẫu các vằn ngang lặp lại do rung máy Bouncing"
+  title="Mẫu thực tế Lỗi 12: Vằn ngang do rung (Bouncing)"
+  caption="Các dải sọc ngang vuông góc hướng chạy màng xuất hiện khi cụm trục rung ở dải tốc độ cộng hưởng."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy & Cộng hưởng** | Máy bị rung cơ học ("búa") ở tốc độ nhất định hoặc sai **TIR** trục in/lô ép → Đổi tốc độ chạy máy thoát khỏi vùng cộng hưởng; cân chỉnh độ đồng tâm TIR & vòng bi. |
+| **Lực ép & Đệm** | Lực ép quá nặng gây rung truyền động → Giảm lực ép khe nip; bổ sung dải đỡ mép (supporting strips) hoặc dùng vật liệu đệm êm hơn. |
+| **Bố trí thiết kế** | Rãnh ngắt trên trục gây nhảy nhịp dao/lô → Bố trí so le hình in (stagger) hoặc tách thành 2 màu. |
+
+---
+
+### 13. Bóng ma / Lặp hình mờ (Ghosting)
+**Mô tả hiện tượng:** Hình ảnh mờ của chi tiết in xuất hiện lặp lại ngoài ý muốn tại vị trí khác trên thiết kế.
+
+<PdfFigure
+  src="/images/manuals/eurosac/13-ghosting.webp"
+  alt="Ảnh hai mẫu lỗi Bóng ma Ghosting làm lặp mờ hình in"
+  title="Mẫu thực tế Lỗi 13: Hiện tượng Bóng ma (Ghosting)"
+  caption="Vết bóng mờ lặp lại chu kỳ vòng trục do hồi mực trong ô không đủ, tắc ô mực cục bộ hoặc sấy giữa trạm kém."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Cấp mực** | Sấy giữa các màu yếu; ô trục không được điền đầy lại kịp trong 1 vòng quay; một số ô bị bít mực khô (tạo vệt nhạt) trong khi vùng sạch lặp lại vị trí cũ tạo vệt đậm → Tăng gió sấy màu 1; kiểm tra lưu lượng bơm cấp mực; tẩy sạch trục và che chắn luồng gió thổi vào trục. |
+| **Bề mặt trục/bản** | Vết xước, nứt gãy trên trục làm lặp dấu chu kỳ → Sửa/thay trục mới. |
+| **Mực in** | Mực khô quá chậm, bị hòa tan ngược hoặc độ nhớt quá cao → Đổi công thức mực phù hợp và hạ độ nhớt chuẩn. |
+
+---
+
+### 14. Trượt biến dạng điểm tram (Slur / Dot Deformation)
+**Mô tả hiện tượng:** Các điểm tram bị kéo dẹt hoặc trượt dài theo hướng chạy của màng vật liệu.
+
+<PdfFigure
+  src="/images/manuals/eurosac/14-slur-dot-deformation.webp"
+  alt="Ảnh kính lúp điểm tram bị trượt kéo dài Slur Dot Deformation"
+  title="Mẫu thực tế Lỗi 14: Trượt điểm tram (Slur / Dot Deformation)"
+  caption="Điểm tram không còn tròn/kim cương cân đối mà bị kéo vệt dài dọc theo chiều chuyển động của màng."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy & Tốc độ** | Chênh lệch tốc độ giữa băng màng và bề mặt trục in; kiểm soát lực căng kém → Kiểm tra toàn bộ [lô dẫn hướng (idler rollers)](/vi/accessories/#chuck-web-handling) đảm bảo quay trơn không kẹt kéo màng; hiệu chuẩn lại hệ thống lực căng. |
+| **Chu vi trục / Ống lót** | Sai bước lặp/đường kính thực tế (undercut) → Bảo đảm chu vi chuẩn đồng bộ trên hệ thống **máy truyền động không trục ELS** và cơ khí. |
+
+---
+
+### 15. Sọc giao thoa Moiré (Moiré)
+**Mô tả hiện tượng:** Hình thành hoa văn caro/vằn sóng đều đặn khi chồng hai hoặc nhiều tầng tram lên nhau.
+
+<PdfFigure
+  src="/images/manuals/eurosac/15-moire.webp"
+  alt="Ảnh mẫu họa tiết vân sóng giao thoa Moiré trên vùng tram chồng màu"
+  title="Mẫu thực tế Lỗi 15: Lỗi giao thoa Moiré"
+  caption="Vân lưới giao thoa khó chịu mắt xảy ra khi góc tram giữa các màu hoặc giữa bản/ô khắc trùng lặp tần số."
+/>
+
+* **Nguyên nhân:** Mật độ ô cấp mực quá gần với tần số tram hình ảnh, hoặc bố trí **góc tram (screen angles)** giữa các màu không đúng chuẩn.
+* **Cách khắc phục:** Thay đổi tần số ô khắc/anilox và hiệu chỉnh chuẩn góc tram (tham khảo bộ góc tiêu chuẩn in cuộn: **Vàng 82.5°, Đỏ cánh sen 67.5°, Xanh lơ 7.5°, Đen 37.5°** hoặc bộ góc lệch 30° chuẩn khắc Helio cho ống đồng).
+
+---
+
+### 16. Xước trục & Sọc dao gạt (Scoring / Streaking)
+**Mô tả hiện tượng:**
+* **Scoring:** Đường kẻ sậm chạy liên tục suốt chiều dài bản in.
+* **Streaking:** Đường mảnh xuất phát từ vùng in và kéo dài ra ngoài vùng trắng không in (sọc dao gạt điển hình nhất trên máy in ống đồng!).
+
+<PdfFigure
+  src="/images/manuals/eurosac/16-scoring-streaking.webp"
+  alt="Hai ảnh mẫu kính lúp phân biệt lỗi Scoring đường sậm và Streaking vệt mảnh"
+  title="Mẫu thực tế Lỗi 16: Scoring (Trên) & Streaking / Sọc dao (Dưới)"
+  caption="Trên: Đường sậm chạy liên tục do xước trục hoặc mẻ dao gạt. Dưới: Vệt sọc mực kéo từ chữ xanh ra vùng nền trắng."
+/>
+
+| Nguồn gốc gây lỗi | Cách khắc phục chi tiết |
+| :--- | :--- |
+| **Máy / Dao gạt** | Đường sọc liên tục do trầy bề mặt trục hoặc **mẻ lưỡi dao gạt mực**; dị vật kẹt trong buồng sấy giữa các trạm → Đánh bóng/thay trục; thay mới [dao gạt mực chuẩn](/vi/accessories/#doctor-blades); kiểm tra gỡ dị vật buồng sấy. |
+| **Mực in** | Cặn mực khô, sạn cứng hoặc bụi trong máng mực kẹt dưới lưỡi dao → Lắp lưới lọc tinh và thay/lọc sạch mực. |
+| **Giấy / Vật liệu** | Bụi cứng, hạt xơ bám trên bề mặt giấy/màng → Dùng web cleaner hoặc đổi lô vật liệu đạt chuẩn. |
+
+---
+
+### 17. Dấu bánh răng truyền động (Gear Marks)
+**Mô tả hiện tượng:** Các đường sọc đậm cách đều nhau theo đúng bước răng của hộp truyền động bánh răng, chạy ngang khổ màng, không phụ thuộc tốc độ hay thiết kế hình in. *(Chú ý không nhầm với lỗi 12: Bouncing).*
+
+<PdfFigure
+  src="/images/manuals/eurosac/17-gear-marks.webp"
+  alt="Ảnh mẫu lỗi Gear Marks với các dải sọc đậm đều nhau theo bước bánh răng"
+  title="Mẫu thực tế Lỗi 17: Dấu bánh răng (Gear Marks)"
+  caption="Các vạch sậm song song có chu kỳ trùng khít với bước răng cơ khí của hệ truyền động."
+/>
+
+* **Nguyên nhân:** Bánh răng truyền động (bánh răng chính, bánh răng trục in hoặc lô cấp) bị mòn, sứt mẻ; trục chính hoặc cổ trục bị cong vênh.
+* **Cách khắc phục:** Kiểm tra độ rơ, tình trạng mòn/mẻ bánh răng và độ thẳng của cổ trục; trên máy thế hệ cũ truyền động trục cơ (MLS) có thể giảm bớt biểu hiện bằng đệm mềm hơn, hoặc nâng cấp chuyển đổi sang máy **truyền động servo độc lập ELS** (xem [Thư viện 20 dòng máy ELS/MLS](/vi/machines/)).
+
+---
+
+<div class="callout">
+  <strong>Bước tiếp theo:</strong> Tra cứu nhanh giao điểm nguyên nhân–triệu chứng tại <a href="/vi/docs/common-printing-defects-12/">Ma trận chẩn đoán 12 lỗi in phổ biến</a>, kiểm tra vật tư hao mòn trong <a href="/vi/accessories/">Kho Phụ kiện &amp; Spare Parts</a> hoặc quay về <a href="/vi/docs/operation/">Quy trình vận hành &amp; Sửa lỗi trên máy in ống đồng</a>.
+</div>

@@ -1,0 +1,107 @@
+---
+title: "SIG V7 Operating, Filling & Prepress Workflow"
+description: "Visual illustrations directly from the SIG Artwork Manual V7 covering carton structure, 5-unit press, 9-step aseptic filling, approval flowchart, and keylines."
+lang: "en"
+slugKey: "sig-workflow"
+order: 4
+section: "sig-specific"
+keywords: "SIG V7 workflow, rotogravure carton converting, aseptic filling process, keyline layout"
+ogImage: "/images/sig-v7/sig-workflow-diagram.webp"
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+import SigFillingProcess from '../../../components/SigFillingProcess.astro';
+
+The **SIG Artwork Manual for Rotogravure Printing V7 (`I-G-0146-en`)** links rotogravure printing directly to **carton sleeve converting** and the **9-step aseptic filling line**. All visual reference diagrams below are sourced directly from the official manual.
+
+## 1. 5-Layer Carton Structure & Converting (PDF Page 03)
+
+<PdfFigure
+  src="/images/sig-v7/carton-structure.webp"
+  alt="SIG Bloc and SIG Fit 5-layer carton laminate structure"
+  title="Carton Combination & Sleeve Converting (SIG Bloc / SIG Fit)"
+  caption="Raw board, middle PE tie layer, aluminium barrier, inner food-contact PE, and outer PE rotogravure printing, followed by creasing, punching, folding, longitudinal sealing, and sleeve dispatch."
+/>
+
+## 2. Engraving Cylinder & 5-Station Rotogravure Press (PDF Page 04)
+
+<PdfFigure
+  src="/images/sig-v7/printing-cylinder-3d.webp"
+  alt="3D rotogravure cylinder layers and diamond engraving stylus"
+  title="Rotogravure Cylinder Layers & Diamond-Stylus Engraving"
+  caption="Steel core coated with a copper engraving layer where a diamond-head stylus cuts a mirror-image cell grid from digital data, finished with protective hard chrome."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/printing-machine-schema.webp"
+  alt="5-unit rotogravure press schematic M C Y Blue Black"
+  title="5-Station Press Line Schematic (M, C, Y, Blue, Black)"
+  caption="SIG laminate web passes through five ink units, each paired with an overhead hot-air drying unit before reaching the rewinder."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/printing-unit-schema.webp"
+  alt="Single rotogravure printing unit cross-section"
+  title="Single Printing Unit Ink Transfer Mechanics"
+  caption="The engraved cylinder rotates in a trough of low-viscosity ink while the doctor blade scrapes surplus ink off non-printing zones prior to nip transfer."
+/>
+
+## 3. 9-Step Aseptic Filling Machine Process (PDF Page 05)
+
+<PdfFigure
+  src="/images/sig-v7/filling-machine-diagram.webp"
+  alt="SIG 9-step aseptic filling machine 3D cutaway diagram"
+  title="SIG Aseptic Filling Machine Overview (Stations 1 to 9)"
+  caption="Sleeves feed from the magazine (1) onto the mandrel wheel (2–5) for bottom forming, enter the aseptic zone (6A H₂O₂ sterilisation, 6B hot sterile-air drying, 6C two-stage filling), undergo ultrasonic top sealing (7), top forming (8), and conveyor discharge (9)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/filling-steps-detail.webp"
+  alt="Detailed 9-step illustrations inside the SIG filling machine"
+  title="Step-by-Step Station Breakdown (1 through 9)"
+  caption="Visual progression from sleeve extraction and concave bottom pressing to aseptic H₂O₂ sterilisation and ultrasonic top sealing."
+/>
+
+Select any numbered station (`1` to `9`) in the interactive module below to inspect specifications and tolerances:
+
+<SigFillingProcess lang="en" />
+
+## 4. Reproduction & Cylinder Approval Workflow (PDF Page 06)
+
+<PdfFigure
+  src="/images/sig-v7/sig-workflow-diagram.webp"
+  alt="SIG reproduction and cylinder engraving approval flowchart"
+  title="SIG Reproduction & Printing Management Flowchart"
+  caption="Closed-loop workflow showing Design Order Form 10.F-SC 701, internal proof correction loop, customer engraving approval loop, Packaging Order gate, and production cylinder test proof approval."
+  maxWidth="760px"
+/>
+
+## 5. Keylines, Ultrasonic Sealing, Seam Tolerance & Straw Zone (PDF Pages 07, 11, 14, 17)
+
+<PdfFigure
+  src="/images/sig-v7/keyline-layout.webp"
+  alt="SIG flat keyline layout structure"
+  title="Official SIG Keyline Structure (Back Panel Divided)"
+  caption="Defines lay-out area, print-free ear and opening device zones, print-free top/bottom sealing strips, register marks, printing number, and interleaved storage code."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/ultrasonic-sealing.webp"
+  alt="SIG top panel and ultrasonic sealing faces"
+  title="Carton Top Panel & Ultrasonic Sealing Jaws"
+  caption="Two ultrasonic sealing faces fuse the top panel above fill level (2); inkjet best-before dates can be printed inside the top seal margin (4)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/seam-misalignment.webp"
+  alt="Longitudinal seam misalignment ± 2.0 mm visual comparison"
+  title="Longitudinal Seam Misalignment Tolerance (± 2.0 mm Horizontal)"
+  caption="Die-cutting and gluing tolerances create up to ± 2.0 mm horizontal shift across the back seam. Keep text inside the dashed type-area marking."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/straw-hole-rules.webp"
+  alt="Straw hole print-free zone and barcode prohibition"
+  title="Straw Hole Print-Free Zone & Back-Panel Barcode Rules"
+  caption="Do not place barcodes under back-panel straw zones. Leave a 9.0 x 16.0 mm (6 mm hole) or 11.0 x 18.0 mm (8 mm hole) unprinted area around the prepunched straw hole."
+/>

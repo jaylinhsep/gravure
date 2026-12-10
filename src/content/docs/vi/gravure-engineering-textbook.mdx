@@ -1,0 +1,200 @@
+---
+title: "Tài liệu kỹ thuật máy in ống đồng toàn tập: Chế bản trục, Dao gạt ESR, Lô ép NIPCO & Sấy 3T"
+description: "Giáo trình kỹ thuật máy in ống đồng biên dịch từ AGPC (Gravure, Flexography & Screen Printing): Nguyên lý in lõm, 3 phương pháp khắc trục (Carbon Tissue, Halftone, Helio Klischograph & Laser), cấu trúc trục đồng 320 µm, dao gạt ESR, lô ép NIPCO/ESA, hệ thống sấy 3T & lỗi mực Snowflaking/Whiskers."
+lang: "vi"
+slugKey: "gravure-engineering-textbook"
+order: 2
+section: "general"
+keywords: "tài liệu kỹ thuật máy in ống đồng, giáo trình in ống đồng, cấu tạo trục khắc ống đồng, dao gạt mực ESR, lô ép cao su Shore A, NIPCO roller, nguyên lý sấy 3T, Helio Klischograph, sửa lỗi trên máy in ống đồng"
+ogImage: "/images/manuals/agpc-gravure/two-colour-press.webp"
+sourcePdf: "AGPC Sivakasi — Gravure, Flexography & Screen Printing Textbook (Unit I, II, IV — 216 trang)"
+searchTags:
+  - gravure textbook
+  - carbon tissue
+  - helio klischograph
+  - three ts drying
+  - esr doctor blade
+  - nipco roller
+  - electrostatic assist
+  - solvent inks
+  - drawdown test
+  - snowflaking
+  - whiskers
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+
+Tài liệu kỹ thuật này được biên dịch hệ thống từ các chương chuyên sâu về công nghệ **In Ống Đồng (Rotogravure Printing)** trong giáo trình **Gravure, Flexography & Screen Printing** (Khoa Công nghệ In — AGPC, 216 trang), bổ sung nền tảng kỹ thuật vững chắc cho bài [Nguyên lý cấu tạo cơ bản](/vi/docs/fundamentals/) và phục vụ tra cứu khi [sửa lỗi trên máy in ống đồng](/vi/docs/operation/).
+
+## 1. So sánh 3 công nghệ in công nghiệp & Nguyên lý máy in ống đồng
+
+Giáo trình chia nhóm công nghệ in công nghiệp hiện đại theo cấu trúc bản mang hình ảnh (**Image Carrier**):
+* **In Flexo (Flexography — In nổi mềm):** Hình ảnh nằm cao hơn nền bản bằng cao su hoặc bản photopolymer (Cyrel/Nyloflex), cấp mực lỏng qua trục **Anilox**, phù hợp màng mỏng và bao bì linh hoạt đơn hàng vừa.
+* **In Lưới (Screen Printing):** Truyền mực đặc qua mắt lưới mở bằng thanh gạt cao su (squeegee).
+* **In Ống Đồng (Rotogravure — In lõm trực tiếp):** Toàn bộ phần tử hình ảnh được khắc lõm dưới bề mặt trục đồng mạ crôm. Bề mặt trục ngập/nhúng mực lỏng, [lưỡi dao gạt mực (Doctor Blade)](/vi/accessories/#doctor-blades) gạt sạch hoàn toàn mực tại vùng không in, sau đó lực ép cao của trục ép cao su (Impression Cylinder) kéo mực từ lòng ô khắc (cell) chuyển lên băng vật liệu.
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/two-colour-press.webp"
+  alt="Sơ đồ nguyên lý máy in ống đồng 2 màu kèm cấu tạo ô khắc lõm giữ mực"
+  title="Hình 1: Nguyên lý máy in ống đồng 2 màu & Vùng ô khắc lõm"
+  caption="Chỉ các ô khắc lõm giữ mực để in; bề mặt không khắc được dao gạt sạch hoàn toàn. Dây chuyền gồm Xả cuộn → 2 Trạm in & Buồng sấy → Thu cuộn / Cắt tờ / Gấp."
+/>
+
+* **Ưu điểm cốt lõi:** Chất lượng ảnh chuyển tông liên tục (continuous tone) vượt trội nhờ độ dày lớp mực thay đổi theo độ sâu ô khắc; tốc độ cực cao; độ ổn định màu trên các đơn hàng sản lượng lớn (tối thiểu hiệu quả kinh tế thường từ 50.000 bản/cuộn trở lên).
+* **Giới hạn kỹ thuật:** Chi phí và thời gian làm trục đồng ban đầu cao, khó chỉnh sửa trực tiếp sau khi khắc, và chữ cực mảnh dễ xuất hiện biên răng cưa (*sawtooth edge*) nếu không dùng khắc laser hoặc tram mịn.
+
+---
+
+## 2. Cấu trúc 3 lớp trục đồng & Quy trình tẩy – mạ tái sử dụng
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/cylinder-3-layers.webp"
+  alt="Mặt cắt cấu trúc các lớp Niken 1-3 micron, Đồng 80-320 micron và Crôm 5-8 micron trên lõi thép trục in ống đồng"
+  title="Hình 2: Mặt cắt cấu tạo các lớp mạ trục in ống đồng"
+  caption="Thông số điển hình theo giáo trình AGPC: Lõi thép nền (Base Steel) → Lớp niken lót (1–3 µm) → Lớp đồng khắc (80–320 µm) → Lớp mạ crôm cứng bảo vệ (5–8 µm)."
+/>
+
+Theo tài liệu AGPC:
+1. **Lõi thép nền (Base Steel Cylinder):** Cân bằng động chính xác (dạng trục liền ngõng *integral shaft* hoặc trục rỗng *hollow/shaftless*), được mạ một lớp đồng nền lâu dài.
+2. **Lớp đồng khắc (Engraving Copper Layer):** Phủ dày khoảng **320 µm** bằng điện phân. Độ dày này cho phép tái khắc khoảng **4 đơn hàng**; sau mỗi đơn hàng chỉ cần tiện/mài bóc bỏ khoảng **80 µm** đồng bề mặt để lộ lớp đồng sạch mới.
+3. **Lớp mạ crôm cứng (Hard Chrome Plating, 5–8 µm):** Sau khi khắc xong hình ảnh, bề mặt trục bắt buộc phải mạ crôm chống mài mòn trước lực tỳ ma sát liên tục của dao gạt thép. Trước khi tiện/bóc đồng tái sử dụng, bắt buộc **tẩy tách lớp crôm bằng axit clohydric (HCl)** trước khi gia công cơ khí.
+
+---
+
+## 3. Ba phương pháp chế bản khắc trục in ống đồng
+
+Giáo trình AGPC phân tích 3 thế hệ công nghệ tạo ô khắc (cell geometry) quyết định trực tiếp đến chất lượng truyền mực và khả năng giữ chi tiết:
+
+### Phương pháp A: Ăn mòn truyền thống dùng giấy than (Carbon Tissue / Conventional)
+Ô khắc có **bề rộng bằng nhau nhưng độ sâu thay đổi (5–40 µm)** tùy lượng ánh sáng xuyên qua phim dương bản tông liên tục (continuous tone) và lưới mạng 6–8 vạch/mm lên lớp gelatin nhạy sáng trước khi ăn mòn bằng dung dịch sắt(III) clorua ($FeCl_3$).
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/method-carbon-tissue.webp"
+  alt="Sơ đồ quy trình khắc trục in ống đồng bằng phương pháp Carbon Tissue truyền thống"
+  title="Hình 3: Quy trình chế bản Carbon Tissue (Ô khắc cùng chiều rộng, khác độ sâu)"
+  caption="Áp lực ép truyền giấy than lên trục đồng khoảng 1.300 psi; tế bào vùng tối ăn mòn sâu tới 38–40 µm, vùng sáng nông 3–4 µm."
+/>
+
+### Phương pháp B: Ăn mòn Halftone trực tiếp (Direct Transfer / Hard Dot)
+Phủ trực tiếp chất cảm quang (resist) lên trục đồng, phơi sáng bằng phim tram chấm cứng (screened halftone positive). Các ô khắc tạo thành có **độ sâu xấp xỉ nhau nhưng thay đổi diện tích miệng ô**.
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/method-halftone.webp"
+  alt="Sơ đồ quy trình khắc trục in ống đồng bằng phương pháp Halftone Direct"
+  title="Hình 4: Quy trình Halftone trực tiếp (Ô khắc cùng độ sâu, khác bề rộng)"
+  caption="Trục đồng được phủ lớp cảm quang trực tiếp qua vòng phủ (Coating ring), cho chấm mực sắc nét ở chữ và mảng đồ họa."
+/>
+
+### Phương pháp C: Khắc điện cơ Helio Klischograph & Khắc Laser trực tiếp (CTC)
+Phát triển bởi hãng **HELL (Đức)** *(xem thêm [Tài liệu bảo trì đầu khắc HELL & Lỗi Ringing/Dragging](/vi/docs/hell-engraving-service/))*, mũi dao kim cương cắt tạo ô hình kim tự tháp ngược với **độ sâu từ 2 đến 50 µm** tại tốc độ **2.800–5.000 ô/giây** (tiêu chuẩn **3.200 ô/giây**), thay đổi **đồng thời cả diện tích miệng ô lẫn độ sâu**.  
+Ngoài ra, công nghệ **Khắc Laser trực tiếp (Direct Laser Engraving)** như dòng *Laserstar* (Max Dätwyler, từ 1995) sử dụng chùm laser rắn khắc lớp mạ kẽm ở tần số tới **70 kHz**, giúp triệt tiêu đáng kể hiệu ứng răng cưa trên chữ siêu nhỏ và hỗ trợ tram tần số biến thiên (FM screening).
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/method-electronic-helio.webp"
+  alt="Sơ đồ quy trình khắc điện cơ Helio Klischograph tạo ô kim tự tháp ngược"
+  title="Hình 5: Quy trình khắc điện cơ Helio Klischograph (Thay đổi cả chiều rộng & độ sâu)"
+  caption="Dữ liệu số điều khiển trực tiếp đầu khắc kim cương (Computer-to-Cylinder), khắc từng ô kim tự tháp đối xứng trước khi mạ crôm và đưa lên máy in."
+/>
+
+---
+
+## 4. Hệ thống sấy ống đồng & Quy tắc "Three Ts"
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/dryer-slot-nozzles.webp"
+  alt="Sơ đồ tháp sấy khe phun đối xứng hai mặt băng giấy và màng trên máy in ống đồng"
+  title="Hình 6: Cấu tạo buồng sấy khe phun hai mặt (Slot Nozzles Dryer)"
+  caption="Luồng khí nóng thổi vào cả mặt trước và mặt sau băng vật liệu giúp bay hơi triệt để dung môi thấm ngược."
+/>
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/dryer-system-loop.webp"
+  alt="Sơ đồ tuần hoàn khí nóng từ quạt thổi qua gia nhiệt tới vòi phun sấy"
+  title="Hình 7: Vòng tuần hoàn khí nóng trong buồng sấy ống đồng"
+  caption="Khoảng 50% khí sấy được tuần hoàn qua bộ gia nhiệt (hơi, điện, gas hoặc dầu tải nhiệt) và 50% xả thải bù khí tươi."
+/>
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/dryer-exhaust-flow.webp"
+  alt="Sơ đồ quạt hút tuần hoàn và quạt xả khí dung môi ra hệ thống xử lý"
+  title="Hình 8: Kiểm soát áp suất âm & Quạt xả khí dung môi"
+  caption="Phải bảo đảm lưu lượng gió tươi pha loãng tối thiểu theo chuẩn an toàn cháy nổ (LEL) trước khi đưa qua hệ thu hồi dung môi hoặc đốt nhiệt (Incineration)."
+/>
+
+Nguyên lý cốt lõi của sấy ống đồng tuân theo quy tắc **"Three Ts"**:
+1. **Time (Thời gian lưu sấy):** Yếu tố quan trọng nhất, phụ thuộc chiều dài buồng sấy chia cho tốc độ chạy máy (m/phút).
+2. **Temperature (Nhiệt độ sấy):** Dễ điều chỉnh nhất nhưng không được quá cao vì làm co/giãn màng nhựa (gây [lỗi lệch chồng màu Misregister](/vi/docs/common-printing-defects-12/#7-lệch-chồng-màu-misregister)) hoặc làm khô màng ngoài trong khi nhốt dung môi bên dưới (*skinning*). Dải tham chiếu kinh điển trong giáo trình: **140–150 °F (~60–65 °C)** cho màng cellophane/nhựa nhạy nhiệt và **170–180 °F (~77–82 °C)** cho giấy và bìa carton.
+3. **Turbulence (Độ xoáy / Vận tốc gió đập):** Tăng vận tốc gió qua vòi phun khe giúp phá lớp khí bão hòa dung môi sát bề mặt mực, đẩy nhanh tốc độ bay hơi mà không cần tăng nhiệt độ quá gắt.
+
+> **Thu hồi dung môi & Đốt nhiệt (Solvent Recovery & Thermal Oxidation):** Để giảm phát thải VOC và tái sử dụng dung môi (như Toluene / Ethyl Acetate), khí thải buồng sấy được dẫn qua tháp **than hoạt tính** rồi dùng hơi nước tách ngược thu hồi, hoặc đưa qua lò oxy hóa nhiệt tận dụng nhiệt thải cấp ngược lại buồng sấy.
+
+---
+
+## 5. Kết cấu Dao gạt mực (Doctor Blade) & Góc gạt chuẩn
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/doctor-blade-counter-reverse.webp"
+  alt="Sơ đồ góc tỳ Counter Angle 18-20 độ và dao gạt nghịch chiều Reverse Doctor Blade"
+  title="Hình 9: Góc gạt xuôi Counter Angle (Trên) & Dao gạt nghịch chiều (Dưới)"
+  caption="Góc cài đặt ban đầu thường từ 18°–20°, khi chạy rà mòn ổn định tăng dần lên ~45°; góc càng dốc gạt càng sạch nhưng tăng mài mòn trục."
+/>
+
+* **Vật liệu chế tạo lưỡi dao:** Thép lò xo carbon tinh luyện điện xỉ **ESR (Electroslag Remelting)** siêu thẳng và đồng nhất (bản đánh bóng sáng hoặc tôi xanh đều có tính năng như nhau); thép không gỉ **Stainless Steel** cho mực gốc nước ăn mòn; hoặc **nhựa Polypropylene / Teflon / Nylon** cho các ứng dụng tráng phủ đặc thù. *(Tra cứu mã vật tư thực tế tại [Phân mục Dao gạt mực Heimann 2024](/vi/accessories/#doctor-blades)).*
+* **Thông số chuẩn:** Lưỡi dao gạt chính dày khoảng **0.15 – 0.25 mm** (0.004" – 0.015") kết hợp với **lưỡi đỡ (backing blade)** dày **0.76 mm**. Chiều dài hành trình lắc ngang (**oscillation/reciprocation**) lên tới ~6 cm giúp phân tán hạt bụi giấy, tránh tạo rãnh mòn cục bộ và giảm tối đa [lỗi sọc dao Streaking](/vi/docs/eurosac-printing-defects/#16-xước-trục--sọc-dao-scoring--streaking).
+* **Hệ hai dao (Pre-doctoring blade):** Trên các máy siêu tốc độ, lắp thêm dao gạt sơ bộ giúp giảm màng mực còn ~0.5 mm trước khi tới dao chính, giảm mạnh áp lực tỳ và tăng tuổi thọ lớp crôm.
+
+---
+
+## 6. Trục ép cao su (Impression Roller), Chống võng NIPCO & Trợ tĩnh điện ESA
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/nipco-impression-roller.webp"
+  alt="Mặt cắt nguyên lý trục ép chống võng NIPCO dùng đệm thủy tĩnh bên trong ống lót quay"
+  title="Hình 10: Nguyên lý Trục ép chống võng thủy tĩnh (NIPCO / Swimming Roller)"
+  caption="Các xi-lanh thủy lực đỡ bên trong trục tĩnh đẩy đều lên ống lót quay, triệt tiêu độ võng tâm trên máy khổ rộng (> 60 inch) và làm mát nhờ dòng dầu thủy lực."
+/>
+
+1. **Lớp bọc & Độ cứng Shore A:** Lõi thép bọc cao su tổng hợp (như Neoprene / NBR / PU) dày **12–20 mm**. Vật liệu nhám/cứng như giấy Kraft hoặc bìa carton cần lô ép cứng (**~90 Shore A**), còn màng nhựa hoặc cellophane cần lô mềm hơn (**~60 Shore A**).
+2. **Độ võng (Deflection) & Hệ chống võng:** Ở máy khổ rộng trên 60 inch tốc độ cao, hai đầu trục bị ép làm giữa trục bị võng làm hụt lực ép ở tâm khổ màng. Giải pháp gồm: (a) Hệ 3 trục có **trục đỡ lưng (Back-up roll)**; hoặc (b) **Trục chống võng thủy tĩnh NIPCO / Swimming roll** tạo lực ép đồng nhất tuyệt đối dọc suốt chiều ngang.
+3. **Hệ thống trợ truyền mực tĩnh điện (ESA — Electrostatic Assist):** Phát điện áp cao ngay tại khe ép nip tạo trường tĩnh điện kéo hạt mực vọt ra khỏi ô khắc lên bề mặt giấy nhám, giúp xử lý dứt điểm lỗi mất hạt (**Snowflaking**).
+
+---
+
+## 7. Hệ mực ống đồng, Pha dung môi & Lỗi Snowflaking / Whiskers
+
+| Nhóm công thức dung môi pha loãng (AGPC) | Thành phần tỷ lệ khuyến nghị | Ứng dụng điều chỉnh khi chạy máy |
+| :--- | :--- | :--- |
+| **Hệ bay hơi Chậm (Slow)** | 1 phần *n-Propyl Acetate* : 1 phần *Ethanol* | Chống bít ô tram, giảm khô nhanh ở tốc độ thấp / thời tiết nóng. |
+| **Hệ bay hơi Trung bình (Regular)** | 2 phần *Ethyl Acetate* : 1 phần *Ethanol* : 1 phần *Toluene* | Mức cân bằng tiêu chuẩn cho đa số đơn hàng tốc độ định mức. |
+| **Hệ bay hơi Nhanh (Fast)** | 4 phần *Ethyl Acetate* : 2 phần *Ethanol* | Hỗ trợ sấy khô triệt để khi tăng tốc độ máy tối đa hoặc đơn hàng nhiều lớp mực. |
+
+Bên cạnh mực gốc dung môi truyền thống, giáo trình cũng đề cập đầy đủ **Mực gốc nước (Water-based)** an toàn cháy nổ, **Mực UV** (lưu ý hiệu ứng ức chế oxy ở bề mặt cần phủ khí trơ Nitơ hoặc tăng nồng độ chất khơi mào quang) và **Mực EB (Electron Beam)** không cần photoinitiator.
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/drawdown-test.webp"
+  alt="Ảnh minh họa bài test kéo thanh mực Drawdown test trên thẻ đen trắng kiểm tra độ đục và màu sắc"
+  title="Hình 11: Bài kiểm tra kéo thanh mực chuẩn (Drawdown Test)"
+  caption="Kéo mẫu mực bằng thanh quấn dây chuẩn trên nền giấy đối chiếu trắng–đen để kiểm tra nhanh tông màu, độ phủ đục và độ mịn phân tán hạt pigment."
+/>
+
+### Lỗi tĩnh điện & Tuyết rơi (Whiskers & Snowflaking)
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/defect-snowflaking.webp"
+  alt="Ảnh mẫu lỗi Snowflaking xuất hiện các đốm trắng lấm tấm như tuyết rơi do thiếu tiếp xúc ô mực"
+  title="Hình 12: Lỗi Snowflaking / Mất hạt trên nền giấy nhám"
+  caption="Các đốm trắng như tuyết rơi do bề mặt giấy không chạm hết vào mực trong ô khắc; giải pháp chuẩn là dùng giấy láng hơn kết hợp hệ thống ESA."
+/>
+
+<PdfFigure
+  src="/images/manuals/agpc-gravure/defect-whiskers.webp"
+  alt="Ảnh phóng đại 15-20x lỗi râu tĩnh điện Whiskers mọc quanh nét chữ in ống đồng"
+  title="Hình 13: Lỗi Râu tĩnh điện — Whiskers (Phóng đại 15–20x)"
+  caption="Các sợi râu mực tua tủa quanh chữ do tích tụ tĩnh điện. Lưu ý quan trọng: hệ thống ESA tuy trị được Snowflaking nhưng lại làm NẶNG THÊM lỗi Whiskers nếu không khử tĩnh điện đầy đủ!"
+/>
+
+---
+
+<div class="callout">
+  <strong>Đối chiếu sửa lỗi thực chiến tại xưởng:</strong> Nếu máy đang gặp lỗi <a href="/vi/docs/viscosity-gravure-troubleshooting/">bọt mực, bít tram hay sọc dao</a>, hãy kiểm tra ngay bộ <a href="/vi/docs/operation/">quy trình sửa lỗi trên máy in ống đồng 5 bước</a> hoặc soi trực tiếp vào <a href="/vi/docs/eurosac-printing-defects/">bộ 17 ảnh lỗi in EUROSAC</a>.
+</div>

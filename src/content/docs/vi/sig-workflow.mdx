@@ -1,0 +1,107 @@
+---
+title: "Quy trình vận hành, Chiết rót & Chế bản SIG V7"
+description: "Hình ảnh hướng dẫn trực quan trích trực tiếp từ SIG Artwork Manual V7 (cấu trúc carton 5 lớp, máy in 5 trạm, máy chiết rót vô trùng 9 bước, lưu đồ duyệt proof và keyline)."
+lang: "vi"
+slugKey: "sig-workflow"
+order: 4
+section: "sig-specific"
+keywords: "quy trình vận hành máy in ống đồng, tài liệu kỹ thuật máy in ống đồng, chiết rót vô trùng SIG V7, keyline bao bì"
+ogImage: "/images/sig-v7/sig-workflow-diagram.webp"
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+import SigFillingProcess from '../../../components/SigFillingProcess.astro';
+
+Tài liệu gốc **SIG Artwork Manual for Rotogravure Printing V7 (`I-G-0146-en`)** liên kết chặt chẽ giữa quy trình in ống đồng trên cuộn bìa, gia công phôi hộp (**sleeve**) và dây chuyền **chiết rót vô trùng 9 bước** tại nhà máy khách hàng. Dưới đây là đầy đủ hình ảnh hướng dẫn trực quan kèm giải thích chi tiết bằng tiếng Việt.
+
+## 1. Cấu trúc vật liệu carton 5 lớp & Dòng sản phẩm SIG (Trang 03 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/carton-structure.webp"
+  alt="Cấu trúc 5 lớp vật liệu carton SIG Bloc và SIG Fit"
+  title="Cấu tạo 5 lớp & Quá trình tạo phôi hộp (SIG Bloc / SIG Fit)"
+  caption="Từ trên xuống: Bìa cứng nền (Raw board) → Phủ PE giữa → Màng nhôm (Aluminium) → Phủ PE trong → In ống đồng lên lớp PE ngoài → Bế nếp (Creasing & punching) → Gấp và hàn đường dọc (Folding & sealing) → Đóng thùng phôi (Sleeve dispatch)."
+/>
+
+## 2. Nguyên lý khắc trục & Máy in ống đồng SIG (Trang 04 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/printing-cylinder-3d.webp"
+  alt="Cấu trúc trục khắc ống đồng lõi thép mạ đồng và crôm"
+  title="Cấu tạo trục in ống đồng và đầu kim kim cương"
+  caption="Trục gồm lõi thép phủ lớp đồng để đầu kim kim cương khắc hình ảnh ngược trực tiếp từ dữ liệu số, sau đó được mạ crôm bảo vệ bề mặt chống mòn."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/printing-machine-schema.webp"
+  alt="Sơ đồ dây chuyền máy in ống đồng 5 màu SIG"
+  title="Sơ đồ dây chuyền máy in 5 trạm màu (M, C, Y, Blue, Black)"
+  caption="Cuộn vật liệu laminate chạy qua 5 trạm màu có buồng sấy khí nóng ở phía trên mỗi trạm trước khi đi tới cụm thu cuộn (Rewinder)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/printing-unit-schema.webp"
+  alt="Sơ đồ chi tiết một trạm in ống đồng"
+  title="Cơ chế truyền mực tại một trạm in đơn lẻ"
+  caption="Trục in nhúng trực tiếp vào máng mực lỏng độ nhớt thấp, dao gạt (doctor blade) gạt sạch mực thừa ở vùng không in trước khi trục ép truyền mực lên băng vật liệu."
+/>
+
+## 3. Quy trình 9 bước trên máy chiết rót vô trùng (Trang 05 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/filling-machine-diagram.webp"
+  alt="Sơ đồ mặt cắt 3D máy chiết rót vô trùng 9 bước SIG"
+  title="Mặt cắt tổng thể máy chiết rót vô trùng SIG (Các trạm 1 đến 9)"
+  caption="Phôi hộp từ khay nạp (1) đi qua bánh quay mandrel (2–5) để tạo và ép đáy lõm, vào buồng vô trùng (6A tiệt trùng H₂O₂, 6B sấy khí nóng vô trùng, 6C rót 2 giai đoạn), hàn đỉnh siêu âm (7), gập tai đỉnh (8) và ra băng tải (9)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/filling-steps-detail.webp"
+  alt="Chi tiết thao tác từng bước từ 1 đến 9 trong máy chiết rót SIG"
+  title="Minh họa từng thao tác cơ khí từ bước 1 đến bước 9"
+  caption="Chi tiết cách tách mở phôi, thổi khí nóng kích hoạt PE đáy, ép đáy lõm, tiệt trùng H₂O₂ và hàn kín đỉnh bằng sóng siêu âm."
+/>
+
+Bạn cũng có thể bấm trực tiếp vào từng số trạm (`1` đến `9`) ở mô hình tương tác bên dưới để tra cứu nhanh bằng tiếng Việt:
+
+<SigFillingProcess lang="vi" />
+
+## 4. Lưu đồ quy trình Chế bản, Duyệt Proof & Khắc trục (Trang 06 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/sig-workflow-diagram.webp"
+  alt="Lưu đồ quy trình chế bản duyệt proof và khắc trục SIG"
+  title="Lưu đồ kiểm soát chất lượng Chế bản & Phê duyệt trục in"
+  caption="Lưu đồ khép kín gồm 3 vòng lặp kiểm tra: Vòng chỉnh sửa nội bộ (proof chưa đạt), Vòng chỉnh sửa theo yêu cầu khách hàng và Vòng nghiệm thu test proof của trục đồng thực tế trước khi sản xuất hàng loạt."
+  maxWidth="760px"
+/>
+
+## 5. Vùng Keyline, Hàn siêu âm, Đường hàn dọc & Lỗ ống hút (Trang 07, 11, 14, 17 PDF)
+
+<PdfFigure
+  src="/images/sig-v7/keyline-layout.webp"
+  alt="Cấu trúc bản vẽ khuôn phẳng Keyline của bao bì SIG"
+  title="Bản vẽ khuôn phẳng Keyline chuẩn (Back Panel Divided)"
+  caption="Quy định rõ vùng hình ảnh (Lay-out area), vùng cấm in tại tai dán & đầu nắp (Print free ear area), vùng hàn đỉnh/đáy (Print free sealing area), dấu chồng màu (Register marks) và mã số bản in."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/ultrasonic-sealing.webp"
+  alt="Minh họa vùng hàn đỉnh siêu âm trên hộp SIG"
+  title="Vùng hàn đỉnh siêu âm & In hạn sử dụng trên đỉnh hộp"
+  caption="Ngàm siêu âm ép và hàn kín phần đỉnh hộp ngay phía trên mức sản phẩm (mục 2); ngày hết hạn (Best before date) được in phun trên mép hàn đỉnh (mục 4)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/seam-misalignment.webp"
+  alt="Minh họa dung sai sai lệch đường hàn dọc ± 2.0 mm"
+  title="Dung sai sai lệch đường hàn dọc (± 2.0 mm theo phương ngang)"
+  caption="Do dung sai máy bế và máy dán dọc, chữ nhỏ đặt cắt ngang đường hàn dọc có thể bị hụt hoặc lệch nét (vòng đỏ). Cần giữ mọi chữ trong ranh giới type area marking (vòng xanh)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/straw-hole-rules.webp"
+  alt="Quy định vùng trắng quanh lỗ ống hút trên bao bì SIG"
+  title="Quy định chừa trắng quanh lỗ ống hút & Cấm đặt mã vạch mặt sau"
+  caption="Không đặt mã vạch tại vị trí dán ống hút mặt sau. Chừa vùng trắng không in tối thiểu 9.0 x 16.0 mm (lỗ 6 mm) hoặc 11.0 x 18.0 mm (lỗ 8 mm) để tránh mực dính lên lớp nhôm khi đục lỗ."
+/>

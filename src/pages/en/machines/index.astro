@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MachineDirectory from '../../../components/MachineDirectory.astro';
+---
+
+<BaseLayout
+  title="20 Popular Rotogravure Press Models & Technical Manuals | GravureDocs"
+  description="Technical directory covering 20 industrial rotogravure presses (BOBST, W&H, Uteco, Comexi, Cerutti, Fuji Kikai, Beiren, Hsing Wei) with ELS/MLS specs, SOPs, and spare parts."
+  keywords="rotogravure press models, rotogravure printing technical manual, BOBST RS 6003, WH Heliostar II, Beiren FR450, gravure spare parts"
+  lang="en"
+  currentPath="/en/machines/"
+  alternateUrl="/vi/machines/"
+  breadcrumbs={[
+    { label: 'Rotogravure Technical Docs', href: '/en/' },
+    { label: '20 Press Models' },
+  ]}
+>
+  <div class="container">
+    <section class="opening-stage">
+      <div class="opening-header">
+        <div class="opening-copy">
+          <h1>
+            <span class="gradient-text">20 popular rotogravure</span> press models
+          </h1>
+          <p>
+            Organized across 4 regional groups with verified speed, web width, repeat range, ELS/MLS drive specs, <a href="/en/docs/operation/">troubleshooting SOPs</a>, and compatible spare-part links.
+          </p>
+        </div>
+
+        <a class="btn-primary" href="/en/accessories/">
+          Accessories &amp; Spares
+        </a>
+      </div>
+    </section>
+
+    <MachineDirectory lang="en" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,69 @@
+{
+  "lang": "vi",
+  "diagramKey": "cylinder-structure",
+  "title": "Cấu trúc trục khắc ống đồng",
+  "subtitle": "Cấu tạo 3 lớp (Lõi thép, Lớp đồng khắc, Lớp mạ crôm) và cơ chế đầu kim kim cương khắc các ô tram.",
+  "aspectRatio": "16 / 9",
+  "parts": [
+    {
+      "id": "steel-core",
+      "code": "CYL-ST",
+      "name": "Lõi thép chịu lực (Steel Core)",
+      "zone": "Phần lõi trục in",
+      "x": 27.6,
+      "y": 42.6,
+      "summary": "Thân trụ thép rỗng hoặc trục đặc có độ cân bằng động cao, đảm bảo trục không rung lắc khi máy chạy tốc độ 150 đến 300 m/phút.",
+      "specs": [
+        { "label": "Chức năng", "value": "Chịu mô-men xoắn & áp lực ép" },
+        { "label": "Tái sử dụng", "value": "Tẩy đồng cũ để mạ khắc lại" }
+      ],
+      "maintenance": "Kiểm tra độ đảo trục (runout), bề mặt ngõng trục và bạc đạn hai đầu trước khi gá lên máy.",
+      "defects": "Trục cong hoặc lệch tâm gây rung máy, sọc ngang chu kỳ (gear/bounce mark) và sai chồng màu."
+    },
+    {
+      "id": "copper-layer",
+      "code": "CYL-CU",
+      "name": "Lớp đồng khắc & Đầu kim kim cương",
+      "zone": "Lớp mang dữ liệu thiết kế",
+      "x": 48.4,
+      "y": 33.0,
+      "summary": "Lớp đồng mỏng mạ trên lõi thép để đầu kim kim cương khắc hình ảnh ngược (mirror image) trực tiếp từ dữ liệu số.",
+      "specs": [
+        { "label": "Công nghệ chuẩn", "value": "Khắc cơ điện tử kim cương" },
+        { "label": "Khắc đặc biệt SIG", "value": "HQH (< 0.20 mm) & XT (< 0.15 mm)" }
+      ],
+      "maintenance": "Đánh bóng đồng chuẩn xác trước khi khắc và kiểm tra độ sâu ô tram sau khắc thử.",
+      "defects": "Độ cứng đồng không đồng đều làm kích thước ô tram sai lệch, dẫn đến sai tông màu khi in."
+    },
+    {
+      "id": "engraved-cells",
+      "code": "CYL-CL",
+      "name": "Chi tiết ô tram khắc lõm (Engraved Cells)",
+      "zone": "Vùng chứa & truyền mực",
+      "x": 50.0,
+      "y": 74.1,
+      "summary": "Hàng triệu ô lõm siêu nhỏ quyết định lượng mực truyền lên màng. Với mã vạch, cần giảm độ rộng nét khoảng 30 µm để bù độ loang mực.",
+      "specs": [
+        { "label": "Góc tram mẫu SIG", "value": "60/2-130°, 60/0-140°, 60/3-140°" },
+        { "label": "Ngưỡng tràn ô mực", "value": "55% đến 65% (Flooding limit)" }
+      ],
+      "maintenance": "Dùng kính lúp soi tram (linen tester) kiểm tra hình dạng ô mực và mức độ loang mép ở tông 60%.",
+      "defects": "Mực tràn khỏi mép ô ở vùng 55% đến 65% làm tối tông màu; sắc tố nhũ lớn không lọt ô gây sọc."
+    },
+    {
+      "id": "chrome-layer",
+      "code": "CYL-CR",
+      "name": "Lớp mạ crôm bảo vệ (Chrome Plating)",
+      "zone": "Lớp bề mặt ngoài cùng",
+      "x": 70.8,
+      "y": 40.7,
+      "summary": "Sau khi khắc xong lớp đồng, trục được mạ phủ một lớp crôm siêu cứng để chịu ma sát liên tục của lưỡi dao gạt thép.",
+      "specs": [
+        { "label": "Vai trò", "value": "Chống mài mòn dao gạt & ăn mòn" },
+        { "label": "Độ nhẵn bề mặt", "value": "Đảm bảo dao gạt sạch hoàn toàn" }
+      ],
+      "maintenance": "Theo dõi dấu hiệu trầy xước hoặc mòn lộ lớp đồng vàng sau các đơn hàng chạy số lượng lớn.",
+      "defects": "Mòn lớp crôm làm dao gạt không sạch mực ở vùng trắng (scumming) hoặc làm xước rách trục."
+    }
+  ]
+}

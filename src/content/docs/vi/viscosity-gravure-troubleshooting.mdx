@@ -1,0 +1,194 @@
+---
+title: "Sửa lỗi trên máy in ống đồng theo độ nhớt & dòng mực (Norcross NVC — 28 lỗi)"
+description: "Tài liệu dịch trọn bộ 28 lỗi truyền mực, độ nhớt, dung môi, dao gạt và trục khắc từ cẩm nang Norcross / Saint Clair Systems kèm cách khắc phục lỗi máy in ống đồng tại xưởng."
+lang: "vi"
+slugKey: "viscosity-gravure-troubleshooting"
+order: 11
+section: "operation"
+keywords: "sửa lỗi trên máy in ống đồng, khắc phục lỗi máy in ống đồng, tài liệu kỹ thuật máy in ống đồng, độ nhớt mực in ống đồng, Norcross NVC, bít ô tram, sọc dao, bọt mực"
+ogImage: "/images/manuals/nvc/ink-fountain-nozzle.webp"
+sourcePdf: "Norcross / Saint Clair Systems — Gravure Troubleshooting Guide (NVC eGuide, 20 trang)"
+searchTags:
+  - abrasion
+  - bleeding
+  - cell plugging
+  - color shift
+  - cylinder wear
+  - dot skip
+  - fisheyes
+  - foaming
+  - misting
+  - mottling
+  - pinholes
+  - scumming
+  - streaking
+  - trapping
+  - độ nhớt mực
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+
+Tài liệu kỹ thuật này được biên dịch đầy đủ từ cẩm nang **Gravure Troubleshooting Guide: Improving Ink Flow for Accurate Impressions** do **Norcross & Saint Clair Systems** biên soạn, tập trung vào việc kiểm soát độ nhớt, cân bằng dung môi và xử lý nhanh **28 nhóm lỗi thường gặp khi sửa lỗi trên máy in ống đồng**.
+
+<PdfFigure
+  src="/images/manuals/nvc/ink-fountain-nozzle.webp"
+  alt="Cụm cấp mực và tuần hoàn độ nhớt vào máng mực máy in ống đồng"
+  title="Kiểm soát dòng chảy & độ nhớt mực in ống đồng (Norcross / Saint Clair Systems)"
+  caption="Độ nhớt ổn định tại vòi cấp mực là điều kiện tiên quyết để ô khắc (cell) điền đầy đều và truyền mực chính xác qua dao gạt ở tốc độ cao."
+/>
+
+## Bảng tổng hợp tra cứu nhanh 28 lỗi trên máy in ống đồng
+
+Để **khắc phục lỗi máy in ống đồng** kịp thời trước khi phát sinh phế phẩm hàng loạt, kỹ thuật viên cần đối chiếu đồng thời 3 nhóm yếu tố: **độ nhớt/dung môi**, **dao gạt/trục khắc** và **lô ép/sấy**. Xem thêm [quy trình vận hành 5 bước & bảng sửa lỗi tổng hợp](/vi/docs/operation/) hoặc đối chiếu hình chụp thực tế tại [hướng dẫn 17 lỗi in EUROSAC](/vi/docs/eurosac-printing-defects/).
+
+## Phần 1: Nhóm lỗi độ nhớt, dòng chảy và bề mặt mực (Lỗi 1–14)
+
+### 1. Mài mòn & Trầy xước màng mực (Abrasion)
+* **Hiện tượng:** Xuất hiện các vết xước gián đoạn, không đều trên hình ảnh đã in; trục/lô bị mòn sớm.
+* **Nguyên nhân:** (1) Hạt màu mực nghiền chưa đạt độ mịn chuẩn; (2) Chọn sai loại mực cho đơn hàng hoặc mực không tương thích với dung môi; (3) Mực khô quá chậm; (4) Trộn lẫn các loại mực không tương thích.
+* **Cách khắc phục:** Nghiền lại pigment đạt chuẩn kỹ thuật; kiểm tra lại tính tương thích giữa mực – vật liệu – dung môi; kiểm tra tốc độ bay hơi dung môi; tuyệt đối không trộn lẫn các dòng mực khác hệ nhựa.
+
+### 2. Lem mực / Nhòe màu (Bleeding or Smearing)
+* **Hiện tượng:** Màu in bị loang sang lớp keo ghép hoặc lớp phủ bóng (varnish/coating) đi sau.
+* **Nguyên nhân:** (1) Dùng sai hệ hạt màu pigment; (2) Lớp phủ hoặc keo ghép hòa tan ngược (re-wetting) lớp mực nền; (3) Độ nhớt mực quá cao; (4) Công thức pha dung môi chưa chuẩn.
+* **Cách khắc phục:** Phối hợp nhà cung cấp mực điều chỉnh lại công thức kháng dung môi/keo; giảm độ nhớt hoặc giảm chiều dày màng mực; điều chỉnh tỷ lệ dung môi nhanh/chậm bay hơi cho phù hợp tốc độ máy.
+
+### 3. Bít ô tram / Khô mực trong ô khắc (Cell Plugging / Drying in)
+* **Hiện tượng:** Hạt tram in ra bị yếu, lốm đốm không đều; cặn mực hoặc lớp phủ đóng khô trong ô khắc không tự tan lại khi quay qua máng mực. *(Xem thêm ảnh mẫu [hiện tượng Mất nét / Skip out](/vi/docs/eurosac-printing-defects/#9-mất-nét--nhảy-mực--thiếu-mực-missing-print--skip-out)).*
+* **Nguyên nhân:** Ô khắc bị bít bởi bụi giấy, xơ màng, cặn mực khô hoặc tạp chất keo phủ.
+* **Cách khắc phục:** Kiểm tra độ bền bề mặt vật liệu/giấy tránh bong bụi; tăng nhẹ nhiệt độ máng mực nếu cần nhưng **luôn bảo đảm nhiệt độ máng mực cao hơn điểm sương (dew point)** để tránh đọng ẩm; dùng dung môi chậm (retarder) khi chạy tốc độ thấp.
+
+### 4. Lệch tông màu / Sai sắc thái (Color / Hue Shift)
+* **Hiện tượng:** Dao động chồng màu (register) hoặc biến thiên điều kiện chạy làm tông màu tổng thể bị lệch khỏi mẫu chuẩn.
+* **Nguyên nhân:** (1) Cấu hình ô khắc trên trục chưa đúng; (2) Mắt đọc chồng màu bị lệch tâm; (3) Nhiệt buồng sấy quá cao làm co giãn vật liệu; (4) Chạy sai chồng màu; (5) Độ nhớt mực quá cao.
+* **Cách khắc phục:** Xác nhận đúng mã trục khắc của đơn hàng; căn chỉnh lại vị trí cảm biến register (xem nhóm [cảm biến BST & hệ truyền động ELS](/vi/accessories/#register-drive-electronics)); hạ nhiệt sấy phù hợp độ bền nhiệt màng; chỉnh lại chồng màu và điều chỉnh độ nhớt mực về chuẩn.
+
+### 5. Màu in quá đậm (Color Too Strong)
+* **Hiện tượng:** Màu in thực tế sậm hơn tiêu chuẩn (đặc biệt khi dùng mực gốc đậm đặc).
+* **Nguyên nhân:** (1) Thể tích ô khắc quá lớn; (2) Độ nhớt mực quá cao; (3) Khắc/ăn mòn trục sai thông số; (4) Sai chủng loại vật liệu nền; (5) Nồng độ hạt màu trong mực quá cao.
+* **Cách khắc phục:** Giảm thể tích ô khắc hoặc giảm độ nhớt về chuẩn đạt màu; rà soát đúng trục khắc và vật liệu nền; bổ sung dầu loãng không màu (**extender / varnish**) để hạ cường độ màu.
+
+### 6. Màu in quá nhạt (Color Too Weak)
+* **Hiện tượng:** Màu in thực tế thiếu lực, nhạt hơn chuẩn so với proof.
+* **Nguyên nhân:** (1) Trục đồng đã mòn sau nhiều lần chạy; (2) Độ nhớt mực quá thấp; (3) Lắp nhầm trục hoặc trục bị bẩn/bít ô; (4) Độ cứng cao su lô ép (durometer) quá cứng; (5) Nồng độ màu của mực quá yếu.
+* **Cách khắc phục:** Kiểm tra độ mòn trục để đánh bóng/mạ lại hoặc nạp thêm mực tinh (**toner**); điều chỉnh tăng độ nhớt; vệ sinh tẩy cặn ô khắc; kiểm tra thay thế [trục ép cao su đúng độ cứng Shore A](/vi/accessories/#ink-pumps-pneumatics); bổ sung toner hoặc giảm tỷ lệ extender.
+
+### 7. Biến thiên màu không ổn định theo thời gian (Color Variation)
+* **Hiện tượng:** Màu sắc giữa đầu cuộn, giữa cuộn và cuối cuộn trôi không đồng đều.
+* **Nguyên nhân:** (1) Thiếu đo kiểm và ổn định độ nhớt tự động; (2) Lưu lượng cấp mực, dung môi và varnish không ổn định; (3) Quy trình lên bài/cài đặt giữa các ca thiếu đồng nhất; (4) Trộn mực cũ – mới hoặc mực khác hệ; (5) Khuấy trộn thùng mực không đều.
+* **Cách khắc phục:** Áp dụng bộ điều khiển đo độ nhớt tự động hoặc lịch đo cốc định kỳ; hiệu chuẩn [bơm mực màng & đường cấp tuần hoàn](/vi/accessories/#ink-pumps-pneumatics); chuẩn hóa SOP kiểm tra trước chạy máy; khuấy kỹ mực trước và trong khi in.
+
+### 8. Mòn trục khắc & Trầy lớp crôm (Cylinder Wear)
+* **Hiện tượng:** Bề mặt lớp mạ crôm bị mòn bóng, xước vòng hoặc bong rỗ sớm.
+* **Nguyên nhân:** (1) Lớp mạ crôm chưa đủ độ dày/độ cứng chuẩn; (2) Tạp chất rắn kẹt dưới dao gạt làm biến dạng cạnh dao; (3) Bề mặt trục lồi lõm không đồng tâm; (4) Tách lớp mạ/vỏ đồng; (5) Mực khô quá nhanh tăng ma sát khô; (6) Mực có tính mài mòn cao (nhũ/trắng TiO₂).
+* **Cách khắc phục:** Kiểm tra độ dày, độ cứng (Vickers HV) và độ dẻo lớp mạ; lắp lưới lọc tinh và thay mực bẩn; đánh bóng lại hoặc mạ crôm/khắc lại trục; cân chỉnh lại hệ dung môi chống khô quá nhanh; bảo đảm hạt pigment nghiền mịn. *(Xem thêm nhóm [dao gạt mực chuẩn & bể mạ trục Heimann](/vi/accessories/#doctor-blades)).*
+
+### 9. Nhảy hạt tram / Thiếu điểm tram (Dot Skip)
+* **Hiện tượng:** Xuất hiện các đốm trắng ngẫu nhiên trong vùng nền bệt hoặc thiếu hạt tram không in được.
+* **Nguyên nhân:** (1) Mực khô quá nhanh trước khi kịp chuyển sang màng; (2) Lực ép tại khe nip chưa chuẩn; (3) Trục chưa được cấp mực đều; (4) Độ nhớt quá cao; (5) Lưu lượng bơm/máng mực thiếu.
+* **Cách khắc phục:** Rà soát tỷ lệ dung môi chậm; chỉnh lại lực ép lô cao su; kiểm tra vòi phun/máng cấp mực và lọc đường hồi; hạ độ nhớt về dải tiêu chuẩn; kiểm tra mức mực thùng chứa và công suất bơm.
+
+### 10. Tiêu hao mực quá mức (Excessive Ink Consumption)
+* **Hiện tượng:** Số mét màng in được trên mỗi kg mực thấp hơn định mức thiết kế.
+* **Nguyên nhân:** (1) Độ nhớt quá cao; (2) Cường độ màu đang quá mạnh nhưng chạy dày lớp mực; (3) Mực cũ, kém chất lượng; (4) Thể tích ô trục/lô truyền quá lớn; (5) Lô ép hoặc lô định lượng quá mềm; (6) Thất thoát mực khi khởi động và dừng máy.
+* **Cách khắc phục:** Giảm độ nhớt; dùng extender chuẩn cân lại lực màu; kiểm tra hạn sử dụng mực; chọn đúng thể tích ô khắc/anilox và độ cứng lô ép; tối ưu hóa quy trình nạp – xả mực đầu/cuối ca.
+
+### 11. Hiện tượng Mắt cá (Fisheyes)
+* **Hiện tượng:** Trên mảng bệt chỉ bám mực lốm đốm dạng chấm rời hoặc lỗ tròn giống mắt cá.
+* **Nguyên nhân:** (1) Mực khô quá nhanh; (2) Phụ gia trong mực không tương thích hoặc nhiễm dầu/silicone; (3) Khuấy trộn mực chưa đồng nhất.
+* **Cách khắc phục:** Cân lại tỷ lệ mực – dung môi; kiểm tra nguồn nhiễm dầu khí nén/silicone và liên hệ kỹ thuật nhà cung cấp mực; khuấy đảo liên tục bằng máy khuấy chuẩn.
+
+### 12. Tách lớp / Nổi màng váng trên mực (Float / Film on Ink)
+* **Hiện tượng:** Bề mặt mực xuất hiện lớp màng váng hoặc tách pha nhựa/bột màu.
+* **Nguyên nhân:** (1) Mực quá hạn hoặc nhiễm bẩn dung môi; (2) Phụ gia không tương thích; (3) Khuấy trộn không đủ lực.
+* **Cách khắc phục:** Kiểm tra hóa tính mực tại phòng thí nghiệm/mực pha, thay lô mực mới; kiểm tra phụ gia tương thích với nhà cung cấp; bật khuấy trộn đều trong thùng cấp.
+
+### 13. Tạo bọt trong thùng & máng mực (Foaming)
+* **Hiện tượng:** Bọt khí nổi dày ở thùng cấp, bơm tuần hoàn hoặc máng dao gạt, gây khuyết mảng in và sai số đo độ nhớt. *(Xem ảnh minh họa thực tế tại [Mục 3: Tạo bọt mực — EUROSAC](/vi/docs/eurosac-printing-defects/#3-tạo-bọt-mực-foaming)).*
+* **Nguyên nhân:** (1) Đường ống hút bị hở khí hoặc bơm hút lọt không khí; (2) Mực trong máng tụt thấp hở đầu hồi; (3) Ống hồi mực đặt cao gây rơi tạo bọt; (4) Độ nhớt quá cao giữ bọt; (5) Chọn sai dòng mực; (6) Vệ sinh sót xà phòng/hóa chất rửa.
+* **Cách khắc phục:** Kiểm tra độ kín phớt bơm, siết chặt cổ dê đường hút; giữ ngập mức mực trong máng; hạ thấp đầu ống hồi chạm đáy/mép mực; điều chỉnh giảm độ nhớt giúp thoát khí; kiểm tra lại vệ sinh trước khi cấp mực mới.
+
+### 14. Độ bóng quá cao hoặc quá mờ (Gloss Too High or Low)
+* **Hiện tượng:** Độ bóng bề mặt bản in không đạt thông số yêu cầu của khách hàng.
+* **Nguyên nhân:** Độ nhớt sai chuẩn (độ nhớt thấp làm giảm độ bóng, độ nhớt quá cao làm bóng gắt hoặc sần), phụ gia giảm/tăng bóng chưa đúng, hoặc khuấy trộn hạt sáp/mờ chưa đều.
+* **Cách khắc phục:** Điều chỉnh độ nhớt đúng dải quy định; thêm extender tăng bóng hoặc chất làm mờ theo công thức chuẩn; khuấy đều hoàn toàn trước khi bơm lên máy.
+
+---
+
+## Phần 2: Nhóm lỗi sấy, truyền mực, bề mặt và dao gạt (Lỗi 15–28)
+
+### 15. Mực khô quá nhanh (Ink Drying Too Fast)
+* **Hiện tượng:** Mực không truyền kịp từ ô khắc sang vật liệu, dễ gây bít tram và xước dao.
+* **Nguyên nhân:** Sai tỷ lệ dung môi nhanh; hơi ẩm tích tụ làm phá nhựa mực; nắp che máng mực bị hở; trộn sai mực; khuấy không đều; vệ sinh trục/lô kém.
+* **Cách khắc phục:** Điều chỉnh sang dung môi bay hơi chậm (retarder); đậy kín nắp che máng mực; kiểm tra độ ẩm xưởng & hệ tương thích mực; làm sạch triệt để trục trước khi in.
+
+### 16. Mực khô quá chậm (Ink Drying Too Slow)
+* **Hiện tượng:** Mực bị lem nhòe khi đi qua trạm sau, dính kéo bề mặt (pick-off) hoặc dính lưng cuộn thu (blocking).
+* **Nguyên nhân:** Tỷ lệ dung môi chậm quá nhiều; nhiễm ẩm trong mực; nhiệt/lưu lượng gió buồng sấy yếu; trộn sai mực; độ nhớt quá cao.
+* **Cách khắc phục:** Chuyển sang dung môi nhanh; kiểm tra và tối ưu công suất gia nhiệt – gió thổi buồng sấy theo [nguyên lý sấy 3T (Time – Temperature – Turbulence)](/vi/docs/gravure-engineering-textbook/#hệ-thống-sấy-ống-đồng-three-ts); đưa độ nhớt về mức chuẩn.
+
+### 17. Lắng cặn hạt màu (Ink Settling)
+* **Hiện tượng:** Pigment tách lớp lắng xuống đáy thùng hoặc đáy máng mực, làm màu bị nhạt dần.
+* **Nguyên nhân:** Sai dung môi; tốc độ/chiều quay cánh khuấy yếu; lưu lượng bơm tuần hoàn không đủ đẩy vòng tuần hoàn; mực cũ/hỏng; lắp đặt hệ tuần hoàn sai.
+* **Cách khắc phục:** Kiểm tra độ tương thích dung môi; kiểm tra tốc độ và chiều quay máy khuấy; tăng lưu lượng bơm đủ vòng tuần hoàn; thay mực mới nếu mực đã phân hủy nhũ tương.
+
+### 18. Bụi mực / Tơ nhện (Misting or Cobwebs)
+* **Hiện tượng:** Tơ mực hoặc bụi sương bám quanh cụm dao gạt, trục ép cao su và khung trạm in.
+* **Nguyên nhân:** Sai công thức dung môi; bộ cấp mực/phun bị lỗi; luồng gió sấy lùa thẳng xuống khe ép (air drafts at nip); độ nhớt mực quá cao; mực bị sấy khô cục bộ trên trục; cài đặt sai thông số.
+* **Cách khắc phục:** Cân bằng lại tỷ lệ dung môi; sửa chữa cụm cấp mực; lắp tấm chắn hướng gió tránh gió sấy thổi trực tiếp vào khe nip và trục đồng; giảm độ nhớt về tiêu chuẩn; hạ nhiệt buồng sấy nếu nhiệt lan xuống làm nóng trục.
+
+### 19. Loang lổ / Đóng vũng vỏ cam (Mottling / Puddling)
+* **Hiện tượng:** Mực truyền lên vật liệu không đều, tạo vân loang như vỏ cam hoặc đọng vũng lốm đốm trên mảng bệt. *(Xem thêm [ảnh mẫu Mottling mục 11 EUROSAC](/vi/docs/eurosac-printing-defects/#11-loang-màu--vỏ-cam-lay--mottling) và [Mottled Image](/vi/docs/common-printing-defects-12/#8-in-loang-vỏ-cam-mottled-image)).*
+* **Nguyên nhân:** Mực không thấm ướt đều bề mặt màng; độ nhớt quá thấp; bước tram ô khắc quá thô/lớn; trộn mực khác hệ; áp lực lô ép quá lớn; tốc độ máy quá chậm.
+* **Cách khắc phục:** Điều chỉnh góc dao gạt & tỷ lệ dung môi; tăng độ nhớt đạt chuẩn bám mực; thay trục có độ phân giải/bước tram phù hợp; giảm lực ép lô cao su về ngưỡng tối ưu; tăng tốc độ chạy máy về dải thiết kế.
+
+### 20. Dính truyền mực ngược / In hằn lưng (Offset / Set Off)
+* **Hiện tượng:** Xuất hiện các vệt mực hằn dọc chiều chạy máy hoặc mất nét do dính mực sang mặt sau khi thu cuộn.
+* **Nguyên nhân:** Mực chưa khô hết dung môi; khuấy mực không đều; nhiệt độ/lưu lượng khí sấy không đủ; lực căng thu cuộn (rewind tension) quá chặt; mực cũ quá hạn.
+* **Cách khắc phục:** Kiểm tra dung môi nhanh hơn; tăng tốc độ nhiệt và gió thổi tại buồng sấy; giảm lực căng cuộn thu tại bộ Rewinder; kiểm tra chất lượng mực mới.
+
+### 21. Bóc tách màng mực (Picking)
+* **Hiện tượng:** Chất lượng in thiếu ổn định kèm các mảng trắng bất thường ở vùng không in hoặc bị bóc rách lớp nền/mực.
+* **Nguyên nhân:** Dung môi khô quá chậm; nhiệt sấy thấp; độ nhớt mực quá cao (độ dính tack cao); áp lực lô ép quá mạnh; tốc độ chạy máy quá nhanh.
+* **Cách khắc phục:** Dùng dung môi bay hơi nhanh hơn; tăng nhiệt và vận tốc gió sấy; giảm độ nhớt mực; hiệu chỉnh lực ép lô cao su; giảm tốc độ máy cho phù hợp khả năng sấy.
+
+### 22. Lỗ kim (Pinholes)
+* **Hiện tượng:** Xuất hiện các lỗ tròn nhỏ li ti xuyên qua lớp mực bệt nhìn thấy nền vật liệu. *(Xem ảnh mẫu thực tế tại [Mục 6: Pinholing — EUROSAC](/vi/docs/eurosac-printing-defects/#6-lỗ-kim-pinholing) và [Mục 11: Pinholing — Luminite](/vi/docs/common-printing-defects-12/#11-lỗ-kim-pinholing)).*
+* **Nguyên nhân:** Mực hòa tan kém; bề mặt màng/giấy bị rỗ hoặc lỗi vật liệu; sai hệ mực/dung môi cho màng đó; vật liệu nền không đạt mức xử lý bề mặt (Corona / dyne).
+* **Cách khắc phục:** Cân đúng tỷ lệ dung môi và giảm nhẹ độ nhớt; kiểm tra/đổi cuộn vật liệu và điều chỉnh góc dao gạt; xác nhận đúng hệ mực cho màng; kiểm tra bút thử sức căng bề mặt (dyne pen).
+
+### 23. Lộ hạt tram / Mất mịn nền (Screening)
+* **Hiện tượng:** Màu in ra lộ rõ cấu trúc ô tram rời, không phẳng mượt như mẫu duyệt.
+* **Nguyên nhân:** Độ nhớt mực quá cao; mực khô quá nhanh; góc tỳ dao gạt quá gắt/nhọn.
+* **Cách khắc phục:** Giảm độ nhớt về chuẩn; kiểm tra hệ dung môi tương thích; điều chỉnh giảm góc gạt của lưỡi dao (mở góc tỳ hợp lý).
+
+### 24. Lem mờ vùng không in (Scumming / Toning)
+* **Hiện tượng:** Lớp mực mờ mỏng vẫn bám lại và truyền lên vùng trắng không in trên vật liệu.
+* **Nguyên nhân:** Lớp mạ crôm trục khắc quá xốp/nhám; lực gạt hoặc góc dao gạt không sạch hết bề mặt trục; mực tan kém hoặc khuấy chưa đều; hạt màu pigment nghiền chưa mịn.
+* **Cách khắc phục:** Đánh bóng lại hoặc mạ crôm lại bề mặt trục; chỉnh góc dao hoặc thay [dao gạt mới sắc cạnh hơn](/vi/accessories/#doctor-blades); bảo đảm máy khuấy trộn đủ lực; nghiền mịn hoặc thay lô mực đạt chuẩn.
+
+### 25. Nhảy mực đốm nhỏ (Skipping)
+* **Hiện tượng:** Từng cụm ô tram bị hỏng không nhả mực, tạo đốm lấm tấm trên bề mặt bản in.
+* **Nguyên nhân:** Bề mặt crôm xốp; độ nhớt mực quá cao; tốc độ khô quá nhanh; công thức mực không phù hợp.
+* **Cách khắc phục:** Kiểm tra tầng tram, chất lượng lớp crôm và hình dạng ô khắc; hạ độ nhớt; giảm nhiệt độ máng mực nếu quá nóng và kiểm tra dung môi chậm; đổi công thức mực phù hợp.
+
+### 26. Lỗi Tĩnh điện / Râu mực (Static / Whiskers)
+* **Hiện tượng:** Xuất hiện các sợi mực mảnh giống lông tơ hoặc tia râu tủa ra quanh chữ và hình ảnh. *(Xem thêm hình phóng đại 20x lỗi Whiskers tại [Giáo trình AGPC](/vi/docs/gravure-engineering-textbook/#lỗi-tĩnh-điện--tuyết-rơi-whiskers--snowflaking)).*
+* **Nguyên nhân:** Nhiễm bẩn mực; độ ẩm không khí xưởng quá thấp; độ nhớt mực quá thấp; mực và dung môi không tương thích; bụi bẩn tích tụ quanh máy.
+* **Cách khắc phục:** Lọc sạch mực qua lưới mịn; bổ sung hệ thống phun ẩm (misting) giữ độ ẩm xưởng ~50–60% và kiểm tra thanh khử tĩnh điện; châm mực mới tăng độ nhớt; vệ sinh bụi quanh trạm in.
+
+### 27. Sọc dao / Đường kẻ dọc (Streaking / Lines / Railroads)
+* **Hiện tượng:** Vệt mực dài chạy dọc theo chiều chuyển động của màng (hoặc đứt quãng dạng vệt đường ray). *(Xem thêm [ảnh mẫu Scoring / Streaking mục 16](/vi/docs/eurosac-printing-defects/#16-xước-trục--sọc-dao-scoring--streaking)).*
+* **Nguyên nhân:** Bề mặt trục đồng bị trầy xước; kẹt cặn khô/bụi hoặc mẻ lưỡi dao gạt; lớp crôm bong tróc; trộn mực khác hệ gây kết tủa vón cục.
+* **Cách khắc phục:** Kiểm tra và đánh bóng lại bề mặt trục nếu trầy; vệ sinh giá đỡ và thay dao gạt mới; kiểm tra chống bong lớp crôm; lọc mực và không trộn mực khác hệ.
+
+### 28. Lỗi Chồng đè màu / Trapping (Trapping)
+* **Hiện tượng:** Lớp mực in sau không bám đều lên lớp mực in trước, tạo đường viền hoặc đốm mất mực tại vùng chồng màu.
+* **Nguyên nhân:** Độ nhớt lớp mực thứ hai quá cao; lớp mực trước chưa khô hẳn; màng nhựa/mực nền bị dung môi acetate của trạm sau làm mềm lại; tỷ lệ sáp (wax) sai; tỷ lệ chất trượt (silicone/slip) không chuẩn.
+* **Cách khắc phục:** Hạ độ nhớt đạt chuẩn truyền mực; tăng tốc độ gió sấy giữa các trạm và chỉnh hệ dung môi; cân bằng tỷ lệ **acetate / alcohol**; thêm pigment extender hoặc mực mới; phối hợp nhà cung cấp mực chỉnh công thức cho đúng dòng màng và trục khắc.
+
+---
+
+<div class="callout">
+  <strong>Lưu ý hiệu chuẩn độ nhớt thực tế:</strong> Không điều chỉnh màu in bằng cách tăng/giảm dung môi quá mức ngoài cửa sổ độ nhớt cho phép. Nếu cần đổi đậm độ, hãy kiểm tra cả thông số lực ép lô cao su, góc dao gạt và tham khảo thêm <a href="/vi/docs/eurosac-printing-defects/">bộ 17 ảnh lỗi in EUROSAC</a> cùng <a href="/vi/docs/common-printing-defects-12/">ma trận 12 lỗi phổ biến</a>.
+</div>

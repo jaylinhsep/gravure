@@ -1,0 +1,164 @@
+---
+interface Props {
+  lang: 'vi' | 'en';
+  currentSlug: string;
+}
+
+const { lang, currentSlug } = Astro.props;
+const isVi = lang === 'vi';
+
+const clusters = isVi
+  ? [
+      {
+        title: 'Tài liệu kỹ thuật máy in ống đồng (Nền tảng & Chế bản)',
+        links: [
+          {
+            slug: 'fundamentals',
+            href: '/vi/docs/fundamentals/',
+            anchor: 'Nguyên lý & Cấu tạo máy in ống đồng',
+            desc: 'Cơ chế truyền mực, trục đồng 3 lớp & sơ đồ trạm in.',
+          },
+          {
+            slug: 'gravure-engineering-textbook',
+            href: '/vi/docs/gravure-engineering-textbook/',
+            anchor: 'Tài liệu kỹ thuật máy in ống đồng toàn tập (AGPC)',
+            desc: 'Công nghệ khắc trục Helio, dao gạt ESR, lô ép NIPCO & sấy 3T.',
+          },
+          {
+            slug: 'hell-engraving-service',
+            href: '/vi/docs/hell-engraving-service/',
+            anchor: 'Tài liệu kỹ thuật đầu khắc HELL & Khắc phục Ringing/Dragging',
+            desc: 'Đo kiểm tĩnh/động đầu khắc Sprint & bảo trì trục khắc.',
+          },
+        ],
+      },
+      {
+        title: 'Sửa lỗi trên máy in ống đồng & Khắc phục lỗi thực chiến',
+        links: [
+          {
+            slug: 'operation',
+            href: '/vi/docs/operation/',
+            anchor: 'Sửa lỗi trên máy in ống đồng & Quy trình vận hành 5 bước',
+            desc: 'SOP đứng máy chuẩn và bảng xử lý sự cố tức thời.',
+          },
+          {
+            slug: 'viscosity-gravure-troubleshooting',
+            href: '/vi/docs/viscosity-gravure-troubleshooting/',
+            anchor: 'Sửa lỗi trên máy in ống đồng theo độ nhớt mực (NVC 28 lỗi)',
+            desc: 'Chẩn đoán 28 lỗi mực: bít tram, bọt mực, nhả mực kém, sọc dao.',
+          },
+          {
+            slug: 'eurosac-printing-defects',
+            href: '/vi/docs/eurosac-printing-defects/',
+            anchor: 'Khắc phục lỗi máy in ống đồng qua 17 ảnh mẫu (EUROSAC)',
+            desc: 'Phân biệt Pinholing, Halo, Bouncing, Ghosting, Scoring & Moiré.',
+          },
+          {
+            slug: 'common-printing-defects-12',
+            href: '/vi/docs/common-printing-defects-12/',
+            anchor: 'Khắc phục lỗi máy in ống đồng theo ma trận 12 lỗi phổ biến',
+            desc: 'Bảng tra chéo 10 nguyên nhân và ảnh soi tram Lead Lasers.',
+          },
+        ],
+      },
+    ]
+  : [
+      {
+        title: 'Rotogravure Technical Manuals (Foundations & Engraving)',
+        links: [
+          {
+            slug: 'fundamentals',
+            href: '/en/docs/fundamentals/',
+            anchor: 'Rotogravure press fundamentals & interactive schematics',
+            desc: 'Cell metering mechanics, 3-layer cylinder & press schematic.',
+          },
+          {
+            slug: 'gravure-engineering-textbook',
+            href: '/en/docs/gravure-engineering-textbook/',
+            anchor: 'Gravure engineering handbook: Cylinders, Blades, Dryers & Inks',
+            desc: 'AGPC textbook covering engraving, ESR doctor blades, NIPCO & 3T drying.',
+          },
+          {
+            slug: 'hell-engraving-service',
+            href: '/en/docs/hell-engraving-service/',
+            anchor: 'HELL Gravure engraving head maintenance & Ringing/Dragging',
+            desc: 'Static/dynamic calibration curves, thermal drift & Sprint service.',
+          },
+        ],
+      },
+      {
+        title: 'Rotogravure Troubleshooting & Defect Prevention Guides',
+        links: [
+          {
+            slug: 'operation',
+            href: '/en/docs/operation/',
+            anchor: '5-stage press SOP & rotogravure defect troubleshooting',
+            desc: 'Standard runbook from ink prep and doctoring to end-of-shift washup.',
+          },
+          {
+            slug: 'viscosity-gravure-troubleshooting',
+            href: '/en/docs/viscosity-gravure-troubleshooting/',
+            anchor: 'Ink & viscosity gravure troubleshooting guide (NVC 28 defects)',
+            desc: 'Root-cause matrix for cell plugging, foaming, screening & streaking.',
+          },
+          {
+            slug: 'eurosac-printing-defects',
+            href: '/en/docs/eurosac-printing-defects/',
+            anchor: '17 visual printing defect fixes with macro samples (EUROSAC)',
+            desc: 'Visual comparison of dirty print, pinholing, bouncing & gear marks.',
+          },
+          {
+            slug: 'common-printing-defects-12',
+            href: '/en/docs/common-printing-defects-12/',
+            anchor: '12 common printing defects & diagnostic grid (Lead Lasers)',
+            desc: '10-cause diagnosis grid with macro inspection photography.',
+          },
+        ],
+      },
+    ];
+---
+
+<section class="seo-hub glass-panel" aria-label={isVi ? 'Liên kết tài liệu kỹ thuật liên quan' : 'Related technical documentation'}>
+  <div class="seo-hub-head">
+    <h2>
+      {isVi
+        ? 'Điều hướng chuyên sâu: Tài liệu kỹ thuật & Khắc phục lỗi máy in ống đồng'
+        : 'Related Technical Manuals & Rotogravure Troubleshooting Guides'}
+    </h2>
+    <p>
+      {isVi
+        ? 'Truy cập nhanh giữa các bài hướng dẫn kỹ thuật, bảng chẩn đoán sửa lỗi trên máy in ống đồng, thư viện 20 model máy và danh mục linh kiện thay thế.'
+        : 'Navigate directly between gravure engineering manuals, defect troubleshooting matrices, 20 press handbooks, and normalized spare parts.'}
+    </p>
+  </div>
+
+  <div class="seo-hub-grid">
+    {clusters.map((cluster) => (
+      <div class="seo-hub-col">
+        <h3>{cluster.title}</h3>
+        <ul>
+          {cluster.links
+            .filter((l) => l.slug !== currentSlug)
+            .map((l) => (
+              <li>
+                <a href={l.href}>{l.anchor}</a>
+                <span>{l.desc}</span>
+              </li>
+            ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="seo-hub-quick">
+    <a class="seo-pill" href={`/${lang}/machines/`}>
+      {isVi ? 'So sánh 20 dòng máy in ống đồng →' : 'Compare 20 rotogravure press models →'}
+    </a>
+    <a class="seo-pill" href={`/${lang}/accessories/`}>
+      {isVi ? 'Tra 13 phân mục Phụ kiện & Dao gạt →' : 'Browse 13 Accessory & Spare Part groups →'}
+    </a>
+    <a class="seo-pill" href={`/${lang}/docs/sig-specifics/`}>
+      {isVi ? 'Tiêu chuẩn chế bản SIG V7 →' : 'SIG V7 Prepress Standards →'}
+    </a>
+  </div>
+</section>

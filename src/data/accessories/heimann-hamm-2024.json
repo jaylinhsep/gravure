@@ -1,0 +1,300 @@
+{
+  "machineId": "heimann-rotogravure-2024",
+  "brand": "Heimann Hamm",
+  "catalogTitle": {
+    "vi": "Danh mục phụ kiện & thiết bị ống đồng Heimann Hamm (2024)",
+    "en": "Heimann Hamm Rotogravure Accessories & Services (2024)"
+  },
+  "sourceDoc": "katalog_2024_en.pdf (May 2024)",
+  "summary": {
+    "vi": "Hệ sinh thái vật tư chế bản, dao gạt, vật tư phòng máy, thiết bị đo kiểm QC và dịch vụ bảo trì cho dây chuyền in ống đồng từ Heimann GmbH (Đức).",
+    "en": "Complete rotogravure consumables, engraving tooling, doctor blades, metrology instruments, and laboratory services from Heimann GmbH (Germany)."
+  },
+  "items": [
+    {
+      "id": "hm-degreasing",
+      "domain": "pre-press",
+      "subCategory": "galvanic-prep",
+      "orderNo": "A03-0106 / A03-0136 / B09-0470",
+      "pageRef": "P. 4",
+      "name": {
+        "vi": "Muối & dung dịch tẩy dầu, tách lớp Ballard",
+        "en": "Electrolytic Degreasing & Ballard Separating Solutions"
+      },
+      "application": {
+        "vi": "Làm sạch dầu mỡ và khử oxi hóa bề mặt trục trước khi mạ; dung dịch bạc Separating Solution 2020 giúp bóc lớp vỏ đồng Ballard.",
+        "en": "Electrolytic/manual cylinder degreasing and desoxidation before plating; silver-based Ballard skin separation diluted 1:20."
+      },
+      "specs": [
+        { "label": { "vi": "Pha loãng Ballard", "en": "Ballard dilution" }, "value": "1:20 (distilled water)" },
+        { "label": { "vi": "Sơn che mép trục", "en": "Edge covering" }, "value": "B03-0557 (Yellow)" }
+      ]
+    },
+    {
+      "id": "hm-galvanic-baths",
+      "domain": "pre-press",
+      "subCategory": "galvanic-prep",
+      "orderNo": "B09-0564 / B09-0587 / A03-0100",
+      "pageRef": "P. 4–6",
+      "name": {
+        "vi": "Bể mạ Niken, Đồng (Of-Cu / P-Cu), Crôm cứng & Tẩy crôm",
+        "en": "Nickel, Copper (Of-Cu / P-Cu), Chrome Baths & Dechroming"
+      },
+      "application": {
+        "vi": "Viên đồng tinh khiết > 99.9%, phụ gia tăng độ cứng đồng 200–220 HV, muối axit crômic 99.75% cùng dung dịch tẩy crôm HNL/84H chống ăn mòn đồng.",
+        "en": "High-purity copper nuggets/balls (> 99.9%), 200–220 HV hardness additives, 99.75% chromic acid, and copper-safe HNL/84H dechroming."
+      },
+      "specs": [
+        { "label": { "vi": "Độ cứng lớp đồng", "en": "Copper hardness" }, "value": "200 - 220 HV" },
+        { "label": { "vi": "Axit crômic", "en": "Chromic acid" }, "value": "99.75% / 500 g/L" }
+      ]
+    },
+    {
+      "id": "hm-etching",
+      "domain": "pre-press",
+      "subCategory": "galvanic-prep",
+      "orderNo": "B09-0212 / B03-0541 / A03-0498",
+      "pageRef": "P. 7",
+      "name": {
+        "vi": "Hóa chất ăn mòn đồng & sơn phủ khắc laser trực tiếp",
+        "en": "Ferric Chloride Etching & Direct Laser Lacquers"
+      },
+      "application": {
+        "vi": "Sắt(III) clorua 45–48 °Bé ăn mòn đồng ổn định, sơn đen Laser Lacquer cùng chất hoạt hóa và đánh bóng điện phân sau khắc laser.",
+        "en": "45–48 °Bé ferric chloride etchants, black laser-burning lacquer, surface activator, and electropolishing laser finisher."
+      },
+      "specs": [
+        { "label": { "vi": "Tỷ trọng FeCl3", "en": "Ferric density" }, "value": "45 °Bé / 48 °Bé" },
+        { "label": { "vi": "Chống ố vết khắc", "en": "Anti-stain" }, "value": "A03-0165 PEG-Solution" }
+      ]
+    },
+    {
+      "id": "hm-milling-grinding",
+      "domain": "pre-press",
+      "subCategory": "surface-finishing",
+      "orderNo": "A03-0531 / A01-0100 / B04-0001",
+      "pageRef": "P. 8–10",
+      "name": {
+        "vi": "Dầu cắt gọt, dao tiện Polishmaster & Đá mài / Phim đánh bóng",
+        "en": "Copper Turning Tools, Grinding Stones & Lapping Tapes"
+      },
+      "application": {
+        "vi": "Dầu cắt tan nước T2002, dao tiện thô/tinh Polishmaster & CFM, đá mài đồng/crôm tự làm sạch (120–5000 grit) và cuộn phim đánh bóng siêu mịn.",
+        "en": "Water-soluble T2002 cutting oil, Polishmaster/CFM cutters, self-cleaning copper/chrome grinding stones (120–5000 grit), and lapping films."
+      },
+      "specs": [
+        { "label": { "vi": "Độ hạt đá mài đồng", "en": "Copper stone grit" }, "value": "120 - 5000 grit" },
+        { "label": { "vi": "Độ mịn phim đánh bóng", "en": "Lapping film" }, "value": "1 - 100 µm" }
+      ]
+    },
+    {
+      "id": "hm-bath-filters",
+      "domain": "pre-press",
+      "subCategory": "surface-finishing",
+      "orderNo": "B03-0508 / B03-0455 / C01-0455",
+      "pageRef": "P. 8, 11",
+      "name": {
+        "vi": "Lõi lọc bể mạ PP, than hoạt tính & hệ thống băng lọc cặn kim loại",
+        "en": "Galvanic Depth Filters, Carbon Cartridges & Belt Filter System"
+      },
+      "application": {
+        "vi": "Lọc tạp chất cơ học 1–20 µm và chất hữu cơ trong bể mạ điện; vải lọc băng tải C01-0455 tách mạt kim loại sau máy mài trục.",
+        "en": "1–20 µm polypropylene depth and activated-carbon cartridges for plating baths, plus belt filter fleece for grinding swarf."
+      },
+      "specs": [
+        { "label": { "vi": "Cấp lọc PP", "en": "Micron ratings" }, "value": "1, 3, 5, 10, 20 µm (10\"/20\")" },
+        { "label": { "vi": "Băng vải lọc", "en": "Filter fleece" }, "value": "Width 480 / 750 mm" }
+      ]
+    },
+    {
+      "id": "hm-diamond-styli",
+      "domain": "pre-press",
+      "subCategory": "engraving-tools",
+      "orderNo": "A01-0001 ff. / A01-0011 / A01-0013",
+      "pageRef": "P. 12–13",
+      "name": {
+        "vi": "Đầu kim kim cương, Dao gạt bavia (Burr Cutter) & Đế trượt (Sliding Shoe)",
+        "en": "Diamond Engraving Styli, Burr Cutters & Sliding Shoes"
+      },
+      "application": {
+        "vi": "Kim cương tự nhiên tuyển chọn không nứt rạn cho máy khắc HelioKlischograph và OHIO; nhận mài lại kèm chứng nhận kiểm tra góc cắt.",
+        "en": "Defect-free industrial diamond styli (110°–140°, HP Pisa-Cut, 12 kHz, T40, OHIO) plus resharpening with inspection certificate."
+      },
+      "specs": [
+        { "label": { "vi": "Góc đỉnh kim cương", "en": "Stylus angles" }, "value": "110°, 115°, 120°, 125°, 130°, 140°" },
+        { "label": { "vi": "Tần số / Dòng máy", "en": "Compatibility" }, "value": "12 kHz / Helio / OHIO Gravostar" }
+      ]
+    },
+    {
+      "id": "hm-engraving-oils",
+      "domain": "pre-press",
+      "subCategory": "engraving-tools",
+      "orderNo": "A03-0564 / A03-0572 / B01-0148",
+      "pageRef": "P. 12",
+      "name": {
+        "vi": "Dầu trượt khắc trục & Vòi hút phoi đồng HelioKlischograph",
+        "en": "Engraving Sliding Oils & HelioKlischograph Suction Spares"
+      },
+      "application": {
+        "vi": "Giảm ma sát đế trượt và giúp dao cắt bavia sạch mép ô khắc, kéo dài tuổi thọ đầu kim; kèm vòi hút thẳng/cong và bông lau đầu khắc K500/K6.",
+        "en": "Fast-drying solvent, water-soluble, or silicone sliding oils to protect styli, paired with suction nozzles and K500/K6 cleaning fleece."
+      },
+      "specs": [
+        { "label": { "vi": "Dầu trượt chính", "en": "Sliding oils" }, "value": "CIDI XIII/19, HM, HM-13/19, AR19" },
+        { "label": { "vi": "Cuộn vải lau K500/K6", "en": "Cleaning fleece" }, "value": "97 mm x 60 m" }
+      ]
+    },
+    {
+      "id": "hm-plus-minus-correction",
+      "domain": "pre-press",
+      "subCategory": "cylinder-correction",
+      "orderNo": "A03-0518 / A03-0502 / C02-0802",
+      "pageRef": "P. 14–16",
+      "name": {
+        "vi": "Bộ hóa chất sửa trục Plus / Minus & Máy chỉnh lưu Dalic 15 V",
+        "en": "Plus/Minus Cylinder Correction Chemicals & 15 V Rectifier"
+      },
+      "application": {
+        "vi": "Khắc mở rộng ô tram trên crôm (CIDI III/HMG không kẽm) hoặc mạ bù cục bộ niken/đồng bằng cực than chì Dalic và nguồn chỉnh lưu 15–100 A.",
+        "en": "Zinc-free chrome re-etching (Plus) and selective galvanic nickel/copper deposition (Minus) via graphite anodes and 15V DC rectifier."
+      },
+      "specs": [
+        { "label": { "vi": "Dòng chỉnh lưu 15 V", "en": "Rectifier output" }, "value": "15 A, 30 A, 60 A, 100 A" },
+        { "label": { "vi": "Nồng độ FeCl3 sửa lỗi", "en": "Re-etching FeCl3" }, "value": "36 °Bé (33–48 °Bé)" }
+      ]
+    },
+    {
+      "id": "hm-prepress-gauges",
+      "domain": "pre-press",
+      "subCategory": "prepress-metrology",
+      "orderNo": "C01-0463 / C01-0517 / C01-0477 / C01-0412",
+      "pageRef": "P. 17–18",
+      "name": {
+        "vi": "Máy đo độ nhám PS10, Độ dày thành TN-60, Mạ Minitest & Độ cứng SD-H3",
+        "en": "PS10 Roughness, TN-60 Wall Gauge, Minitest & SD-H3 Hardness"
+      },
+      "application": {
+        "vi": "Đo trực tiếp trên trục in không phá hủy: độ nhám (31 thông số), dày lớp đồng 0–1600 µm / crôm 0–80 µm, và độ cứng Vickers HV.",
+        "en": "Non-destructive cylinder inspection: 31-parameter roughness, 0–1600 µm copper / 0–80 µm chrome thickness, and UCI Vickers hardness."
+      },
+      "specs": [
+        { "label": { "vi": "Đo lớp đồng / crôm", "en": "Coating range" }, "value": "Cu 0–1600 µm / Cr 0–80 µm" },
+        { "label": { "vi": "Đo dày thành siêu âm", "en": "Wall thickness" }, "value": "3–60 mm (echo-echo)" }
+      ]
+    },
+    {
+      "id": "hm-cell-microscopes",
+      "domain": "pre-press",
+      "subCategory": "prepress-metrology",
+      "orderNo": "C01-1122 / C01-0473 / C01-0400",
+      "pageRef": "P. 19–20",
+      "name": {
+        "vi": "Kính hiển vi đo ô tram tự động Check-Master II, Dot-Check WH360 & Thước đo chu vi D.Mess",
+        "en": "Check-Master II, Dot-Check WH360 & D.Mess Circumference Meter"
+      },
+      "application": {
+        "vi": "Đo tự động đường chéo dọc/ngang, góc tram, diện tích (µm²) và thể tích ô khắc (ml/m²); đo đường kính/chu vi trục chính xác ± 0.00002 in.",
+        "en": "Automated optical cell geometry & volume (ml/m²) measurement under Windows 10, plus precision motorized cylinder circumference measurement."
+      },
+      "specs": [
+        { "label": { "vi": "Độ chính xác D.Mess", "en": "D.Mess accuracy" }, "value": "± 0.00002 in." },
+        { "label": { "vi": "Đo tự động hàng loạt", "en": "Series scan" }, "value": "24 ribbons x 15 tones" }
+      ]
+    },
+    {
+      "id": "hm-splicing-rotation",
+      "domain": "press-room",
+      "subCategory": "web-splicing",
+      "orderNo": "B02-0151 / B02-0176 / B01-0341 / B01-2001",
+      "pageRef": "P. 21–22",
+      "name": {
+        "vi": "Băng keo & Tem nối cuộn bay Autopaster, Ống co bọc lô & Khử tĩnh điện Lametta",
+        "en": "Flying-Splice Tapes, Autopaster Labels, Shrinking Hose & Lametta"
+      },
+      "application": {
+        "vi": "Nối cuộn tốc độ cao cho giấy và màng nhựa (H-8387), ống co HW bọc lô mực, dây khử tĩnh điện, cốc đo độ nhớt Frikmar và hệ thống xịt silicon.",
+        "en": "High-speed paper/foil flying-splice tapes and sensor labels, shrinkable ink roller sleeves, anti-static tinsel, and Frikmar viscosity cups."
+      },
+      "specs": [
+        { "label": { "vi": "Ống co bọc lô mực", "en": "Shrinking hose" }, "value": "20 m, d = 76/89 to 118/160 mm" },
+        { "label": { "vi": "Đầu đo cốc nhớt Frikmar", "en": "Frikmar nozzles" }, "value": "2 mm, 3 mm, 4 mm" }
+      ]
+    },
+    {
+      "id": "hm-doctor-blades",
+      "domain": "press-room",
+      "subCategory": "doctor-blades",
+      "orderNo": "D02-0008 ff. / D02-4103 ff.",
+      "pageRef": "P. 23–24",
+      "name": {
+        "vi": "Dao gạt mực (Standard, Lamella, Coated, Ultra, Nhựa), Dao đỡ & Thước chỉnh góc",
+        "en": "Doctor Blades (Lamella, Coated, Ultra, Synthetic), Backing Blade & Gauge"
+      },
+      "application": {
+        "vi": "Dùng cho mực dung môi, UV và gốc nước; cấu hình Lamella tự mài sắc, dao phủ cứng chống sọc/lem và thước đo góc đặt dao cho chu vi trục 200–1400 mm.",
+        "en": "For solvent, UV, and water-based inks; parabolic Lamella, hard-coated streak-free blades, support backing blades, and angle gauges."
+      },
+      "specs": [
+        { "label": { "vi": "Độ dày / Khổ rộng dao", "en": "Thickness / Width" }, "value": "0.15–0.40 mm / 15–90 mm" },
+        { "label": { "vi": "Độ dày / Rộng mép Lamella", "en": "Lamella tip" }, "value": "0.055–0.300 mm / 0.8–1.7 mm" }
+      ]
+    },
+    {
+      "id": "hm-press-qc-devices",
+      "domain": "press-room",
+      "subCategory": "press-qc",
+      "orderNo": "C01-0204 / C01-0147 / C01-0230 / C01-9004",
+      "pageRef": "P. 25–26",
+      "name": {
+        "vi": "Máy đo màu SpectroDens, Phân tích dung môi QFID-100HR, Áp lực N-5000 & Mã vạch REA PC-SCAN",
+        "en": "SpectroDens, QFID-100HR Solvent GC, N-5000 Pressure & REA PC-SCAN"
+      },
+      "application": {
+        "vi": "Kiểm soát ΔE và mật độ CMYK/SCTV, phân tích 18 loại dung môi tồn dư trong 8 phút (mg/m²), đo áp lực dao gạt/trục ép và kiểm chuẩn mã vạch tia laser đỏ.",
+        "en": "CMYK/spot density & CIE Lab control, 8-minute headspace GC for 18 solvents, nip/blade pressure checks, and red-laser barcode grading."
+      },
+      "specs": [
+        { "label": { "vi": "Phân tích QFID-100HR", "en": "Solvent analysis" }, "value": "18 solvents, ~8 min / 20 ml vial" },
+        { "label": { "vi": "Nhiệt độ lò sắc ký", "en": "GC oven range" }, "value": "Ambient to 200 °C" }
+      ]
+    },
+    {
+      "id": "hm-cleaning-strobes",
+      "domain": "press-room",
+      "subCategory": "cleaning-strobes",
+      "orderNo": "C02-0070 / A02-0039 / C02-9002 / C02-9007",
+      "pageRef": "P. 27–29",
+      "name": {
+        "vi": "Hệ thống hút bụi màng Web Cleaning, Máy rửa trục & Đèn chớp RT Strobe / Rolux 2.0",
+        "en": "Polymer Web Cleaning, Automated Washers & RT Strobe / Rolux 2.0"
+      },
+      "application": {
+        "vi": "Con lăn polymer hút bụi 1–2 mặt không hóa chất, máy rửa trục điều khiển vi xử lý và đèn chớp cầm tay/cố định soi lỗi bản in tốc độ cao tới 300.000 FPM.",
+        "en": "Contact polymer web dust removal, microprocessor cylinder washers, and Xenon/LED stroboscopes up to 300,000 FPM (IP65)."
+      },
+      "specs": [
+        { "label": { "vi": "Tần số RT Strobe Pocket LED", "en": "Pocket LED rate" }, "value": "Up to 300,000 FPM (IP65)" },
+        { "label": { "vi": "Đèn cố định RT 3000 LED", "en": "Stationary LED" }, "value": "0 – 120,000 FPM, 6000 Lux" }
+      ]
+    },
+    {
+      "id": "hm-lab-service",
+      "domain": "service",
+      "subCategory": "lab-service",
+      "orderNo": "A03-0144 / A03-0181 / A03-0123",
+      "pageRef": "P. 30–31",
+      "name": {
+        "vi": "Phân tích bể mạ Đồng/Crôm & Nước thải, Hiệu chuẩn thiết bị đo & Máy qua sử dụng",
+        "en": "Electrolyte/Wastewater Lab Testing, Calibration & Second-Hand Presses"
+      },
+      "application": {
+        "vi": "Kiểm nghiệm 12 chỉ tiêu bể crôm, 5 chỉ tiêu bể đồng, 10 chỉ tiêu nước thải; sửa chữa/cho thuê máy đo tận nơi và chuyển giao dây chuyền máy in ống đồng cũ.",
+        "en": "Full lab analysis for copper/chrome baths and wastewater, on-site metrology repair/rental, and global second-hand press commissioning."
+      },
+      "specs": [
+        { "label": { "vi": "Chỉ tiêu bể crôm", "en": "Chrome parameters" }, "value": "12 bath metrics (Cr, TCC, Fe...)" },
+        { "label": { "vi": "Chỉ tiêu nước thải", "en": "Wastewater checks" }, "value": "pH, conductivity, Cu, Ni, Cr" }
+      ]
+    }
+  ]
+}

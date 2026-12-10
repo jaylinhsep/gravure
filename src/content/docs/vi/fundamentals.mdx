@@ -1,0 +1,39 @@
+---
+title: "Tài liệu kỹ thuật máy in ống đồng: Nguyên lý và cấu tạo cơ bản"
+description: "Tài liệu kỹ thuật máy in ống đồng nền tảng: cơ chế truyền mực trực tiếp từ trục khắc lõm, dao gạt, lô ép và cấu tạo 3 lớp thép, đồng, crôm."
+lang: "vi"
+slugKey: "fundamentals"
+order: 1
+section: "general"
+keywords: "tài liệu kỹ thuật máy in ống đồng, nguyên lý máy in ống đồng, cấu tạo trục đồng, dao gạt mực, sửa lỗi trên máy in ống đồng"
+ogImage: "/images/manuals/agpc-gravure/two-colour-press.webp"
+---
+
+import MachineExplorer from '../../../components/MachineExplorer.astro';
+
+In ống đồng (**Rotogravure Printing**) là phương pháp **in lõm trực tiếp** chuyên dùng cho sản lượng lớn, tốc độ cao trên màng nhựa (BOPP, PET, PE, CPP) và bìa carton nhiều lớp phủ PE (như bao bì tiệt trùng SIG). Toàn bộ phần tử hình ảnh và chữ được khắc thành hàng triệu ô lõm siêu nhỏ (cell) nằm thấp hơn bề mặt trục in.
+
+## Cơ chế truyền mực tại một trạm in
+
+Mỗi trạm màu trên dây chuyền hoạt động theo một vòng tuần hoàn khép kín gồm bốn thành phần chính tiếp xúc trực tiếp với nhau. Bấm vào từng điểm trên sơ đồ bên dưới để xem thông số và lỗi thường gặp của từng bộ phận.
+
+<MachineExplorer lang="vi" initialKey="printing-unit" singleMode={true} />
+
+1. **Nhúng mực:** Trục khắc ống đồng quay trực tiếp trong máng chứa mực lỏng có độ nhớt thấp để mực điền đầy vào mọi ô khắc lõm.
+2. **Gạt mực thừa:** Lưỡi dao gạt thép (**doctor blade**) ép vào bề mặt trục ở góc nghiêng chuẩn để gạt sạch toàn bộ mực trên vùng không in, chỉ giữ lại đúng lượng mực nằm trong lòng ô khắc.
+3. **Ép truyền mực:** Trục ép bọc cao su (**impression cylinder**) ép băng vật liệu chạy qua khe ép tiếp xúc với trục in, kéo mực từ trong ô lõm bám lên bề mặt màng hoặc lớp PE ngoài.
+4. **Sấy khô tức thời:** Vật liệu đi qua buồng sấy khí nóng phía trên trạm in để bay hơi hết dung môi trước khi bước sang trạm màu kế tiếp.
+
+## Cấu tạo 3 lớp của trục khắc ống đồng
+
+Độ bền cơ học và độ sắc nét của bản in phụ thuộc trực tiếp vào quy trình mạ và khắc trục đồng:
+
+<MachineExplorer lang="vi" initialKey="cylinder-structure" singleMode={true} />
+
+* **Lõi thép (Steel Core):** Thân trục được cân bằng động để không rung ở tốc độ chạy 150 đến 300 m/phút, có thể tẩy lớp đồng cũ để mạ khắc tái sử dụng nhiều lần.
+* **Lớp đồng khắc (Copper Layer):** Lớp đồng phủ ngoài lõi thép đủ mềm để đầu kim kim cương khắc cơ điện tử tạo ra hình ảnh ngược (**mirror image**) trực tiếp từ dữ liệu tách màu số.
+* **Lớp mạ crôm (Chrome Plating):** Sau khi khắc hoàn tất, bề mặt trục được mạ phủ lớp crôm siêu cứng nhằm chống mài mòn trước lực tỳ liên tục của dao gạt thép.
+
+<div class="callout">
+  <strong>Lưu ý khi gia công chữ nhỏ &amp; Đọc tiếp chuyên sâu:</strong> Vì in ống đồng tạo ảnh bằng các ô tram rời rạc, nét chữ mảnh hoặc mã vạch cần áp dụng công nghệ khắc laser đặc biệt (như HQH hoặc Xtrem) khi độ dày nét dưới 0.2 mm để tránh đứt răng cưa. Xem tiếp <a href="/vi/docs/gravure-engineering-textbook/">Giáo trình kỹ thuật máy in ống đồng toàn tập (AGPC)</a>, <a href="/vi/docs/hell-engraving-service/">tài liệu đầu khắc HELL</a> và cẩm nang <a href="/vi/docs/operation/">sửa lỗi trên máy in ống đồng</a>.
+</div>

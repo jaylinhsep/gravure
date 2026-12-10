@@ -1,0 +1,60 @@
+---
+title: "SIG V7 Process & Prepress Specifics"
+description: "Mandatory technical values and production rules from the SIG Artwork Manual for Rotogravure Printing V7 (I-G-0146-en)."
+lang: "en"
+slugKey: "sig-specifics"
+order: 3
+section: "sig-specific"
+keywords: "SIG V7 artwork manual, rotogravure carton printing specs, register tolerance, ink flooding limit"
+ogImage: "/images/sig-v7/carton-structure.webp"
+---
+
+import MachineExplorer from '../../../components/MachineExplorer.astro';
+
+Unlike standard flexible film printing, rotogravure production for **SIG** aseptic cartons (**SIG Bloc** and **SIG Fit**) must coordinate colour reproduction with die-cutting, longitudinal seam gluing, ultrasonic sealing, and H<sub>2</sub>O<sub>2</sub> aseptic filling.
+
+<MachineExplorer lang="en" initialKey="press-line" singleMode={true} />
+
+## Carton laminate structure and aseptic filling
+
+* **Five-layer laminate (inner to outer):** Inner food-contact polyethylene (PE), ultra-thin aluminium barrier, middle PE tie layer, structural **raw board**, and outer PE layer carrying the rotogravure print.
+* **Downstream converting:** After rotogravure printing on the outer PE layer, reels pass through **creasing and punching**, longitudinal seam sealing, and sleeve dispatch before reaching customer filling lines.
+* **Nine-step aseptic filling machine:** Sleeves are extracted, formed on a mandrel, hot-air bottom sealed, sterilized in the aseptic zone with H<sub>2</sub>O<sub>2</sub> and heated sterile air, filled in two stages, **ultrasonically top-sealed** with steam/nitrogen headspace reduction, and top-formed. Inspect the interactive step-by-step schematic in [SIG V7 Operating, Filling & Prepress Workflow](/en/docs/sig-workflow/).
+
+## Colour sequence and spot-ink rules
+
+| Rule Area | SIG V7 Requirement | Production Rationale |
+| :--- | :--- | :--- |
+| **Station order** | Process colours (M, C, Y) first, spot colours (PMS) in-between, and Black (or darkest colour) in **Unit 5**. | Maintains consistent light-to-dark overprinting, even across 6-colour designs. |
+| **Register colour** | Whenever Magenta or Red appears in the artwork, it runs in **Unit 1**. | Delivers the highest-contrast tracking mark for automatic optical register heads. |
+| **Grey and brown tones** | Replace 3-colour CMY builds with dedicated **spot / PMS colours**. | Eliminates batch-to-batch drift toward blue, yellow, or red hues. |
+| **Gold and Silver inks** | Print **100% fulltone only** via 54-screen electromechanical engraving; never place in **Unit 1**. | Large metallic pigments cannot transfer from fine halftone cells and cause blade streaks. |
+| **100% Black solids** | Underprint 50% Cyan or 50% of an alternative base colour beneath 100% Black. | Produces uniform solid density without pinholes. |
+
+## Standard Values: Print, Reproduction & Carton Blank
+
+All values below are taken from the **SIG V7** production standard table:
+
+| Technical Parameter | SIG V7 Standard Value | Application Note |
+| :--- | :--- | :--- |
+| **Register tolerance** | `± 0.25 mm` per colour | Requires prepress trapping/spreading to prevent white flashes along edges. |
+| **First technical tone printed** | `5%` | Lightest engraved tone that transfers; unstable for broad areas. |
+| **Minimum stable tonal value** | `18%` | Required minimum area coverage for even ink transfer on broken graphics. |
+| **Cell flooding limit** | `55% to 65%` | Ink overflows cell walls causing tonal shift; inspect 60% proofs with a linen tester. |
+| **Maximum ink coverage** | `300%` | Applies inside trapping overlap zones as well. |
+| **1-colour line weight (pos/neg)** | Min. `0.2 mm` | White separating keyline requires min. `0.5 mm`. |
+| **1-colour text (pos/neg)** | Min. `1.6 mm` cap height, `0.2 mm` stroke | Equals `6.5 pt` Helvetica Regular (`1.2 mm` / `0.12 mm` with special engraving). |
+| **Gold / Silver text & lines** | Min. `3.0 mm` cap height, `0.35 mm` stroke | Equals `12 pt` Helvetica Regular; serif fonts under `0.2 mm` need special engraving. |
+| **Longitudinal seam deviation** | Horizontal `± 2.0 mm` / Vertical `± 0.75 mm` | Keep elements at least `2.5 mm` from connection line; bleed `2.0 mm` past base crease. |
+| **Register control marks** | `5.5 x 5.5 mm` | Left-hand base area, `0.25 mm` white border, `0.3 mm` line weight. |
+
+## Barcodes, print-free areas, and special engravings
+
+* **EAN / UPC barcodes:** Must sit **parallel to the printing direction**, minimum `91% SC 01` (`85%` on `cb12`, `100% SC 02` with `4.0 mm` clear zones for ALDI/Lidl), with `30 µm` bar-width line reduction. Print on solid white in high-contrast ink (**black, cyan, dark blue, dark green**) and avoid yellow, orange, or red since red-light scanners see them as white.
+* **QR codes:** Minimum `0.47` module size, Quality Grade `Q`, and `5 modules` white quiet zone.
+* **Print-free areas:** Keep unprinted zones clear for ear-flap gluing, top/bottom ultrasonic sealing faces, **EDF** fitment areas (`SIG Lift`, `SwiftCap`, `MaxxCap`, `SmartCap`), and straw holes (`9 x 16 mm` for `6 mm` hole; `11 x 18 mm` for `8 mm` hole). Never place barcodes inside back-panel straw zones.
+* **Special laser engravings:** Use **HQH** for line widths between `0.15 mm` and `< 0.20 mm`, and **Xtrem (XT)** below `0.15 mm` (max `3 mm` element width), marking `HQ` or `XT` in `8 pt semi-bold` next to the register mark.
+
+<div class="callout">
+  <strong>Inspect official Do / Don't figures from the PDF:</strong> Open the <a href="/en/docs/sig-designing/">SIG V7 Visual Designing & Prepress Guide</a> for visual comparisons on colour drift, 5%–18% tones, gradations, barcode orientation, and 60% flooding checks.
+</div>

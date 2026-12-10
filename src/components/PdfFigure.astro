@@ -1,0 +1,75 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  maxWidth?: string;
+}
+
+const { src, alt, title, caption, maxWidth = '100%' } = Astro.props;
+---
+
+<figure class="pdf-figure">
+  <div class="pdf-figure-head">
+    <strong>{title}</strong>
+    <p>{caption}</p>
+  </div>
+  <div class="pdf-figure-frame">
+    <img src={src} alt={alt} style={`max-width: ${maxWidth};`} decoding="async" />
+  </div>
+</figure>
+
+<style>
+  .pdf-figure {
+    margin-block: 22px;
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    display: grid;
+    gap: 14px;
+  }
+
+  .pdf-figure-head strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .pdf-figure-head p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .pdf-figure-frame {
+    background: #ffffff;
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .pdf-figure-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .pdf-figure {
+      padding: 12px;
+    }
+
+    .pdf-figure-frame {
+      padding: 6px;
+    }
+  }
+</style>

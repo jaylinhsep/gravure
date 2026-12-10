@@ -1,0 +1,219 @@
+---
+import { reproductionWorkflow } from '../data/sig-v7-process';
+
+interface Props {
+  lang: 'vi' | 'en';
+}
+
+const { lang } = Astro.props;
+const isVi = lang === 'vi';
+const wfId = `sig-workflow-${lang}`;
+---
+
+<div class="wf-card" id={wfId}>
+  <div class="wf-head">
+    <h3>{isVi ? 'Sơ đồ quy trình Chế bản, Duyệt Proof & Khắc trục (Trang 06 PDF)' : 'SIG Reproduction & Cylinder Approval Workflow (PDF Page 06)'}</h3>
+    <p>{isVi ? 'Quy trình phối hợp giữa Thiết kế, Nhà chế bản và SIG kèm các vòng lặp kiểm tra trước khi đưa vào sản xuất.' : 'End-to-end approval gates linking graphic design, reproduction, proof checks, and production cylinder sign-off.'}</p>
+  </div>
+
+  <!-- Visual Flowchart Diagram mirroring Page 7 of PDF -->
+  <div class="wf-svg-wrap">
+    <svg viewBox="0 0 880 445" class="wf-svg" role="img" aria-label="SIG reproduction and cylinder engraving workflow chart">
+      <defs>
+        <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8" />
+        </marker>
+        <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#dc2626" />
+        </marker>
+      </defs>
+
+      <!-- Track 1: Design & Repro -->
+      <rect x="24" y="46" width="176" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+      <text x="112" y="70" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">{isVi ? '01. Thiết kế gốc' : '01. Preliminary Design'}</text>
+      <text x="112" y="88" text-anchor="middle" fill="#475569" font-size="10">Keyline / 300 dpi / CMYK</text>
+
+      <line x1="200" y1="75" x2="238" y2="75" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+      <rect x="244" y="46" width="186" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+      <text x="337" y="70" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">{isVi ? '02. Đơn thiết kế SIG' : '02. Design Order SIG'}</text>
+      <text x="337" y="88" text-anchor="middle" fill="#475569" font-size="10">Form 10.F-SC 701</text>
+
+      <line x1="430" y1="75" x2="468" y2="75" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+      <rect x="474" y="46" width="186" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+      <text x="567" y="70" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">{isVi ? '03. Chế bản & In Proof' : '03. Repro & Proof'}</text>
+      <text x="567" y="88" text-anchor="middle" fill="#475569" font-size="10">Trapping / Epsonproof</text>
+
+      <line x1="660" y1="75" x2="698" y2="75" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+      <!-- Decision 1: SIG Proof Check -->
+      <polygon points="784,38 860,75 784,112 708,75" fill="#1d4ed8" />
+      <text x="784" y="72" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">{isVi ? '04. SIG kiểm' : '04. SIG Proof'}</text>
+      <text x="784" y="86" text-anchor="middle" fill="#dbeafe" font-size="9.5">Quality Box</text>
+
+      <!-- Internal correction loop (red) -->
+      <path d="M784 38 V16 H567 V40" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowRed)" />
+      <text x="676" y="31" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">{isVi ? 'Chưa đạt: Vòng chỉnh nội bộ' : 'No: Internal correction loop'}</text>
+
+      <!-- Arrow down to Customer Approval -->
+      <line x1="784" y1="112" x2="784" y2="168" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+      <!-- Decision 2: Customer Approval -->
+      <polygon points="784,174 860,212 784,250 708,212" fill="#1d4ed8" />
+      <text x="784" y="209" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">{isVi ? '05. Khách duyệt' : '05. Customer'}</text>
+      <text x="784" y="223" text-anchor="middle" fill="#dbeafe" font-size="9.5">{isVi ? 'khắc trục?' : 'Approval?'}</text>
+
+      <!-- Customer correction loop -->
+      <path d="M708 212 H567 V110" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowRed)" />
+      <text x="634" y="204" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="600">{isVi ? 'Sửa mẫu' : 'Customer loop'}</text>
+
+      <!-- Parallel Packaging Order Gate -->
+      <rect x="24" y="182" width="186" height="60" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" />
+      <text x="117" y="207" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">{isVi ? '06. Packaging Order' : '06. Packaging Order'}</text>
+      <text x="117" y="224" text-anchor="middle" fill="#475569" font-size="10">{isVi ? 'Đơn hàng bao bì' : 'Order placed'}</text>
+
+      <path d="M210 212 H460 V294" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+
+      <!-- Arrow down from Customer Approval to Packaging Gate / Cylinder -->
+      <path d="M784 250 V316 H540" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+      <!-- 07. Cylinder Engraved & Test Proof -->
+      <rect x="344" y="296" width="190" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+      <text x="439" y="320" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">{isVi ? '07. Khắc trục & Test Proof' : '07. Cylinder & Test Proof'}</text>
+      <text x="439" y="337" text-anchor="middle" fill="#475569" font-size="10">Linen tester 60% flooding</text>
+
+      <line x1="344" y1="325" x2="306" y2="325" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+      <!-- Decision 3: SIG approves cylinder -->
+      <polygon points="224,288 300,325 224,362 148,325" fill="#1d4ed8" />
+      <text x="224" y="322" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">{isVi ? '08. SIG duyệt' : '08. SIG Approves'}</text>
+      <text x="224" y="336" text-anchor="middle" fill="#dbeafe" font-size="9.5">{isVi ? 'trục in?' : 'Cylinder?'}</text>
+
+      <!-- Cylinder correction loop -->
+      <path d="M224 362 V386 H439 V360" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowRed)" />
+      <text x="332" y="402" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="600">{isVi ? 'Chưa đạt: Vòng chỉnh trục nội bộ' : 'No: Internal cylinder loop'}</text>
+
+      <!-- Final Production -->
+      <line x1="148" y1="325" x2="112" y2="325" stroke="#1d4ed8" stroke-width="2" />
+      <line x1="112" y1="325" x2="112" y2="376" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)" />
+      <rect x="24" y="382" width="176" height="46" rx="10" fill="#059669" />
+      <text x="112" y="410" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">{isVi ? 'SẢN XUẤT HÀNG LOẠT' : 'PACKAGING PRODUCTION'}</text>
+    </svg>
+  </div>
+
+  <!-- Step-by-step reference cards -->
+  <div class="wf-list">
+    {reproductionWorkflow.map((node) => (
+      <div class="wf-item">
+        <div class="wf-step">{node.step}</div>
+        <div class="wf-body">
+          <div class="wf-meta">{node.actor[lang]}</div>
+          <h4>{node.title[lang]}</h4>
+          <p>{node.detail[lang]}</p>
+          {node.loopNote && <div class="wf-loop">{node.loopNote[lang]}</div>}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .wf-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    display: grid;
+    gap: 18px;
+    margin-block: 24px;
+  }
+
+  .wf-head h3 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+
+  .wf-head p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .wf-svg-wrap {
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    background: #ffffff;
+    overflow-x: auto;
+  }
+
+  .wf-svg {
+    width: 100%;
+    min-width: 620px;
+    height: auto;
+    display: block;
+  }
+
+  .wf-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+
+  .wf-item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border-glass);
+    align-items: start;
+  }
+
+  .wf-step {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent-blue);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wf-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    margin-bottom: 2px;
+  }
+
+  .wf-body h4 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    color: var(--text-primary);
+  }
+
+  .wf-body p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .wf-loop {
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,144 @@
+{
+  "lang": "en",
+  "diagramKey": "press-line",
+  "title": "Full Rotogravure Press Line",
+  "subtitle": "5-station production schematic (M, C, Y, Spot/PMS, Black) with drying hoods and register sensors.",
+  "aspectRatio": "16 / 9",
+  "parts": [
+    {
+      "id": "unwinder",
+      "code": "UNW-01",
+      "name": "Unwinder & Splice Unit",
+      "zone": "Material inlet",
+      "x": 10.0,
+      "y": 58.5,
+      "summary": "Feeds roll-fed laminate carton or plastic film (BOPP, PET, PE) into the press while holding baseline web brake tension.",
+      "specs": [
+        { "label": "Substrates", "value": "PE/Al/PE laminate, BOPP, PET, CPP" },
+        { "label": "Operation", "value": "Continuous roll feeding & splicing" }
+      ],
+      "maintenance": "Inspect air-shaft chuck grip, brake pressure stability, and reel edge alignment.",
+      "defects": "Reel eccentricity or jerky braking causes sudden tension drops, wrinkling, and misregistration."
+    },
+    {
+      "id": "tension-control",
+      "code": "TEN-02",
+      "name": "Web Tension & Guiding Unit",
+      "zone": "Infeed stabilization",
+      "x": 18.1,
+      "y": 51.9,
+      "summary": "Loadcells and dancer rollers regulate web tension and lateral alignment before entering printing station 1.",
+      "specs": [
+        { "label": "Feedback", "value": "Loadcell / Dancer roller" },
+        { "label": "Target", "value": "Uniform tension across full web" }
+      ],
+      "maintenance": "Clean web-guide edge sensors and verify free-spinning bearings on idler rollers weekly.",
+      "defects": "Oscillating tension stretches elastic films, shifting repeat length (rapport) between stations."
+    },
+    {
+      "id": "station-register",
+      "code": "UNIT-01",
+      "name": "Station 1: Register Reference (Magenta / Red)",
+      "zone": "Master register unit",
+      "x": 27.7,
+      "y": 65.2,
+      "summary": "Prints the baseline register colour. Under SIG guidelines, Magenta or Red runs first as a high-contrast optical reference.",
+      "specs": [
+        { "label": "Sequence rule", "value": "Unit 1 (Lightest / Red register)" },
+        { "label": "Metallic rule", "value": "Never run metallic ink in Unit 1" }
+      ],
+      "maintenance": "Verify sharp 5.5 x 5.5 mm register marks and clean ink buildup on cylinder ends.",
+      "defects": "Weak or blurred Unit 1 marks disrupt downstream optical auto-register tracking."
+    },
+    {
+      "id": "station-process",
+      "code": "UNIT-23",
+      "name": "Stations 2 & 3: Process Colours (Cyan / Yellow)",
+      "zone": "Halftone image build",
+      "x": 40.2,
+      "y": 65.2,
+      "summary": "Builds continuous-tone imagery with M, C, and Y. SIG standard practice often builds photographic images in 3 colours without black.",
+      "specs": [
+        { "label": "First technical tone", "value": "5% minimum engraved highlight" },
+        { "label": "Stable area tone", "value": "18% minimum tonal coverage" }
+      ],
+      "maintenance": "Monitor ink viscosity continuously and check 60% tone flooding with a linen tester.",
+      "defects": "Coverage under 18% prints unevenly; 55% to 65% flooding limit causes cell overflow and tone shift."
+    },
+    {
+      "id": "auto-register",
+      "code": "REG-OPT",
+      "name": "Auto-Register Optical Sensors",
+      "zone": "Inter-station tracking",
+      "x": 46.5,
+      "y": 47.8,
+      "summary": "Optical heads scan printed register marks along the web margin and correct cylinder phase errors automatically.",
+      "specs": [
+        { "label": "Register tolerance", "value": "± 0.25 mm per colour" },
+        { "label": "Mark geometry", "value": "5.5 x 5.5 mm, 0.25 mm white border" }
+      ],
+      "maintenance": "Wipe optical lenses free of ink mist and solvent haze before every shift.",
+      "defects": "Dirty sensors or low-contrast marks cause colour drift and white flashes around text."
+    },
+    {
+      "id": "drying-system",
+      "code": "DRY-05",
+      "name": "Hot-Air Drying Hoods",
+      "zone": "Overhead station dryers",
+      "x": 52.7,
+      "y": 29.3,
+      "summary": "Circulates heated air and exhausts solvent vapour so each ink layer dries completely before the next station.",
+      "specs": [
+        { "label": "Primary role", "value": "Rapid solvent evaporation" },
+        { "label": "Safety", "value": "Balanced exhaust airflow & LEL control" }
+      ],
+      "maintenance": "Clean intake air filters, check exhaust fan pressure, and calibrate zone thermocouples.",
+      "defects": "Insufficient drying smears ink onto downstream rollers; excessive heat stretches film and shifts register."
+    },
+    {
+      "id": "station-spot",
+      "code": "UNIT-04",
+      "name": "Station 4: Spot / Brand Colours (PMS)",
+      "zone": "Solid backgrounds & logos",
+      "x": 65.2,
+      "y": 65.2,
+      "summary": "Dedicated spot inks stabilize solid backgrounds, corporate logos, and sensitive grey or brown tones across production batches.",
+      "specs": [
+        { "label": "Overprint order", "value": "Light to dark sequence" },
+        { "label": "Gold & Silver", "value": "Fulltone only, 54-screen engraving" }
+      ],
+      "maintenance": "Keep spot ink circulating smoothly and filter metallic pigments to avoid blade streaks.",
+      "defects": "Screening metallic inks traps large pigments inside cells and triggers doctor-blade streaking."
+    },
+    {
+      "id": "station-black",
+      "code": "UNIT-05",
+      "name": "Station 5: Black / Darkest Key Colour",
+      "zone": "Fine typography & barcodes",
+      "x": 77.7,
+      "y": 65.2,
+      "summary": "Prints fine text, high-contrast contours, and EAN/QR codes. Keeping text on one cylinder reduces re-engraving costs.",
+      "specs": [
+        { "label": "Max ink coverage", "value": "300% including trapping zones" },
+        { "label": "Min 1-colour line", "value": "0.2 mm (1.6 mm min cap height)" }
+      ],
+      "maintenance": "Verify barcode orientation parallel to printing direction and inspect sharp negative text.",
+      "defects": "Perpendicular barcodes or red/yellow bars fail red-light laser scanning."
+    },
+    {
+      "id": "rewinder",
+      "code": "REW-06",
+      "name": "Rewinder Unit",
+      "zone": "Finished roll outlet",
+      "x": 90.4,
+      "y": 58.5,
+      "summary": "Winds the dried printed web onto finished reels with tapered tension to prevent telescoping or ink blocking.",
+      "specs": [
+        { "label": "Output check", "value": "Dry ink film, zero solvent odor" },
+        { "label": "QC check", "value": "Colour proof & barcode scan grade" }
+      ],
+      "maintenance": "Inspect winding chucks, nip rollers, and splice cutters for dried ink residue.",
+      "defects": "Excess rewind tension with retained solvent causes ink transfer to the web underside (blocking)."
+    }
+  ]
+}

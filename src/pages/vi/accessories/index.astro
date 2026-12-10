@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AccessoriesCatalog from '../../../components/AccessoriesCatalog.astro';
+---
+
+<BaseLayout
+  title="Phụ Kiện & Spare Parts Máy In Ống Đồng (Heimann 2024 + OEM) | GravureDocs"
+  description="Danh mục chuẩn hóa 4 công đoạn & 13 phân mục phụ kiện máy in ống đồng: dao gạt ESR, hóa chất bể mạ Heimann Hamm 2024, Safety Chuck, bơm mực, trục cao su & cảm biến BST."
+  keywords="phụ kiện máy in ống đồng, spare parts máy in ống đồng, dao gạt mực in ống đồng, Heimann Hamm 2024, tài liệu kỹ thuật máy in ống đồng, sửa lỗi trên máy in ống đồng"
+  lang="vi"
+  currentPath="/vi/accessories/"
+  alternateUrl="/en/accessories/"
+  breadcrumbs={[
+    { label: 'Tài liệu kỹ thuật máy in ống đồng', href: '/vi/' },
+    { label: 'Phụ kiện & Spare Parts' },
+  ]}
+>
+  <div class="container">
+    <section class="opening-stage">
+      <div class="opening-header">
+        <div class="opening-copy">
+          <h1>
+            <span class="gradient-text">Danh mục phụ kiện &amp; vật tư</span> máy in ống đồng
+          </h1>
+          <p>
+            Phân loại chuẩn theo 4 công đoạn (Pre-Press, Press Room, Spare Parts OEM, Service) và 13 phân mục con, liên kết trực tiếp tới <a href="/vi/docs/operation/">tài liệu sửa lỗi trên máy in ống đồng</a> và <a href="/vi/machines/">20 dòng máy</a>.
+          </p>
+        </div>
+
+        <a class="btn-primary" href="/vi/docs/viscosity-gravure-troubleshooting/">
+          Tra cứu sửa lỗi →
+        </a>
+      </div>
+    </section>
+
+    <AccessoriesCatalog lang="vi" />
+  </div>
+</BaseLayout>

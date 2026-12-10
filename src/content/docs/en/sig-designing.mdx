@@ -1,0 +1,96 @@
+---
+title: "SIG V7 Visual Designing & Prepress Guide"
+description: "Official visual Do / Don't reference figures from the Designing section (PDF Pages 24–41): colour priorities, milk/cocoa colour drift, 5%–18% tones, gradations, trapping, barcodes, and 60% test proof."
+lang: "en"
+slugKey: "sig-designing"
+order: 5
+section: "sig-specific"
+keywords: "SIG V7 designing guide, rotogravure trapping, cell flooding proof, barcode orientation"
+ogImage: "/images/sig-v7/gradations-rules.webp"
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+import SigTrappingVisual from '../../../components/SigTrappingVisual.astro';
+
+This visual reference brings together the exact **Do (`✓`) / Don't (`🚫`)** illustrations from the *Designing* section of the **SIG Artwork Manual V7** for prepress engineers and press operators.
+
+## 1. Colour Sequence & Metallic Ink Priorities (PDF Page 24)
+
+<PdfFigure
+  src="/images/sig-v7/colour-sequence-priorities.webp"
+  alt="SIG rotogravure colour sequence priorities and metallic rules"
+  title="Printing Unit Order (M, C, Y, PMS, Black)"
+  caption="Run inks from light to dark. Place Red/Magenta in Unit 1 as the master register colour and Black/darkest ink in Unit 5. Gold and Silver metallic inks can only print 100% fulltone (never screened, never in Unit 1)."
+/>
+
+## 2. Colour Drift on Grey/Brown & Cell Flooding Limit (PDF Pages 27–28)
+
+<PdfFigure
+  src="/images/sig-v7/colour-drift-glasses.webp"
+  alt="Milk and cocoa glasses showing colour drift vs special spot colour"
+  title="Colour Drift with Grey & Brown Elements (Milk, Porcelain, Cocoa)"
+  caption="Building grey or brown tones from 3 process inks risks noticeable drift toward blue, yellow, or red across batches (🚫). Use a dedicated spot/special colour to hold a single stable tone (✓)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/flooding-limit-drift.webp"
+  alt="Colour drift caused by hitting 55 to 65 percent cell flooding limit"
+  title="Tonal Shift at the 55%–65% Flooding Limit"
+  caption="Multi-ink backgrounds or logos hitting the 55%–65% cell overflow range experience uncontrolled ink flooding inside the same unwind roll. Replace sensitive builds with a spot ink."
+/>
+
+## 3. First Technical Tone (5%) & Minimum Stable Tone (18%) (PDF Page 29)
+
+<PdfFigure
+  src="/images/sig-v7/first-tone-5-18.webp"
+  alt="Comparison of 5 percent first tone and 18 percent minimum stable tone"
+  title="First Tone Printed (5%) vs Minimum Even Transfer (18%)"
+  caption="5% is the lightest engraved tone that transfers, but it is unstable across broad areas. Broken graphic elements and large areas require at least 18% tonal coverage for even ink laydown."
+/>
+
+## 4. Gradation Rules & Streak Prevention (PDF Page 30)
+
+<PdfFigure
+  src="/images/sig-v7/gradations-rules.webp"
+  alt="SIG rotogravure gradations and diagonal vignette anti-streaking rules"
+  title="Four Core Rules for Rotogravure Gradations"
+  caption="1) Two-colour reverse gradations: extend the brighter tone under the full gradation (✓). 2) Complementary gradations: adjust the curve to prevent muddy grey midtones. 3) Parallel two-colour gradations: print from a single spot ink (✓). 4) Diagonal vignettes (3) resist axial doctor-blade streaking compared to straight vignettes (1–2)."
+/>
+
+## 5. Trapping & Spreading Examples (PDF Pages 32–33)
+
+<SigTrappingVisual lang="en" />
+
+## 6. EAN / UPC Barcode Orientation (PDF Page 34)
+
+<PdfFigure
+  src="/images/sig-v7/barcode-orientation.webp"
+  alt="Barcode orientation parallel vs perpendicular to printing direction"
+  title="Barcode Parallel to Printing Direction (✓) vs Perpendicular (🚫)"
+  caption="Place barcodes parallel to printing direction (1 ✓) on solid white using black, cyan, dark blue, or dark green ink with 30 µm line reduction. Avoid perpendicular placement (2 🚫) and cramped base edges (3 🚫)."
+/>
+
+## 7. Optimizing Cylinder Costs for Text Updates (PDF Page 39)
+
+<PdfFigure
+  src="/images/sig-v7/save-money-cylinders.webp"
+  alt="Monocolour text vs multicolour or negative text cylinder cost"
+  title="How to Save Cylinder Re-Engraving Costs"
+  caption="Set nutrition/ingredient text in monocolour black on a lightened panel (✓) so future text edits only require re-engraving one cylinder. Multicolour or negative white text cutting through background imagery (🚫) forces multiple cylinders to be remade."
+/>
+
+## 8. 60% Flooding Test Proof & Control Marks (PDF Pages 40–41)
+
+<PdfFigure
+  src="/images/sig-v7/flooding-test-proof.webp"
+  alt="Screen angles and 60 percent flooding check with linen tester"
+  title="Screen Angles & 60% Tone Linen-Tester Verification"
+  caption="Inspect the 60%-tone test proof under a linen tester: ink floods cell bridges cleanly while individual sharp white dots remain visible (target state ✓), avoiding solid over-flooding (🚫)."
+/>
+
+<PdfFigure
+  src="/images/sig-v7/control-marks.webp"
+  alt="Register control marks 5.5 x 5.5 mm and halftone wedge"
+  title="Register Marks (5.5 x 5.5 mm) & Halftone Wedge"
+  caption="Register marks measure 5.5 x 5.5 mm with a 0.25 mm white border and 0.3 mm line weight at the left base, paired with the register strip and halftone wedge in the longitudinal seal margin."
+/>

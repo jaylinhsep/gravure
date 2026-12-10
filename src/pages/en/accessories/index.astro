@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AccessoriesCatalog from '../../../components/AccessoriesCatalog.astro';
+---
+
+<BaseLayout
+  title="Rotogravure Accessories & OEM Spare Parts (Heimann 2024) | GravureDocs"
+  description="Normalized 4-stage, 13-subcategory rotogravure catalog: ESR doctor blades, Heimann Hamm 2024 galvanic chemistry, metrology, safety chucks, diaphragm ink pumps & BST sensors."
+  keywords="rotogravure spare parts, Heimann Hamm 2024, doctor blades, rotogravure accessories, safety chuck, BST register sensor"
+  lang="en"
+  currentPath="/en/accessories/"
+  alternateUrl="/vi/accessories/"
+  breadcrumbs={[
+    { label: 'Rotogravure Technical Docs', href: '/en/' },
+    { label: 'Accessories & Spare Parts' },
+  ]}
+>
+  <div class="container">
+    <section class="opening-stage">
+      <div class="opening-header">
+        <div class="opening-copy">
+          <h1>
+            <span class="gradient-text">Rotogravure accessories</span> &amp; spare parts catalog
+          </h1>
+          <p>
+            Normalized across 4 production stages (Pre-Press, Press Room, OEM Spare Parts, Service) and 13 standard sub-categories linked directly to <a href="/en/docs/operation/">troubleshooting manuals</a> and <a href="/en/machines/">20 press handbooks</a>.
+          </p>
+        </div>
+
+        <a class="btn-primary" href="/en/docs/viscosity-gravure-troubleshooting/">
+          Defect Fixes →
+        </a>
+      </div>
+    </section>
+
+    <AccessoriesCatalog lang="en" />
+  </div>
+</BaseLayout>

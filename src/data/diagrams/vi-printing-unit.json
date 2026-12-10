@@ -1,0 +1,84 @@
+{
+  "lang": "vi",
+  "diagramKey": "printing-unit",
+  "title": "Chi tiết 1 trạm in ống đồng",
+  "subtitle": "Cơ cấu truyền mực trực tiếp từ máng mực qua các ô khắc lõm và dao gạt sang vật liệu in.",
+  "aspectRatio": "16 / 9",
+  "parts": [
+    {
+      "id": "impression-cylinder",
+      "code": "IMP-01",
+      "name": "Trục ép cao su (Impression Cylinder)",
+      "zone": "Phía trên đường màng",
+      "x": 50.0,
+      "y": 27.0,
+      "summary": "Ép vật liệu in tiếp xúc chặt với bề mặt trục khắc ống đồng để mực trong các ô lõm truyền hoàn toàn lên màng.",
+      "specs": [
+        { "label": "Lớp bọc", "value": "Cao su chịu dung môi (NBR / EPDM)" },
+        { "label": "Áp lực ép", "value": "Điều chỉnh cân bằng hai đầu trục" }
+      ],
+      "maintenance": "Kiểm tra độ mòn, vết rỗ hoặc chai cứng bề mặt cao su; luôn nâng trục ép khi dừng máy.",
+      "defects": "Lực ép hai bên không đều làm bản in bên đậm bên nhạt hoặc bị mất hạt tram (missing dots)."
+    },
+    {
+      "id": "substrate-web",
+      "code": "WEB-02",
+      "name": "Đường chạy vật liệu (Substrate / Laminate)",
+      "zone": "Vùng tiếp xúc ép in",
+      "x": 27.1,
+      "y": 44.1,
+      "summary": "Băng màng nhựa hoặc carton nhiều lớp đi qua khe ép giữa trục cao su và trục ống đồng theo hướng từ trái sang phải.",
+      "specs": [
+        { "label": "Bề mặt nhận mực", "value": "Lớp PE ngoài hoặc màng đã xử lý Corona" },
+        { "label": "Hướng mã vạch", "value": "Đặt song song với chiều chạy màng" }
+      ],
+      "maintenance": "Đảm bảo xử lý bề mặt (dyne level) đạt chuẩn và giữ sạch các con lăn dẫn hướng trước khe ép.",
+      "defects": "Bề mặt màng bẩn hoặc mất xử lý Corona khiến mực bám kém và dễ bong tróc khi kiểm tra băng keo."
+    },
+    {
+      "id": "doctor-blade",
+      "code": "BLD-03",
+      "name": "Cụm dao gạt mực (Doctor Blade)",
+      "zone": "Tiếp xúc sát bề mặt trục in",
+      "x": 34.4,
+      "y": 53.3,
+      "summary": "Gạt sạch toàn bộ mực thừa ở phần không in trên trục đồng, chỉ giữ lại đúng lượng mực nằm trong các ô khắc lõm.",
+      "specs": [
+        { "label": "Góc nghiêng chuẩn", "value": "Khoảng 55° đến 65°" },
+        { "label": "Chuyển động", "value": "Dao lắc ngang để mòn đều" }
+      ],
+      "maintenance": "Kiểm tra mép dao trước khi chạy, thay mới khi mẻ cạnh và vệ sinh giá kẹp dao sạch mực khô.",
+      "defects": "Dao mẻ hoặc kẹt cặn mực tạo vệt sọc dài dọc chiều in; lực ép quá mạnh làm mòn nhanh lớp crôm."
+    },
+    {
+      "id": "printing-cylinder",
+      "code": "CYL-04",
+      "name": "Trục khắc ống đồng (Printing Cylinder)",
+      "zone": "Trục khuôn in chính",
+      "x": 50.0,
+      "y": 63.0,
+      "summary": "Trục thép mạ đồng được khắc các ô tram lõm mang hình ảnh ngược (mirror image), nhúng trực tiếp vào máng mực lỏng.",
+      "specs": [
+        { "label": "Độ sâu ô khắc", "value": "Thay đổi theo giá trị tông màu" },
+        { "label": "Bề mặt ngoài", "value": "Mạ crôm cứng chống mài mòn" }
+      ],
+      "maintenance": "Rửa sạch ngay bằng dung môi thích hợp sau khi in, bôi lớp dầu chống gỉ khi lưu kho.",
+      "defects": "Bít ô tram (cell plugging) do mực khô trong ô khắc làm vùng chữ hoặc nền bị rỗ trắng."
+    },
+    {
+      "id": "ink-tray",
+      "code": "INK-05",
+      "name": "Máng mực & Bơm tuần hoàn (Ink Tray)",
+      "zone": "Đáy trạm in",
+      "x": 58.3,
+      "y": 82.6,
+      "summary": "Chứa mực lỏng có độ nhớt thấp để trục in nhúng trực tiếp vào, kết hợp bơm tuần hoàn và cốc đo độ nhớt giữ ổn định sắc độ.",
+      "specs": [
+        { "label": "Độ nhớt mực", "value": "Thấp (pha dung môi chuẩn theo tốc độ)" },
+        { "label": "Tuần hoàn", "value": "Bơm lọc cặn liên tục qua lưới lọc" }
+      ],
+      "maintenance": "Đậy kín nắp máng mực hạn chế bay hơi dung môi, vệ sinh lưới lọc bơm và kiểm tra độ nhớt định kỳ.",
+      "defects": "Mực quá đặc gây hiện tượng râu mực (whiskering) hoặc đọng tràn; mực quá loãng làm màu nhạt và lem."
+    }
+  ]
+}

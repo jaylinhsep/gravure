@@ -1,0 +1,355 @@
+---
+title: "EUROSAC Troubleshooting Guide: 17 Visual Printing Defects & Macro Samples"
+description: "Complete English reference from EUROSAC Troubleshooting Guide (2008) covering 17 visual printing issues with real macro defect photos and root-cause fixes across press, cylinder, ink, paper, and operator."
+lang: "en"
+slugKey: "eurosac-printing-defects"
+order: 12
+section: "operation"
+keywords: "EUROSAC troubleshooting guide, printing issues macro photos, dirty printing, pinholing, bridging, halo, bouncing, ghosting, scoring streaking, gear marks"
+ogImage: "/images/manuals/eurosac/16-scoring-streaking.webp"
+sourcePdf: "EUROSAC Troubleshooting Guide — Printing Issues (First Edition 2008, 21 pages, 17 photo plates)"
+searchTags:
+  - dirty printing
+  - colour strength
+  - foaming
+  - gloss
+  - dot gain
+  - pinholing
+  - bridging
+  - halo
+  - skip out
+  - trapping
+  - mottling
+  - bouncing
+  - ghosting
+  - slur
+  - moire
+  - scoring
+  - streaking
+  - gear marks
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+
+Developed by the **EUROSAC** working group—including specialists from **Windmöller & Hölscher, Siegwerk, Sun Chemical, Billerud, UPM Kymmene, Sacchettificio Corazza, and Fiorini**—this visual troubleshooting manual defines **17 recurring web printing defects** with magnified macro samples and root-cause corrective actions grouped by *Machine/Cylinder, Plate/Sleeve, Ink, Paper/Substrate, and Operator*.
+
+> **Cross-process note for Rotogravure Technicians:** The original 2008 EUROSAC handbook uses packaging converter terminology ("anilox / plate"). For rotogravure presses, *Anilox cell volume & doctor blade* map directly to your **engraved gravure cylinder cell volume and [doctor blade assembly](/en/accessories/#doctor-blades)**. Cross-reference ink viscosity entries with our [NVC 28-Defect Viscosity Guide](/en/docs/viscosity-gravure-troubleshooting/).
+
+---
+
+### 1. Dirty Printing
+**Problem:** Excessive ink accumulates on contours and transfers onto non-image areas of the substrate (see also #7 Bridging).
+
+<PdfFigure
+  src="/images/manuals/eurosac/01-dirty-printing.webp"
+  alt="EUROSAC macro samples illustrating Dirty Printing around red type and halftone contours"
+  title="Defect 1: Dirty Printing Samples"
+  caption="Excess ink feathering around edges and paper-dust hickies (central spot surrounded by a white halo)."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Cylinder** | Ink cell volume too high → Check wiping efficiency or switch to smaller cell volume; inspect or replace [doctor blade](/en/accessories/#doctor-blades). |
+| **Cylinder / Plate** | Surface dirty, damaged, or worn → Wash thoroughly or replace cylinder/plate. |
+| **Ink** | Ink viscosity too high or drying too fast on cylinder surface → Lower viscosity to target; add retarder solvent. |
+| **Substrate / Paper** | Paper dust causes "hickies" or unprinted voids → Switch to low-dust stock, clean regularly, or install a web cleaner. |
+| **Operator** | Excessive nip impression pressure → Adjust impression pressure to optimal minimum. |
+
+---
+
+### 2. Colour Strength & Shade Defects
+**Problem:** Optical density values fall too light or too dark, or L*a*b* coordinates shift (too blue, too red, etc.) vs standard.
+
+<PdfFigure
+  src="/images/manuals/eurosac/02-colour-strength-shade.webp"
+  alt="Spectrophotometer reflectance curve comparing Standard vs Batch 1 in Colour Strength defect"
+  title="Defect 2: Colour Strength Reflectance Curve (Standard vs Batch 1)"
+  caption="Wavelength reflectance plot (400–700 nm) quantifying optical density and shade deviation between standard and production batch."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Cylinder** | Wrong or worn cell volume → Replace cylinder/anilox or clean plugged cells. |
+| **Prepress / Carrier** | Incorrect surface tension, backing hardness, or press dot-gain fingerprint → Match tape/carrier hardness and adjust process dot-gain curves. |
+| **Ink** | Wrong viscosity; color too strong or weak → Adjust viscosity; add extender if too strong or fresh ink/toner if too weak. |
+| **Substrate / Paper** | Variable brown paper shade, sizing, greaseproof surface tension, or low opacity → Source single paper batch, match ink strength, or increase paper grammage/opacity. |
+| **Operator** | Non-parallel impression/metering rolls → Check and level parallelism across both press sides. |
+
+---
+
+### 3. Foaming
+**Problem:** Bubbles form inside liquid ink trays or closed doctor blade chambers, overflowing pails, distorting viscosity readings, and causing pinholing (#6) or skip-out (#9).
+
+<PdfFigure
+  src="/images/manuals/eurosac/03-foaming.webp"
+  alt="Visual sample of air bubbles and foam forming in liquid ink tray"
+  title="Defect 3: Formation of Bubbles in Liquid Ink"
+  caption="Entrained air bubbles in liquid ink systems cause false viscosity measurements and surface voids on the web."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Plumbing** | Poor sealing of chambered doctor blade or suction hoses/pumps; excessive agitation → Verify blade parallelism and chamber seals; fix suction-side leaks on [diaphragm ink pumps](/en/accessories/#ink-pumps-pneumatics); slow mixer RPM and submerge return lines. |
+| **Ink** | Viscosity too high/low or water too soft → Correct viscosity with fresh ink/water and dose antifoam sparingly. |
+| **Operator** | Over-agitated ink preparation → Reduce pre-mix speed to avoid aeration. |
+
+---
+
+### 4. Gloss
+**Problem:** Printed surface is noticeably glossier or matter than customer specification.
+
+<PdfFigure
+  src="/images/manuals/eurosac/04-gloss.webp"
+  alt="Print comparison showing matte vs gloss overprint zones"
+  title="Defect 4: Without Gloss (Top) vs With Gloss Varnish (Bottom)"
+  caption="Side-by-side check comparing matte vs overprint gloss levels across orange/yellow stripes."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Cylinder** | Uneven cell volume across web → Clean plugged cells or replace worn cylinder/roller. |
+| **Ink & Varnish** | Wrong ink or missing/wrong varnish → Verify correct ink, primer, and overprint varnish spec. |
+| **Substrate / Paper** | Base paper smoothness/coating controls final gloss → Confirm coated vs uncoated stock matches job spec. |
+| **Operator** | Incorrect transfer film weight → Rebalance cell volume and ink viscosity. |
+
+---
+
+### 5. Dot Gain
+**Problem:** Printed dots grow larger than specified, filling in shadows and halftones (see also #14 Slur, #12 Bouncing, #8 Halo).
+
+<PdfFigure
+  src="/images/manuals/eurosac/05-dot-gain.webp"
+  alt="Magnified dot comparison showing Correct Print vs Enlarged Dot Size"
+  title="Defect 5: Correct Dot Size (Top) vs Enlarged Dot Gain (Bottom)"
+  caption="Optical magnifier view illustrating swollen, merging halftone dots compared to crisp original cells."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Carrier** | Total Indicated Run-out (TIR) out of tolerance; excessive cell volume → Check cylindricity/TIR and lower cell volume/screen ratio. |
+| **Carrier / Tape** | Backing tape too hard or plate swollen/too soft → Match hardness and replace solvent-swollen carriers. |
+| **Ink** | Wrong drying/resolubility or viscosity → Use dedicated halftone process ink and correct viscosity. |
+| **Substrate / Paper** | Rough, absorbent paper demands excessive ink → Move to smoother stock or reduce halftone screen LPI. |
+| **Operator** | Excessive impression pressure or trapped air → Set minimum nip pressure ("kiss print") and eliminate trapped air. |
+
+---
+
+### 6. Pinholing
+**Problem:** Random clear, unprinted pinholes scattered across solid ink areas (check also #10 Trapping and #1 paper-dust hickies).
+
+<PdfFigure
+  src="/images/manuals/eurosac/06-pinholing.webp"
+  alt="Comparison between clean solid blue print and print speckled with pinholes"
+  title="Defect 6: Clean Solid Print (Top) vs Pinholing Defect (Bottom)"
+  caption="Tiny unprinted white spots penetrating solid blue coverage caused by poor wetting, entrapped air, or contaminated ink."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Cylinder** | Suboptimal screen count / cell volume → Optimize LPI and cell volume for substrate wet-out. |
+| **Carrier Hardness** | Improper durometer pairing → Adjust tape/impression durometer (monitor dot gain). |
+| **Ink** | Excess wax/antifoam; fast drying; poor wetability → Use fresh ink, speed up press, or retard solvent evaporation. |
+| **Operator** | Contaminated ink (washup solvent, silicone grease, lube) → Flush tray and replace with clean ink. |
+
+---
+
+### 7. Bridging
+**Problem:** Adjacent halftone dots bridge together irregularly with ink.
+
+<PdfFigure
+  src="/images/manuals/eurosac/07-bridging.webp"
+  alt="Macro view of halftone dots bridged together by excess ink"
+  title="Defect 7: Irregular Dot Bridging"
+  caption="Microscopic ink bridges linking neighboring screen dots, collapsing highlight separation."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Cylinder** | Ink volume too high or screen ratio mismatched → Check screen ratio and decrease cell volume. |
+| **Ink** | Viscosity too high or wrong grade for screen work → Lower viscosity or switch ink series. |
+| **Substrate / Paper** | Rough stock or paper dust → Avoid flooding ink to compensate for rough stock; clean web and cylinder. |
+| **Operator** | Excessive impression or dirty surface → Reduce nip pressure, wash cylinder/plate, and separate solid/screen stations. |
+
+---
+
+### 8. Halo
+**Problem:** An undesired ink outline or ring surrounds printed graphics.
+
+<PdfFigure
+  src="/images/manuals/eurosac/08-halo.webp"
+  alt="Printed orange edge showing an undesired Halo outline around characters"
+  title="Defect 8: Edge Halo Defect"
+  caption="Excess ink squeezed beyond the perimeter of letters due to excessive nip pressure or TIR run-out."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / TIR** | Inconsistent MD/CD impression or carrier TIR out of spec → Inspect cylindricity and level cross-web impression. |
+| **Hardness / Edges** | Carrier too hard, backing too thin, or cupped edges → Use softer cushion/impression durometer and inspect edges. |
+| **Operator** | Over-inking or excessive nip pressure → Lower cell volume, purge trapped air, and dial down impression force. |
+
+---
+
+### 9. Missing Print / Skip Out / Backing Out / Ink Starvation
+**Problem:** Areas of the design print faintly or vanish altogether due to poor ink transfer.
+
+<PdfFigure
+  src="/images/manuals/eurosac/09-missing-print.webp"
+  alt="Two visual examples of Missing Print and Ink Starvation across text and solid yellow"
+  title="Defect 9: Missing Print & Ink Starvation Examples"
+  caption="Localized void areas where cells failed to release ink at speed due to impression loss, air in chamber, or dried-in cells."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Chamber** | Impression drop at higher press speed; entrapped air in doctor blade chamber → Re-tune impression pressure vs speed; tighten suction seals and increase pump feed. |
+| **Carrier / Sleeve** | Low spots in cylinder, sleeve, or mounting tape → Replace damaged sleeve or cylinder. |
+| **Ink** | Ink drying too fast in cells → Slow down solvent evaporation or reformulate. |
+| **Operator** | Wrong nip pressure, dried ink in cells, or loose deck lock → Lock printing unit securely, clean cells, and restore nip setting. |
+
+---
+
+### 10. Trapping
+**Problem:** Dark second-down ink fails to transfer evenly over a heavy first-down base color in overprint solids.
+
+<PdfFigure
+  src="/images/manuals/eurosac/10-trapping.webp"
+  alt="Close-up defect sample showing mottled black overprint over yellow ink"
+  title="Defect 10: Overprint Trapping Failure"
+  caption="Broken black ink laydown on top of wet or poorly wettable yellow first-down ink."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Dryers** | Insufficient inter-color drying → Lower ink film weight, boost dryer temperature/air velocity, or route through an idle unit dryer. |
+| **Prepress** | Excessive total area coverage (keep ≤ 300% per [SIG V7 limits](/en/docs/sig-specifics/)) → Under-color remove (UCR) or screen back base layers. |
+| **Ink & Sequence** | Slow base ink or low viscosity on 2nd ink → Accelerate base drying, raise 2nd-down viscosity, or swap color sequence. |
+| **Substrate** | Greaseproof or non-absorbent stock refusing laydown → Verify dyne surface tension. |
+
+---
+
+### 11. Lay / Mottling
+**Problem:** Uneven, blotchy optical density resembling an orange peel across solid areas.
+
+<PdfFigure
+  src="/images/manuals/eurosac/11-mottling.webp"
+  alt="Sample showing mottled uneven density on red and black printed areas"
+  title="Defect 11: Ink Mottling / Uneven Laydown"
+  caption="Patchy dark/light variation caused by over-diluted ink, poor wetting, or inconsistent substrate dyne level."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Carrier Surface** | Damaged surface or wrong surface tension → Clean thoroughly or swap cylinder/plate. |
+| **Ink** | Over-diluted ink refusing substrate → Restore higher target viscosity and check ink wetability. |
+| **Substrate** | Inconsistent greaseproof or corona treatment → Optimize ink formula and verify dyne level. |
+| **Operator** | Mismatched press speed → Adjust web speed to match ink laydown window. |
+
+---
+
+### 12. Bouncing
+**Problem:** Horizontal bands repeat across the full web width (or along one edge). *Distinct from #17 Gear Marks.*
+
+<PdfFigure
+  src="/images/manuals/eurosac/12-bouncing.webp"
+  alt="Horizontal Bouncing vibration bands spanning across yellow and green print"
+  title="Defect 12: Cross-Web Bouncing Bands"
+  caption="Periodic horizontal chatter stripes generated when cylinder harmonics resonate at specific press speeds."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine Harmonics** | Mechanical press hammering at certain speeds; cylinder/roller TIR error → Shift press speed out of harmonic zone; verify TIR & bearings. |
+| **Impression & Carrier** | Excessive nip pressure exciting vibrations → Lower impression force, run softer cushion, or add bearer/supporting strips. |
+| **Graphic Layout** | Sharp cross-web leading edge striking nip → Stagger design across circumference when remaking cylinders. |
+
+---
+
+### 13. Ghosting
+**Problem:** Faint unintended repetition of earlier graphic elements elsewhere on the print repeat.
+
+<PdfFigure
+  src="/images/manuals/eurosac/13-ghosting.webp"
+  alt="Two samples showing faint Ghosting image repetition inside solid brown/black panels"
+  title="Defect 13: Mechanical & Ink Starvation Ghosting"
+  caption="Repeating faint silhouettes produced when depleted ink cells fail to refill evenly on the next cylinder revolution."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Inking** | Poor inter-deck drying; cell starvation; blocked vs freshly washed areas on roll → Improve drying of base color, boost ink circulation, clean roll thoroughly, and shield roll from dryer drafts. |
+| **Carrier Damage** | Scratches/creases repeating once per revolution → Repair or remake damaged cylinder/plate. |
+| **Ink** | Slow drying, re-wetting, or high viscosity → Consult ink vendor and tune viscosity. |
+
+---
+
+### 14. Slur / Dot Deformation
+**Problem:** Halftone dots stretch along the web running direction.
+
+<PdfFigure
+  src="/images/manuals/eurosac/14-slur-dot-deformation.webp"
+  alt="Magnified print dots elongated vertically due to Slur / Dot Deformation"
+  title="Defect 14: Elongated Dots (Slur / Dot Deformation)"
+  caption="Elongated halftone dots caused by micro-slippage between web velocity and cylinder surface velocity."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine Speed / Tension** | Speed mismatch between web and cylinder; poor tension stability → Verify free rotation of [all web guide / idler rollers](/en/accessories/#chuck-web-handling) and stabilize closed-loop tension. |
+| **Diameter / ELS Repeat** | Wrong undercut diameter or gearless ELS repeat calibration → Match true pitch diameter / repeat-length compensation across every deck. |
+
+---
+
+### 15. Moiré
+**Problem:** Unwanted geometric interference pattern caused by two or more overlapping screened prints.
+
+<PdfFigure
+  src="/images/manuals/eurosac/15-moire.webp"
+  alt="Macro check pattern illustrating Moire interference across screened halftones"
+  title="Defect 15: Screen Angle Interference (Moiré)"
+  caption="Visible geometric beat pattern resulting from clashing screen rulings or incorrect color screen angles."
+/>
+
+* **Origin:** Anilox/cell screen ruling too close to image screen count, or incorrect halftone screen angles.
+* **Corrective Action:** Change cell/anilox LPI away from image screen frequency and apply proper separated screen angles (e.g., Yellow 82.5°, Magenta 67.5°, Cyan 7.5°, Black 37.5° for flexo, or 30° Helio screen separations for gravure).
+
+---
+
+### 16. Scoring / Streaking
+**Problem:**
+* **Scoring:** Continuous dark ink line running in the print direction.
+* **Streaking:** Light ink tail originating in the image and extending into unprinted non-image margins.
+
+<PdfFigure
+  src="/images/manuals/eurosac/16-scoring-streaking.webp"
+  alt="Dual loupe macro comparison showing continuous dark Scoring line and fine blue Streaking line"
+  title="Defect 16: Continuous Scoring Line (Top) vs Doctor Blade Streaking (Bottom)"
+  caption="Loupe inspection highlighting a dark continuous score mark from a nicked cylinder/blade vs a fine doctor-blade streak extending into clear background."
+/>
+
+| Origin | Corrective Action |
+| :--- | :--- |
+| **Machine / Blade** | Damaged cylinder chrome or nicked [doctor blade](/en/accessories/#doctor-blades); debris lodged in between-deck dryers → Polish/replace cylinder, change doctor blade, inspect BCD dryer gaps. |
+| **Ink** | Hard pigment agglomerates or dried bits trapped under blade → Filter or replace ink. |
+| **Substrate** | Hard paper/film debris scratching under the blade nip → Activate web cleaner or switch stock batch. |
+
+---
+
+### 17. Gear Marks
+**Problem:** Uniform cross-web dark bars spaced at the exact mechanical gear tooth pitch, independent of press speed or artwork. *(Do not confuse with #12 Bouncing).*
+
+<PdfFigure
+  src="/images/manuals/eurosac/17-gear-marks.webp"
+  alt="Macro view of parallel Gear Marks spaced consistently across brown solid print"
+  title="Defect 17: Regular Pitch Gear Marks"
+  caption="Evenly spaced cross-web bands matching drive gear pitch, caused by worn bull gears or bent journals."
+/>
+
+* **Origin:** Worn/damaged drive gears (bull gear, cylinder gear, or metering gear) or bent cylinder shafts/journals.
+* **Corrective Action:** Inspect gear backlash/teeth and check shaft straightness; apply softer cushion mounting where applicable, or transition critical halftone jobs onto **Electronic Line Shaft (ELS) shaftless presses** (compare [20 ELS vs MLS press models](/en/machines/)).
+
+---
+
+<div class="callout">
+  <strong>Related Troubleshooting Tools:</strong> Open the <a href="/en/docs/common-printing-defects-12/">12 Common Defects Interactive Cause Matrix</a>, inspect spare wear parts in our <a href="/en/accessories/">Normalized Accessories Directory</a>, or jump back to the <a href="/en/docs/operation/">5-Stage Rotogravure Press SOP</a>.
+</div>

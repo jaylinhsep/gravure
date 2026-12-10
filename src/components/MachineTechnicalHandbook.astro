@@ -1,0 +1,867 @@
+---
+import manuals from '../data/machines/manuals.json';
+
+interface Props {
+  machineId: string;
+  lang: 'vi' | 'en';
+}
+
+const { machineId, lang } = Astro.props;
+const manual = (manuals as Record<string, any>)[machineId];
+
+if (!manual) {
+  throw new Error(`No manual data found for machineId: ${machineId}`);
+}
+
+const isVi = lang === 'vi';
+const t = isVi
+  ? {
+      secSubsystems: '1. Mô hình cụm linh kiện & Bảo trì PM (bấm chọn trên sơ đồ)',
+      secParams: '2. Thông số cài đặt & Dải lực căng 5 vùng',
+      secSop: '3. Quy trình vận hành chuẩn theo model (SOP 5 bước)',
+      secTroubleshoot: '4. Ma trận xử lý sự cố đặc thù dòng máy',
+      archTitle: 'Cấu hình kỹ thuật nền tảng',
+      tensionTitle: 'Dải lực căng chuẩn qua 5 vùng (Web Tension)',
+      substrateTitle: 'Cửa sổ cài đặt dao gạt, lô ép & sấy vật liệu',
+      hmi: 'Hệ điều khiển HMI',
+      mount: 'Gá trục khắc',
+      inking: 'Hệ cấp mực',
+      dryer: 'Hệ thống sấy',
+      splice: 'Xả / Thu & Nối cuộn',
+      unwind: 'Xả cuộn (Unwind)',
+      infeed: 'Vào máy (Infeed)',
+      print: 'Cụm in (Print)',
+      outfeed: 'Ra sấy (Outfeed)',
+      rewind: 'Thu cuộn (Rewind)',
+      nip: 'Áp lực & độ cứng lô ép',
+      blade: 'Dao gạt mực chuẩn',
+      viscosity: 'Độ nhớt mực in',
+      bopp: 'Nhiệt sấy BOPP / OPP',
+      pet: 'Nhiệt sấy PET / PA',
+      pe: 'Nhiệt sấy PE / Màng co',
+      partLabel: 'Cụm linh kiện đặc thù',
+      specLabel: 'Thông số / Chuẩn lắp',
+      pmLabel: 'Kiểm tra & Chu kỳ PM',
+      wearLabel: 'Linh kiện hao mòn cần dự phòng',
+      spareLink: 'Mở danh mục Spare Parts & Vật tư tương ứng →',
+      symptom: 'Hiện tượng / Lỗi',
+      cause: 'Nguyên nhân đặc thù trên model',
+      fix: 'Xử lý kỹ thuật & Kiểm tra linh kiện',
+      interactiveHint: 'Bấm trực tiếp các điểm Z1–Z5 trên sơ đồ hoặc thẻ cụm bên dưới để soi vị trí & danh mục linh kiện thay thế.',
+      navBom: 'Linh kiện & PM',
+      navParams: 'Cài đặt & Lực căng',
+      navSop: 'SOP Vận hành',
+      navFix: 'Xử lý lỗi',
+    }
+  : {
+      secSubsystems: '1. Interactive Subsystem Map & PM Spares (click pins on schematic)',
+      secParams: '2. Operating Windows & 5-Zone Web Tension Setup',
+      secSop: '3. Model-Specific 5-Step Operating Procedure (SOP)',
+      secTroubleshoot: '4. Model-Specific Troubleshooting Matrix',
+      archTitle: 'OEM Subsystem Architecture',
+      tensionTitle: '5-Zone Closed-Loop Tension Targets',
+      substrateTitle: 'Doctor Blade, Nip & Substrate Dryer Windows',
+      hmi: 'HMI & Automation',
+      mount: 'Cylinder Chucking',
+      inking: 'Inking System',
+      dryer: 'Dryer Architecture',
+      splice: 'Turret & Splicing',
+      unwind: 'Unwind',
+      infeed: 'Infeed',
+      print: 'Print Zone',
+      outfeed: 'Outfeed / Chill',
+      rewind: 'Rewind Taper',
+      nip: 'Impression Nip Load',
+      blade: 'Doctor Blade Window',
+      viscosity: 'Target Ink Viscosity',
+      bopp: 'Dryer Temp (BOPP/OPP)',
+      pet: 'Dryer Temp (PET/PA)',
+      pe: 'Dryer Temp (PE/Shrink)',
+      partLabel: 'Model-Specific Assembly',
+      specLabel: 'Engineering Spec / Fit',
+      pmLabel: 'Inspection & PM Interval',
+      wearLabel: 'Key Wear Parts to Stock',
+      spareLink: 'Open matching Spare Parts sub-category →',
+      symptom: 'Symptom / Defect',
+      cause: 'Model-Specific Root Cause',
+      fix: 'Corrective Action & Part Check',
+      interactiveHint: 'Click pins Z1–Z5 on the press schematic or the zone buttons below to highlight the assembly and inspect its spare parts & PM intervals.',
+      navBom: 'Subsystems & PM',
+      navParams: 'Setup & Tension',
+      navSop: 'Model SOP',
+      navFix: 'Troubleshooting',
+    };
+
+const rootId = `handbook-${machineId}-${lang}`;
+---
+
+<div class="mhb-root" id={rootId} data-mhb>
+  <nav class="mhb-jumpbar glass-panel" aria-label={isVi ? 'Điều hướng nhanh sổ tay máy' : 'Handbook quick sections'}>
+    <a href={`#${rootId}-subsystems`}>{t.navBom}</a>
+    <a href={`#${rootId}-params`}>{t.navParams}</a>
+    <a href={`#${rootId}-sop`}>{t.navSop}</a>
+    <a href={`#${rootId}-troubleshoot`}>{t.navFix}</a>
+  </nav>
+
+  <!-- SECTION 1: INTERACTIVE SUBSYSTEM EXPLORER -->
+  <section class="mhb-section" id={`${rootId}-subsystems`}>
+    <h2 class="mhb-h2">{t.secSubsystems}</h2>
+    <p class="mhb-lead">{t.interactiveHint}</p>
+
+    <div class="mhb-explorer glass-panel">
+      <div class="mhb-zone-tabs" role="tablist">
+        {manual.subsystems.map((z: any, idx: number) => (
+          <button
+            type="button"
+            role="tab"
+            class={`mhb-ztab ${idx === 0 ? 'is-active' : ''}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-mhb-zone={z.id}
+          >
+            <span class="mhb-zcode">{z.code}</span>
+            <span>{z.title[lang].replace(/^\d+\.\s*/, '')}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="mhb-stage-grid">
+        <div class="mhb-diagram-wrap" data-mhb-active="unwind">
+          <svg
+            class="mhb-svg"
+            viewBox="0 0 800 320"
+            role="img"
+            aria-label={`${manual.brand} ${manual.model} subsystem schematic`}
+          >
+            <defs>
+              <linearGradient id={`${rootId}-metal`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <linearGradient id={`${rootId}-hood`} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#dbeafe" />
+                <stop offset="100%" stop-color="#bfdbfe" />
+              </linearGradient>
+            </defs>
+
+            <!-- Floor base -->
+            <rect x="20" y="274" width="760" height="14" rx="4" fill="#94a3b8" opacity="0.35" />
+
+            <!-- Z1: Turret Unwind (Left) -->
+            <g class="mhb-svg-zone" data-svg-zone="unwind">
+              <rect x="34" y="138" width="114" height="136" rx="10" fill={`url(#${rootId}-metal)`} stroke="#64748b" stroke-width="2" />
+              <circle cx="72" cy="186" r="28" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+              <circle cx="72" cy="186" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" />
+              <circle cx="116" cy="226" r="20" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <text x="91" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">UNWIND / SPLICE</text>
+            </g>
+
+            <!-- Z2: Printing Units & Nip -->
+            <g class="mhb-svg-zone" data-svg-zone="printing">
+              <rect x="190" y="128" width="108" height="146" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+              <rect x="320" y="128" width="108" height="146" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+              <!-- Impression rollers -->
+              <circle cx="244" cy="172" r="18" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+              <circle cx="374" cy="172" r="18" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+              <!-- Engraved cylinders -->
+              <circle cx="244" cy="212" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" />
+              <circle cx="374" cy="212" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" />
+              <text x="309" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">PRINT DECKS &amp; NIP</text>
+            </g>
+
+            <!-- Z3: Inking Trolley & Blade -->
+            <g class="mhb-svg-zone" data-svg-zone="inking">
+              <rect x="202" y="232" width="84" height="34" rx="5" fill="#eff6ff" stroke="#0284c7" stroke-width="2" />
+              <rect x="332" y="232" width="84" height="34" rx="5" fill="#eff6ff" stroke="#0284c7" stroke-width="2" />
+              <line x1="215" y1="205" x2="232" y2="216" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+              <line x1="345" y1="205" x2="362" y2="216" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+              <rect x="444" y="218" width="70" height="56" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+              <text x="479" y="244" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">TROLLEY</text>
+              <text x="479" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">&amp; PUMP</text>
+            </g>
+
+            <!-- Z4: Overhead Dryer Hoods & Chill Roller -->
+            <g class="mhb-svg-zone" data-svg-zone="dryer">
+              <rect x="190" y="54" width="380" height="62" rx="10" fill={`url(#${rootId}-hood)`} stroke="#1d4ed8" stroke-width="2" />
+              <path d="M235 70 L235 98 M285 70 L285 98 M335 70 L335 98 M385 70 L385 98 M435 70 L435 98 M485 70 L485 98" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" />
+              <circle cx="546" cy="158" r="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+              <text x="380" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">DRYER TUNNEL · LEL · CHILL ROLLER</text>
+            </g>
+
+            <!-- Z5: ELS Cabinet, Register & Rewind -->
+            <g class="mhb-svg-zone" data-svg-zone="electronics">
+              <rect x="616" y="138" width="144" height="136" rx="10" fill={`url(#${rootId}-metal)`} stroke="#1d4ed8" stroke-width="2" />
+              <rect x="630" y="152" width="54" height="36" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+              <line x1="638" y1="164" x2="676" y2="164" stroke="#38bdf8" stroke-width="2" />
+              <line x1="638" y1="174" x2="664" y2="174" stroke="#60a5fa" stroke-width="2" />
+              <circle cx="722" cy="196" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+              <text x="688" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">ELS · HMI · REWIND</text>
+            </g>
+
+            <!-- Continuous web path -->
+            <path
+              d="M72 158 L168 158 L244 190 L244 86 L374 86 L374 190 L460 86 L546 140 L722 172"
+              fill="none"
+              stroke="#1d4ed8"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <!-- Interactive clickable hotspots overlaid cleanly on the schematic -->
+          {manual.subsystems.map((z: any, idx: number) => (
+            <button
+              type="button"
+              class={`mhb-pin ${idx === 0 ? 'is-active' : ''}`}
+              style={`left: ${z.x}%; top: ${z.y}%;`}
+              data-mhb-pin={z.id}
+              aria-label={z.title[lang]}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {z.code}
+            </button>
+          ))}
+        </div>
+
+        <!-- Active Subsystem Detail Card -->
+        <div class="mhb-detail-pane">
+          {manual.subsystems.map((z: any, idx: number) => (
+            <div class={`mhb-detail-card ${idx === 0 ? 'is-visible' : ''}`} data-mhb-panel={z.id} hidden={idx !== 0}>
+              <div class="mhb-detail-head">
+                <span class="mhb-badge">{z.code}</span>
+                <h3>{z.title[lang]}</h3>
+              </div>
+
+              <dl class="mhb-kv">
+                <div>
+                  <dt>{t.partLabel}</dt>
+                  <dd class="mhb-strong">{z.part.name[lang]}</dd>
+                </div>
+                <div>
+                  <dt>{t.specLabel}</dt>
+                  <dd><code>{z.part.spec}</code></dd>
+                </div>
+                <div>
+                  <dt>{t.pmLabel}</dt>
+                  <dd class="mhb-pm">{z.part.pm[lang]}</dd>
+                </div>
+              </dl>
+
+              <div class="mhb-wear-box">
+                <div class="mhb-wear-title">{t.wearLabel}</div>
+                <ul>
+                  {z.wearItems[lang].map((item: string) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mhb-detail-foot">
+                <a href={`/${lang}/accessories/#${z.accessoryAnchor}`}>{t.spareLink}</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: OPERATING PARAMETERS & 5-ZONE TENSION -->
+  <section class="mhb-section" id={`${rootId}-params`}>
+    <h2 class="mhb-h2">{t.secParams}</h2>
+
+    <div class="mhb-params-grid">
+      <div class="mhb-box glass-panel">
+        <h3>{t.archTitle}</h3>
+        <dl class="mhb-table-dl">
+          <div><dt>{t.hmi}</dt><dd>{manual.hmi}</dd></div>
+          <div><dt>{t.mount}</dt><dd>{manual.cylinderMount[lang]}</dd></div>
+          <div><dt>{t.inking}</dt><dd>{manual.inkingSystem[lang]}</dd></div>
+          <div><dt>{t.dryer}</dt><dd>{manual.dryingSystem[lang]}</dd></div>
+          <div><dt>{t.splice}</dt><dd>{manual.spliceSpec[lang]}</dd></div>
+        </dl>
+      </div>
+
+      <div class="mhb-box glass-panel">
+        <h3>{t.tensionTitle}</h3>
+        <div class="mhb-tension-track">
+          <div class="mhb-tzone"><span>{t.unwind}</span><strong>{manual.tensionZones.unwind}</strong></div>
+          <div class="mhb-tzone"><span>{t.infeed}</span><strong>{manual.tensionZones.infeed}</strong></div>
+          <div class="mhb-tzone is-core"><span>{t.print}</span><strong>{manual.tensionZones.print}</strong></div>
+          <div class="mhb-tzone"><span>{t.outfeed}</span><strong>{manual.tensionZones.outfeed}</strong></div>
+          <div class="mhb-tzone"><span>{t.rewind}</span><strong>{manual.tensionZones.rewind}</strong></div>
+        </div>
+
+        <h3 class="mhb-subh3">{t.substrateTitle}</h3>
+        <dl class="mhb-table-dl is-compact">
+          <div><dt>{t.nip}</dt><dd>{manual.setupWindow.nipPressure}</dd></div>
+          <div><dt>{t.blade}</dt><dd>{manual.setupWindow.bladeSetup}</dd></div>
+          <div><dt>{t.viscosity}</dt><dd>{manual.setupWindow.inkViscosity}</dd></div>
+          <div><dt>{t.bopp}</dt><dd>{manual.setupWindow.dryerBopp}</dd></div>
+          <div><dt>{t.pet}</dt><dd>{manual.setupWindow.dryerPet}</dd></div>
+          <div><dt>{t.pe}</dt><dd>{manual.setupWindow.dryerPe}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 5-STEP MODEL SOP -->
+  <section class="mhb-section" id={`${rootId}-sop`}>
+    <h2 class="mhb-h2">{t.secSop}</h2>
+    <ol class="mhb-sop-list">
+      {manual.sopSteps[lang].map((step: string, idx: number) => (
+        <li class="mhb-sop-card glass-panel">
+          <span class="mhb-step-num">{String(idx + 1).padStart(2, '0')}</span>
+          <p>{step}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- SECTION 4: MODEL-SPECIFIC TROUBLESHOOTING MATRIX -->
+  <section class="mhb-section" id={`${rootId}-troubleshoot`}>
+    <h2 class="mhb-h2">{t.secTroubleshoot}</h2>
+    <div class="mhb-ts-list">
+      {manual.troubleshooting.map((row: any) => (
+        <div class="mhb-ts-card glass-panel">
+          <div class="mhb-ts-col">
+            <span class="mhb-ts-label is-warn">{t.symptom}</span>
+            <strong>{row.symptom[lang]}</strong>
+          </div>
+          <div class="mhb-ts-col">
+            <span class="mhb-ts-label">{t.cause}</span>
+            <p>{row.cause[lang]}</p>
+          </div>
+          <div class="mhb-ts-col">
+            <span class="mhb-ts-label is-ok">{t.fix}</span>
+            <p>{row.fix[lang]}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mhb-detail-foot" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px 20px;">
+      <a href={`/${lang}/docs/operation/`}>
+        {isVi ? 'Quy trình sửa lỗi trên máy in ống đồng (SOP 5 bước) →' : '5-Stage Press Troubleshooting SOP →'}
+      </a>
+      <a href={`/${lang}/docs/viscosity-gravure-troubleshooting/`}>
+        {isVi ? 'Khắc phục 28 lỗi độ nhớt mực (NVC) →' : 'NVC 28 Viscosity Defect Fixes →'}
+      </a>
+      <a href={`/${lang}/docs/eurosac-printing-defects/`}>
+        {isVi ? 'Đối chiếu 17 ảnh lỗi in thực tế (EUROSAC) →' : '17 Visual Defect Macro Samples →'}
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll('[data-mhb]').forEach((root) => {
+    const tabs = root.querySelectorAll('[data-mhb-zone]');
+    const pins = root.querySelectorAll('[data-mhb-pin]');
+    const panels = root.querySelectorAll('[data-mhb-panel]');
+    const wrap = root.querySelector('.mhb-diagram-wrap');
+
+    const activate = (zoneId: string) => {
+      wrap?.setAttribute('data-mhb-active', zoneId);
+      tabs.forEach((btn) => {
+        const match = btn.getAttribute('data-mhb-zone') === zoneId;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+      pins.forEach((pin) => {
+        const match = pin.getAttribute('data-mhb-pin') === zoneId;
+        pin.classList.toggle('is-active', match);
+        pin.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+      panels.forEach((panel) => {
+        const match = panel.getAttribute('data-mhb-panel') === zoneId;
+        panel.classList.toggle('is-visible', match);
+        if (match) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const z = btn.getAttribute('data-mhb-zone');
+        if (z) activate(z);
+      });
+    });
+
+    pins.forEach((pin) => {
+      pin.addEventListener('click', () => {
+        const z = pin.getAttribute('data-mhb-pin');
+        if (z) activate(z);
+      });
+    });
+  });
+</script>
+
+<style>
+  .mhb-root {
+    margin-block: 24px 32px;
+    display: grid;
+    gap: 28px;
+  }
+
+  .mhb-jumpbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #ffffff;
+  }
+
+  .mhb-jumpbar a {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    text-decoration: none;
+    transition: background-color 0.16s var(--ease-out);
+  }
+
+  .mhb-jumpbar a:hover {
+    background: #dbeafe;
+  }
+
+  .mhb-section {
+    display: grid;
+    gap: 12px;
+  }
+
+  .mhb-h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .mhb-lead {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .mhb-explorer {
+    padding: 16px;
+    background: #ffffff;
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .mhb-zone-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mhb-ztab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-out);
+  }
+
+  .mhb-ztab.is-active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+
+  .mhb-zcode {
+    font-weight: 700;
+    opacity: 0.85;
+  }
+
+  .mhb-stage-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.05fr);
+    gap: 18px;
+    align-items: start;
+    min-width: 0;
+  }
+
+  .mhb-diagram-wrap,
+  .mhb-detail-pane {
+    min-width: 0;
+  }
+
+  .mhb-diagram-wrap {
+    position: relative;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    background: #f8fafc;
+    overflow: hidden;
+  }
+
+  .mhb-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .mhb-svg-zone {
+    transition: opacity 0.2s ease;
+    opacity: 0.55;
+  }
+
+  .mhb-diagram-wrap[data-mhb-active='unwind'] .mhb-svg-zone[data-svg-zone='unwind'],
+  .mhb-diagram-wrap[data-mhb-active='printing'] .mhb-svg-zone[data-svg-zone='printing'],
+  .mhb-diagram-wrap[data-mhb-active='inking'] .mhb-svg-zone[data-svg-zone='inking'],
+  .mhb-diagram-wrap[data-mhb-active='dryer'] .mhb-svg-zone[data-svg-zone='dryer'],
+  .mhb-diagram-wrap[data-mhb-active='electronics'] .mhb-svg-zone[data-svg-zone='electronics'] {
+    opacity: 1;
+  }
+
+  .mhb-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    min-width: 34px;
+    height: 34px;
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    transition: transform 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+  }
+
+  .mhb-pin:hover,
+  .mhb-pin.is-active {
+    background: #2563eb;
+    transform: translate(-50%, -50%) scale(1.12);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+  }
+
+  .mhb-detail-card {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .mhb-detail-card[hidden] {
+    display: none;
+  }
+
+  .mhb-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mhb-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .mhb-detail-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+
+  .mhb-kv {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    font-size: var(--text-sm);
+    min-width: 0;
+  }
+
+  .mhb-kv div {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .mhb-kv dt {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .mhb-kv dd {
+    margin: 0;
+    color: var(--text-secondary);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mhb-kv dd code {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+
+  .mhb-strong {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+  }
+
+  .mhb-pm {
+    color: #0369a1 !important;
+    font-weight: 600;
+  }
+
+  .mhb-wear-box {
+    background: #ffffff;
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .mhb-wear-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .mhb-wear-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: grid;
+    gap: 3px;
+  }
+
+  .mhb-detail-foot a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  .mhb-params-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .mhb-box {
+    padding: 16px;
+    background: #ffffff;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .mhb-box h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  .mhb-subh3 {
+    margin-top: 6px !important;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-glass);
+  }
+
+  .mhb-table-dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .mhb-table-dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .mhb-table-dl div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .mhb-table-dl dt {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .mhb-table-dl dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .mhb-tension-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 8px;
+  }
+
+  .mhb-tzone {
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    padding: 8px 10px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .mhb-tzone.is-core {
+    background: #eff6ff;
+    border-color: rgba(37, 99, 235, 0.35);
+  }
+
+  .mhb-tzone span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .mhb-tzone strong {
+    font-size: 0.82rem;
+    color: var(--text-primary);
+  }
+
+  .mhb-sop-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .mhb-sop-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .mhb-step-num {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    color: var(--accent-blue);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .mhb-sop-card p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .mhb-ts-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .mhb-ts-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #ffffff;
+  }
+
+  .mhb-ts-col {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+    font-size: var(--text-sm);
+  }
+
+  .mhb-ts-col p,
+  .mhb-ts-col strong {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .mhb-ts-col p {
+    color: var(--text-secondary);
+  }
+
+  .mhb-ts-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .mhb-ts-label.is-warn {
+    color: #b45309;
+  }
+
+  .mhb-ts-label.is-ok {
+    color: #047857;
+  }
+
+  @media (max-width: 900px) {
+    .mhb-stage-grid,
+    .mhb-params-grid,
+    .mhb-ts-card {
+      grid-template-columns: 1fr;
+    }
+
+    .mhb-table-dl div {
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mhb-table-dl dd {
+      text-align: left;
+    }
+  }
+</style>

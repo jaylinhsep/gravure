@@ -1,0 +1,144 @@
+{
+  "lang": "vi",
+  "diagramKey": "press-line",
+  "title": "Toàn tuyến máy in ống đồng",
+  "subtitle": "Sơ đồ dây chuyền 5 trạm màu chuẩn (M, C, Y, màu đặc biệt PMS, Đen) kèm buồng sấy và kiểm soát chồng màu.",
+  "aspectRatio": "16 / 9",
+  "parts": [
+    {
+      "id": "unwinder",
+      "code": "UNW-01",
+      "name": "Cụm xả cuộn vật liệu (Unwinder)",
+      "zone": "Đầu vào vật liệu",
+      "x": 10.0,
+      "y": 58.5,
+      "summary": "Cấp cuộn màng hoặc giấy carton nhiều lớp (laminate) vào dây chuyền với phanh giữ lực căng ban đầu ổn định.",
+      "specs": [
+        { "label": "Vật liệu chuẩn", "value": "Carton PE/Al/PE, BOPP, PET, CPP" },
+        { "label": "Chức năng", "value": "Xả cuộn liên tục, nối cuộn tự động" }
+      ],
+      "maintenance": "Kiểm tra trục hơi giữ lõi cuộn, áp suất phanh từ hoặc phanh khí và tình trạng lệch biên cuộn.",
+      "defects": "Cuộn bị lắc hoặc phanh giật làm mất lực căng đột ngột, gây nhăn màng và sai chồng màu."
+    },
+    {
+      "id": "tension-control",
+      "code": "TEN-02",
+      "name": "Cụm lực căng & chỉnh biên (Tension & Web Guide)",
+      "zone": "Ổn định đường chạy màng",
+      "x": 18.1,
+      "y": 51.9,
+      "summary": "Cảm biến loadcell và lô nhảy đo lực căng thực tế để bù trừ độ giãn màng trước khi đi vào trạm in số 1.",
+      "specs": [
+        { "label": "Cơ cấu đo", "value": "Loadcell / Dancer roller" },
+        { "label": "Mục tiêu", "value": "Giữ biên và sức căng đồng đều" }
+      ],
+      "maintenance": "Vệ sinh mắt đọc biên và kiểm tra độ trơn ổ bi các lô dẫn màng định kỳ mỗi tuần.",
+      "defects": "Lực căng dao động gây giãn vật liệu, dẫn tới sai kích thước bước in (rapport) và lệch màu."
+    },
+    {
+      "id": "station-register",
+      "code": "UNIT-01",
+      "name": "Trạm in 1: Màu chuẩn chồng màu (Magenta / Đỏ)",
+      "zone": "Trạm in định vị gốc",
+      "x": 27.7,
+      "y": 65.2,
+      "summary": "In lớp màu làm mốc đăng ký (register colour). Theo quy chuẩn SIG, màu Magenta hoặc Đỏ có độ tương phản cao luôn chạy ở trạm đầu tiên.",
+      "specs": [
+        { "label": "Thứ tự màu", "value": "Trạm 1 (Màu nhẹ / màu mốc Đỏ)" },
+        { "label": "Lưu ý mực nhũ", "value": "Không chạy mực Vàng/Bạc ở trạm 1" }
+      ],
+      "maintenance": "Kiểm tra độ sạch dấu chồng màu (5.5 x 5.5 mm) và đảm bảo mực không đóng cặn trên mép trục.",
+      "defects": "Dấu register mờ hoặc sai bước ở trạm 1 khiến toàn bộ các trạm sau mất chuẩn đồng bộ."
+    },
+    {
+      "id": "station-process",
+      "code": "UNIT-23",
+      "name": "Trạm in 2 & 3: Màu Process (Cyan / Yellow)",
+      "zone": "Cụm in tách màu ảnh",
+      "x": 40.2,
+      "y": 65.2,
+      "summary": "Tạo hình ảnh đa sắc bằng bộ 3 màu M, C, Y. Trong tiêu chuẩn SIG, nhiều thiết kế ảnh thực tế chỉ cần 3 màu M, C, Y mà chưa cần dùng màu đen.",
+      "specs": [
+        { "label": "Ngưỡng điểm tram đầu", "value": "5% (tông kỹ thuật nhỏ nhất)" },
+        { "label": "Vùng phủ ổn định", "value": "Tối thiểu 18% diện tích tram" }
+      ],
+      "maintenance": "Theo dõi độ nhớt mực liên tục và kiểm tra thử mẫu in bằng kính lúp soi tram (linen tester) ở vùng 60%.",
+      "defects": "Vùng tram dưới 18% dễ loang không đều; vùng 55% đến 65% có nguy cơ tràn ô mực (flooding) gây trôi tông màu."
+    },
+    {
+      "id": "auto-register",
+      "code": "REG-OPT",
+      "name": "Cảm biến chồng màu tự động (Auto Register)",
+      "zone": "Giữa các trạm in",
+      "x": 46.5,
+      "y": 47.8,
+      "summary": "Mắt đọc quang học theo dõi các vạch dấu chồng màu ở vùng biên để điều chỉnh vi sai góc trục theo thời gian thực.",
+      "specs": [
+        { "label": "Dung sai chồng màu", "value": "± 0.25 mm mỗi màu" },
+        { "label": "Kích thước ô dấu", "value": "5.5 x 5.5 mm, viền trắng 0.25 mm" }
+      ],
+      "maintenance": "Lau thấu kính cảm biến khỏi bụi mực và dung môi bay hơi trước mỗi ca chạy máy.",
+      "defects": "Mắt đọc bẩn hoặc nền thiếu tương phản gây trôi register, làm hở mép trắng (white flash) quanh chữ."
+    },
+    {
+      "id": "drying-system",
+      "code": "DRY-05",
+      "name": "Buồng sấy khí nóng giữa các trạm (Drying Unit)",
+      "zone": "Phía trên mỗi trạm in",
+      "x": 52.7,
+      "y": 29.3,
+      "summary": "Thổi khí nóng tuần hoàn và hút hơi dung môi để làm khô hoàn toàn lớp mực vừa in trước khi màng đi vào trạm tiếp theo.",
+      "specs": [
+        { "label": "Nhiệm vụ chính", "value": "Bay hơi dung môi trước trạm kế" },
+        { "label": "An toàn", "value": "Kiểm soát nồng độ hơi dung môi" }
+      ],
+      "maintenance": "Vệ sinh lưới lọc gió, kiểm tra áp suất quạt hút và cảm biến nhiệt độ từng khoang sấy.",
+      "defects": "Nhiệt quá thấp gây lem mực sang trục sau; nhiệt quá cao làm co giãn màng nhựa và lệch chồng màu."
+    },
+    {
+      "id": "station-spot",
+      "code": "UNIT-04",
+      "name": "Trạm in 4: Màu đặc biệt (Spot / PMS)",
+      "zone": "Màu thương hiệu & nền",
+      "x": 65.2,
+      "y": 65.2,
+      "summary": "Chuyên in màu nền lớn, logo hoặc tông xám, nâu cố định nhằm tránh hiện tượng lệch sắc theo lô khi pha từ 3 màu CMY.",
+      "specs": [
+        { "label": "Nguyên tắc sắp xếp", "value": "Từ màu sáng đến màu tối" },
+        { "label": "Mực kim loại", "value": "Chỉ in fulltone, tram lưới 54" }
+      ],
+      "maintenance": "Khuấy tuần hoàn đều mực đặc biệt và kiểm tra hạt sắc tố nếu chạy mực nhũ bạc hoặc nhũ đồng.",
+      "defects": "Dùng mực nhũ hạt lớn cho vùng tram sẽ gây bít ô khắc và để lại vệt sọc dài từ dao gạt."
+    },
+    {
+      "id": "station-black",
+      "code": "UNIT-05",
+      "name": "Trạm in 5: Màu Đen / Màu tối nhất (Black)",
+      "zone": "Trạm hoàn thiện nét & mã vạch",
+      "x": 77.7,
+      "y": 65.2,
+      "summary": "In chữ mảnh, đường viền tương phản cao và mã vạch EAN/QR. Nên tách riêng chữ thành 1 màu đơn sắc để dễ sửa đổi trục sau này.",
+      "specs": [
+        { "label": "Tổng mực tối đa", "value": "300% (tính cả vùng trapping)" },
+        { "label": "Nét chữ dương nhỏ nhất", "value": "0.2 mm (cao tối thiểu 1.6 mm)" }
+      ],
+      "maintenance": "Kiểm tra độ sắc nét mã vạch song song chiều in và độ sạch nét chữ âm bản nhỏ.",
+      "defects": "Đặt mã vạch ngang chiều in hoặc in màu đỏ/vàng khiến máy quét laser đỏ không đọc được mã."
+    },
+    {
+      "id": "rewinder",
+      "code": "REW-06",
+      "name": "Cụm thu cuộn thành phẩm (Rewinder)",
+      "zone": "Đầu ra sau in",
+      "x": 90.4,
+      "y": 58.5,
+      "summary": "Cuộn lại băng màng hoặc cuộn carton đã in khô hoàn toàn, giữ lực cuộn giảm dần theo đường kính để cuộn không bị lồng mép.",
+      "specs": [
+        { "label": "Yêu cầu đầu ra", "value": "Mực khô hoàn toàn, không dính" },
+        { "label": "Kiểm tra cuối", "value": "So mẫu màu & đọc mã kiểm tra" }
+      ],
+      "maintenance": "Kiểm tra trục thu cuộn, lô ép không dính mực và vệ sinh khu vực cắt nối cuộn.",
+      "defects": "Lực thu cuộn quá chặt khi màng còn ẩm dung môi sẽ gây dính mực sang mặt sau (blocking)."
+    }
+  ]
+}

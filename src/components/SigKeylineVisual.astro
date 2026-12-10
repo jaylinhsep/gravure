@@ -1,0 +1,162 @@
+---
+interface Props {
+  lang: 'vi' | 'en';
+}
+
+const { lang } = Astro.props;
+const isVi = lang === 'vi';
+---
+
+<div class="keyline-card">
+  <div class="keyline-head">
+    <h3>{isVi ? 'Minh họa vùng Keyline, Đường hàn dọc & Trapping (Trang 07, 15, 32, 41 PDF)' : 'Keyline Zones, Longitudinal Seam & Trapping Visual (PDF Pages 07, 15, 32, 41)'}</h3>
+    <p>{isVi ? 'Bố cục vùng cấm in khi bế gấp/hàn siêu âm cùng nguyên tắc bù tràn nét tránh hở viền trắng.' : 'Print-free sealing/ear zones, seam safe distances, and colour trapping preventing white flashes.'}</p>
+  </div>
+
+  <div class="keyline-grid">
+    <!-- Left SVG: Keyline Blank Structure -->
+    <div class="keyline-panel">
+      <h4>{isVi ? 'Bố cục phôi phẳng Keyline' : 'Flat Carton Keyline Structure'}</h4>
+      <svg viewBox="0 0 520 340" class="keyline-svg" role="img" aria-label="SIG carton keyline layout zones">
+        <!-- Print-free sealing top -->
+        <rect x="24" y="18" width="472" height="32" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="4 3" />
+        <text x="260" y="38" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700">{isVi ? 'VÙNG HÀN SIÊU ÂM ĐỈNH (KHÔNG CHỮ)' : 'TOP SEALING AREA (NO TEXT)'}</text>
+
+        <!-- Top ear panels (print-free) -->
+        <rect x="24" y="50" width="90" height="58" fill="#dbeafe" stroke="#3b82f6" />
+        <polygon points="114,50 184,50 149,108" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" />
+        <text x="149" y="76" text-anchor="middle" fill="#1d4ed8" font-size="9" font-weight="700">PRINT-FREE</text>
+        <text x="149" y="88" text-anchor="middle" fill="#1d4ed8" font-size="9" font-weight="700">EAR / MI</text>
+
+        <rect x="184" y="50" width="152" height="58" fill="#eff6ff" stroke="#3b82f6" />
+        <text x="260" y="82" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="600">TOP FRONT</text>
+
+        <polygon points="336,50 406,50 371,108" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" />
+        <text x="371" y="78" text-anchor="middle" fill="#1d4ed8" font-size="9" font-weight="700">EDF / CAP</text>
+        <rect x="406" y="50" width="90" height="58" fill="#dbeafe" stroke="#3b82f6" />
+
+        <!-- Main Panels (Left, Front, Right, Back) -->
+        <rect x="24" y="108" width="46" height="162" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="3 2" />
+        <text x="47" y="192" text-anchor="middle" fill="#475569" font-size="9" font-weight="700" transform="rotate(-90 47 192)">SEAM CONNECTION</text>
+
+        <rect x="70" y="108" width="114" height="162" fill="#dbeafe" stroke="#2563eb" />
+        <text x="127" y="192" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">LEFT SIDE</text>
+
+        <rect x="184" y="108" width="152" height="162" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2" />
+        <text x="260" y="182" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">FRONT PANEL</text>
+        <rect x="198" y="122" width="124" height="134" fill="none" stroke="#1d4ed8" stroke-dasharray="4 3" />
+        <text x="260" y="204" text-anchor="middle" fill="#1d4ed8" font-size="9.5">Type area marking</text>
+
+        <rect x="336" y="108" width="92" height="162" fill="#dbeafe" stroke="#2563eb" />
+        <text x="382" y="182" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">RIGHT SIDE</text>
+        <!-- Barcode parallel -->
+        <rect x="352" y="212" width="58" height="36" fill="#ffffff" stroke="#0f172a" />
+        <path d="M360 218 V242 M366 218 V242 M374 218 V242 M380 218 V242 M388 218 V242 M396 218 V242 M402 218 V242" stroke="#0f172a" stroke-width="2" />
+
+        <rect x="428" y="108" width="68" height="162" fill="#dbeafe" stroke="#2563eb" />
+        <text x="462" y="192" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">BACK</text>
+
+        <!-- Base area + Control Marks -->
+        <rect x="24" y="270" width="472" height="52" fill="#e2e8f0" stroke="#64748b" />
+        <!-- 5.5 x 5.5 mm Register Control Marks -->
+        <rect x="36" y="282" width="16" height="16" fill="#ec4899" stroke="#ffffff" stroke-width="1.5" />
+        <rect x="54" y="282" width="16" height="16" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5" />
+        <rect x="72" y="282" width="16" height="16" fill="#eab308" stroke="#ffffff" stroke-width="1.5" />
+        <rect x="54" y="300" width="16" height="16" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+        <text x="104" y="294" fill="#0f172a" font-size="9.5" font-weight="700">Register Marks (5.5 x 5.5 mm)</text>
+        <text x="104" y="310" fill="#475569" font-size="9">{isVi ? 'Bleed đáy 2 mm · Cách đường nối ≥ 2.5 mm' : '2 mm base bleed · ≥ 2.5 mm from connection'}</text>
+      </svg>
+    </div>
+
+    <!-- Right SVG: Trapping & Longitudinal Seam Tolerance -->
+    <div class="keyline-panel">
+      <h4>{isVi ? 'Bù tràn màu (Trapping ± 0.25 mm) & Sai lệch đường hàn' : 'Trapping (± 0.25 mm) & Seam Tolerance'}</h4>
+      <svg viewBox="0 0 520 340" class="keyline-svg" role="img" aria-label="Trapping comparison and longitudinal seam misalignment tolerance">
+        <!-- Without trapping (White flash) -->
+        <rect x="20" y="20" width="480" height="92" rx="10" fill="#fef2f2" stroke="#fca5a5" />
+        <rect x="36" y="36" width="180" height="60" rx="6" fill="#93c5fd" />
+        <text x="126" y="72" text-anchor="middle" fill="#1e3a8a" font-size="20" font-weight="800" stroke="#ffffff" stroke-width="2">Juice</text>
+        <text x="236" y="54" fill="#991b1b" font-size="11.5" font-weight="700">{isVi ? 'Không Trapping → Hở viền trắng' : 'No Trapping → White Flashes'}</text>
+        <text x="236" y="74" fill="#475569" font-size="10.5">{isVi ? 'Khi trạm màu lệch trong ngưỡng ± 0.25 mm' : 'Visible gaps during ± 0.25 mm press shift'}</text>
+
+        <!-- With trapping -->
+        <rect x="20" y="124" width="480" height="92" rx="10" fill="#ecfdf5" stroke="#6ee7b7" />
+        <rect x="36" y="140" width="180" height="60" rx="6" fill="#93c5fd" />
+        <text x="126" y="176" text-anchor="middle" fill="#1e3a8a" font-size="20" font-weight="800" stroke="#1e40af" stroke-width="1">Juice</text>
+        <text x="236" y="158" fill="#065f46" font-size="11.5" font-weight="700">{isVi ? 'Có Trapping → Khít màu liền lạc' : 'With Trapping → Clean Overlap'}</text>
+        <text x="236" y="178" fill="#475569" font-size="10.5">{isVi ? 'Màu sáng tràn nhẹ vào màu tối, không lọt nền trắng' : 'Lighter colour spreads under darker edge'}</text>
+
+        <!-- Longitudinal seam deviation -->
+        <rect x="20" y="228" width="480" height="94" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+        <line x1="126" y1="240" x2="126" y2="310" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="4 3" />
+        <path d="M98 275 H154" stroke="#dc2626" stroke-width="2" />
+        <text x="126" y="264" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">± 2.0 mm</text>
+        <text x="236" y="258" fill="#1e3a8a" font-size="11.5" font-weight="700">{isVi ? 'Dung sai đường hàn dọc (Seam)' : 'Longitudinal Seam Tolerance'}</text>
+        <text x="236" y="278" fill="#334155" font-size="10.5">{isVi ? 'Ngang: ± 2.0 mm | Dọc: ± 0.75 mm' : 'Horizontal: ± 2.0 mm | Vertical: ± 0.75 mm'}</text>
+        <text x="236" y="296" fill="#475569" font-size="10">{isVi ? 'Không đặt chữ nhỏ cắt ngang đường hàn dọc' : 'Keep small text out of the seam type-area margin'}</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .keyline-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    display: grid;
+    gap: 16px;
+    margin-block: 24px;
+    min-width: 0;
+  }
+
+  .keyline-head h3 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+
+  .keyline-head p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .keyline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .keyline-panel {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-glass);
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .keyline-card {
+      padding: 14px;
+    }
+  }
+
+  .keyline-panel h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    color: var(--text-primary);
+  }
+
+  .keyline-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

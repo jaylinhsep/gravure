@@ -1,0 +1,174 @@
+---
+interface Props {
+  lang: 'vi' | 'en';
+  brand: string;
+  model: string;
+  origin: string;
+  driveType: string;
+  maxSpeed: string;
+  webWidth: string;
+  repeatRange: string;
+  colours: string;
+  image?: string;
+}
+
+const {
+  lang,
+  brand,
+  model,
+  origin,
+  driveType,
+  maxSpeed,
+  webWidth,
+  repeatRange,
+  colours,
+  image,
+} = Astro.props;
+
+const isVi = lang === 'vi';
+const labels = isVi
+  ? {
+      origin: 'Xuất xứ',
+      drive: 'Truyền động',
+      speed: 'Tốc độ tối đa',
+      width: 'Khổ vật liệu',
+      repeat: 'Chu vi trục (Repeat)',
+      colours: 'Cấu hình trạm màu',
+      sparesLink: 'Xem Spare Parts tương thích →',
+    }
+  : {
+      origin: 'Origin',
+      drive: 'Drive system',
+      speed: 'Max speed',
+      width: 'Web width',
+      repeat: 'Repeat range',
+      colours: 'Colour stations',
+      sparesLink: 'View compatible spare parts →',
+    };
+---
+
+<div class="machine-card glass-panel">
+  <div class="machine-card-top">
+    {image ? (
+      <div class="machine-visual">
+        <img src={image} alt={`${brand} ${model}`} width="720" height="540" decoding="async" />
+      </div>
+    ) : (
+      <div class="machine-visual-svg">
+        <svg viewBox="0 0 420 220" role="img" aria-label={`${brand} ${model} press schematic`}>
+          <rect x="14" y="158" width="392" height="18" rx="4" fill="#cbd5e1" />
+          <circle cx="48" cy="116" r="24" fill="#ffffff" stroke="#475569" stroke-width="2" />
+          {[104, 156, 208, 260, 312].map((x) => (
+            <g>
+              <rect x={x - 18} y="48" width="36" height="110" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+              <rect x={x - 14} y="54" width="28" height="32" rx="3" fill="#dbeafe" stroke="#60a5fa" />
+              <circle cx={x} cy="110" r="10" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+              <circle cx={x} cy="134" r="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+            </g>
+          ))}
+          <circle cx="372" cy="116" r="22" fill="#ffffff" stroke="#475569" stroke-width="2" />
+          <path d="M48 92 L104 122 L104 56 L156 56 L156 122 L208 122 L208 56 L260 56 L260 122 L312 122 L312 56 L372 94" fill="none" stroke="#1d4ed8" stroke-width="2.2" />
+          <text x="210" y="200" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">{brand} · {model}</text>
+        </svg>
+      </div>
+    )}
+
+    <dl class="machine-specs">
+      <div class="ms-row"><dt>{labels.origin}</dt><dd>{origin}</dd></div>
+      <div class="ms-row"><dt>{labels.drive}</dt><dd>{driveType}</dd></div>
+      <div class="ms-row"><dt>{labels.speed}</dt><dd>{maxSpeed}</dd></div>
+      <div class="ms-row"><dt>{labels.width}</dt><dd>{webWidth}</dd></div>
+      <div class="ms-row"><dt>{labels.repeat}</dt><dd>{repeatRange}</dd></div>
+      <div class="ms-row"><dt>{labels.colours}</dt><dd>{colours}</dd></div>
+    </dl>
+  </div>
+
+  <div class="machine-card-foot">
+    <a href={`/${lang}/accessories/#chuck-web-handling`}>{labels.sparesLink}</a>
+  </div>
+</div>
+
+<style>
+  .machine-card {
+    margin-block: 20px 28px;
+    padding: 18px;
+    background: #f8fafc;
+    display: grid;
+    gap: 14px;
+  }
+
+  .machine-card-top {
+    display: grid;
+    grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .machine-visual,
+  .machine-visual-svg {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    background: #ffffff;
+    padding: 8px;
+    overflow: hidden;
+  }
+
+  .machine-visual img,
+  .machine-visual-svg svg {
+    width: 100%;
+    max-height: 280px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    display: block;
+  }
+
+  .machine-specs {
+    display: grid;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-glass);
+    font-size: var(--text-sm);
+  }
+
+  .ms-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .ms-row dt {
+    color: var(--text-muted);
+  }
+
+  .ms-row dd {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .machine-card-foot {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-glass);
+    text-align: right;
+  }
+
+  .machine-card-foot a {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  @media (max-width: 820px) {
+    .machine-card-top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

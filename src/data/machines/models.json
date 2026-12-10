@@ -1,0 +1,842 @@
+[
+  {
+    "id": "bobst-master-rs-6003",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 10,
+    "brand": "BOBST",
+    "model": "MASTER RS 6003",
+    "origin": {
+      "vi": "Ý / Thụy Sĩ",
+      "en": "Italy / Switzerland"
+    },
+    "driveType": "ELS · BOBST SPHERE HMI",
+    "maxSpeed": "600 m/min",
+    "webWidth": "Modular (Shafted / Shaftless)",
+    "repeatRange": "Modular packaging range",
+    "colours": "Multi-station + Inline converting",
+    "tension": "35–350 N / 40–600 N",
+    "summary": {
+      "vi": "Dòng máy đầu bảng tốc độ cao nhất của BOBST, thiết kế dạng mô-đun cho phép tích hợp ghép màng hoặc phủ keo nguội inline.",
+      "en": "BOBST's flagship high-speed rotogravure platform engineered for maximum modularity, oneECG printing, and inline converting."
+    },
+    "highlights": {
+      "vi": [
+        "Hỗ trợ cả trục khắc có lõi (shafted) lẫn trục không tâm (shaftless) với giao diện điều khiển BOBST SPHERE HMI.",
+        "Trang bị tùy chọn TAPS (cài đặt trước chồng màu hoàn toàn tự động) và kết nối dữ liệu nhà máy BOBST Connect.",
+        "Buồng sấy Twin Flow thu hồi nhiệt năng giúp chạy ổn định ở tốc độ tới 600 m/min với mực dung môi và gốc nước.",
+        "Tối ưu sẵn cho hệ thống in dải màu mở rộng oneECG (Extended Color Gamut)."
+      ],
+      "en": [
+        "Supports both shafted and shaftless printing cylinders operated through the BOBST SPHERE HMI.",
+        "Integrates TAPS (Total Automatic Pre-register Setting) and BOBST Connect production telemetry.",
+        "Twin Flow energy-recovery dryers maintain drying efficiency up to 600 m/min for solvent- and water-based inks.",
+        "Engineered for oneECG Extended Color Gamut workflows and optional inline lamination or cold-seal."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra định kỳ cảm biến TAPS, độ kín khớp nối quay và cân bằng áp suất buồng sấy Twin Flow khi chạy tốc độ 500–600 m/min.",
+      "en": "Audit TAPS pre-register sensors, rotary union seals, and Twin Flow dryer airflow balance during 500–600 m/min production."
+    },
+    "sparesNote": "BOBST SPHERE / TAPS sensors, Shaftless chucks, Twin Flow seals, Doctor blades & Diaphragm ink pumps",
+    "image": "/images/machines/bobst-master-rs-6003.webp"
+  },
+  {
+    "id": "bobst-expert-rs-6003",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 11,
+    "brand": "BOBST",
+    "model": "EXPERT RS 6003",
+    "origin": {
+      "vi": "Ý / Thụy Sĩ",
+      "en": "Italy / Switzerland"
+    },
+    "driveType": "ELS · Flex Trolley",
+    "maxSpeed": "500 m/min",
+    "webWidth": "Configurable (Shafted / Shaftless)",
+    "repeatRange": "Flexible packaging formats",
+    "colours": "Multi-station oneECG",
+    "tension": "Precision closed-loop",
+    "summary": {
+      "vi": "Dòng máy trung–cao cấp tối ưu cho bao bì thực phẩm, nổi bật với xe đẩy Flex Trolley và buồng sấy rút ngắn giảm 30% phế liệu khởi động.",
+      "en": "High-performance press tailored for food packaging with Flex Trolley flexibility and shortened drying tunnels cutting start-up waste up to 30%."
+    },
+    "highlights": {
+      "vi": [
+        "Hệ thống xe đẩy mực Flex Trolley có thể giữ nguyên trên máy hoặc tháo rời khi vệ sinh đổi mã hàng.",
+        "Buồng sấy thiết kế rút ngắn chiều dài đường chạy màng, giảm tới 30% lượng màng hao hụt lúc khởi động.",
+        "Cho phép lựa chọn hệ thống cấp mực MPI (Multi-Purpose Inking) hoặc HSM (High Speed Metering).",
+        "Tương thích đầy đủ mực gốc nước, dung môi và in dải màu chuẩn oneECG."
+      ],
+      "en": [
+        "Flex Trolley inking carriages can remain onboard or be rolled out for offline wash-up.",
+        "Shortened web-path drying tunnels deliver up to 30% waste reduction during press start-up.",
+        "Configurable with MPI (Multi-Purpose Inking) or HSM (High Speed Metering) ink delivery.",
+        "Fully compatible with water-based inks, solvent inks, and oneECG standardization."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra đầu nối nhanh xe đẩy Flex Trolley, van cấp mực MPI/HSM và độ sạch lưới lọc hồi mực.",
+      "en": "Inspect Flex Trolley quick-couplings, MPI/HSM metering valves, and ink return mesh filters between job changeovers."
+    },
+    "sparesNote": "Flex Trolley couplings, MPI/HSM pump seals, Shaftless cones, Doctor blades & Register heads",
+    "image": "/images/machines/bobst-expert-rs-6003.jpg"
+  },
+  {
+    "id": "bobst-vision-rs-5003",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 12,
+    "brand": "BOBST",
+    "model": "VISION RS 5003",
+    "origin": {
+      "vi": "Ý / Thụy Sĩ",
+      "en": "Italy / Switzerland"
+    },
+    "driveType": "ELS · Automated Job Change",
+    "maxSpeed": "450 m/min",
+    "webWidth": "1000 – 1300 mm (Print 1260 mm)",
+    "repeatRange": "380 – 940 mm",
+    "colours": "Multi-station flexible",
+    "tension": "35 – 350 N",
+    "summary": {
+      "vi": "Phiên bản nâng cấp từ nền tảng Nova hướng đến đổi đơn hàng tự động ở tốc độ tối đa và dải lực căng rộng 35–350 N.",
+      "en": "Evolution of the Nova platform built for automated job changes at full 450 m/min speed across a 35–350 N tension window."
+    },
+    "highlights": {
+      "vi": [
+        "Cho phép chuyển đổi đơn hàng tự động ngay khi máy đang chạy ở tốc độ cao tới 450 m/min.",
+        "Khổ màng 1000–1300 mm (khổ in tối đa ~1260 mm), bước lặp trục 380–940 mm.",
+        "Công nghệ sấy luồng khí kép (Dual airflow) giữ ổn định màng mỏng ở dải lực căng 35–350 N.",
+        "Giải pháp xe đẩy thông minh rút ngắn thời gian chuẩn bị mực ngoài máy."
+      ],
+      "en": [
+        "Supports fully automated job changes at maximum 450 m/min running speed.",
+        "Handles 1000–1300 mm web widths (~1260 mm max print) and 380–940 mm repeat cylinders.",
+        "Dual airflow drying maintains film stability across a 35–350 N web tension range.",
+        "Smart trolley architecture accelerates offline ink prep for both short and long runs."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Hiệu chuẩn cảm biến lực căng dải 35–350 N cho màng mỏng và kiểm tra độ kín dao gạt ở tốc độ 450 m/min.",
+      "en": "Calibrate 35–350 N tension loadcells for thin films and inspect doctor blade wear at 450 m/min."
+    },
+    "sparesNote": "Tension loadcells, Dual-airflow seals, Smart trolley connectors, Impression rollers & Blades",
+    "image": "/images/machines/bobst-vision-rs-5003.jpg"
+  },
+  {
+    "id": "bobst-nova-rs-5003",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 13,
+    "brand": "BOBST",
+    "model": "NOVA RS 5003",
+    "origin": {
+      "vi": "Ý / Thụy Sĩ",
+      "en": "Italy / Switzerland"
+    },
+    "driveType": "ELS · Twin Trolley",
+    "maxSpeed": "350 m/min",
+    "webWidth": "600 – 1260 mm (up to 1300 mm)",
+    "repeatRange": "380 – 920 mm (up to 940 mm)",
+    "colours": "Multi-station flexible",
+    "tension": "Closed-loop web tension",
+    "summary": {
+      "vi": "Dòng máy kinh tế, bền bỉ kế nhiệm mẫu RS 5002 rất phổ biến tại châu Á, tích hợp tùy chọn TAPS và sấy Twin Flow.",
+      "en": "Cost-effective production press succeeding the widely installed RS 5002, featuring Twin Trolley, Twin Flow dryers, and optional TAPS."
+    },
+    "highlights": {
+      "vi": [
+        "Kế thừa trực tiếp độ ổn định cơ khí của dòng RS 5002 với tốc độ nâng lên 350 m/min.",
+        "Khổ màng 600–1260 mm linh hoạt cho nhiều quy cách túi và màng ghép bao bì.",
+        "Hỗ trợ hệ thống xe đẩy đôi Twin Trolley và tùy chọn cài đặt chồng màu tự động TAPS.",
+        "Chạy được cả mực gốc dung môi và mực gốc nước với buồng sấy Twin Flow."
+      ],
+      "en": [
+        "Builds on the proven RS 5002 mechanical frame with mechanical speed up to 350 m/min.",
+        "Flexible 600–1260 mm web width covering narrow to mid-wide packaging jobs.",
+        "Equipped with Twin Trolley ink systems and optional TAPS pre-register automation.",
+        "Runs both solvent-based and water-based inks with Twin Flow drying efficiency."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra trục ép cao su, vệ sinh vòi phun khí sấy Twin Flow và bảo dưỡng định kỳ cụm nối cuộn tự động.",
+      "en": "Inspect impression rubber rollers, Twin Flow air nozzles, and automatic turret splice assemblies."
+    },
+    "sparesNote": "Twin Trolley ink pumps, Splice tapes/labels, TAPS sensors, Doctor blades & Pneumatic nip kits",
+    "image": "/images/machines/bobst-nova-rs-5003.jpg"
+  },
+  {
+    "id": "bobst-rs-3-0",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 14,
+    "brand": "BOBST (Changzhou)",
+    "model": "RS 3.0 / RS 3.0 PLUS",
+    "origin": {
+      "vi": "Ý / Trung Quốc",
+      "en": "Italy / China"
+    },
+    "driveType": "Electronic Shaft (ELS)",
+    "maxSpeed": "350 – 400 m/min",
+    "webWidth": "600 – 1260 mm (Print 1200 mm)",
+    "repeatRange": "Packaging cylinder standard",
+    "colours": "Multi-station packaging",
+    "tension": "Automated web tension",
+    "summary": {
+      "vi": "Dòng máy trục điện tử chuẩn hóa từ nhà máy BOBST Thường Châu, tối ưu cho bao bì bền vững và mực gốc nước.",
+      "en": "Electronic-shaft rotogravure press engineered for sustainable packaging, running water- and solvent-based inks up to 400 m/min."
+    },
+    "highlights": {
+      "vi": [
+        "Thiết kế tập trung vào thị trường châu Á với hai cấu hình PLUS và HS tốc độ 350–400 m/min.",
+        "Khổ màng tối thiểu 600 mm đến tối đa 1260 mm (khổ in 1200 mm), phù hợp đa số đơn hàng màng ghép.",
+        "Vận hành ổn định với mực gốc nước và mực dung môi thân thiện môi trường.",
+        "Tối ưu thời gian thay trục và giảm hao hụt mực trong máng."
+      ],
+      "en": [
+        "Available in PLUS and HS configurations delivering 350–400 m/min mechanical speeds.",
+        "Web width spans 600–1260 mm (1200 mm max print width) for versatile converter orders.",
+        "Engineered for smooth transition between solvent-based and water-based inks.",
+        "Streamlined cylinder changeover and reduced ink volume in station trays."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Chú ý dùng dao gạt thép không gỉ (Stainless Steel Blade) nếu chạy mực gốc nước độ pH cao và kiểm tra độ kín trục ép.",
+      "en": "Use stainless-steel doctor blades when running high-pH water-based inks and inspect nip cylinder balance."
+    },
+    "sparesNote": "Stainless doctor blades, Shaftless chucks, Diaphragm ink pumps, Web guide & Register sensors",
+    "image": "/images/machines/bobst-rs-3-0.png"
+  },
+  {
+    "id": "wh-heliostar-ii",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 15,
+    "brand": "Windmöller & Hölscher",
+    "model": "HELIOSTAR II (S & A)",
+    "origin": {
+      "vi": "Đức",
+      "en": "Germany"
+    },
+    "driveType": "Direct-Drive ELS",
+    "maxSpeed": "500–600 m/min (S) · 400–500 m/min (A)",
+    "webWidth": "800–1600 mm (S) · 800–1300 mm (A)",
+    "repeatRange": "450 – 920 mm",
+    "colours": "Up to 14 print decks",
+    "tension": "High-precision W&H tension",
+    "summary": {
+      "vi": "Nền tảng máy in ống đồng hàng đầu của Đức với khả năng cấu hình lên tới 14 trạm màu và tốc độ đạt 600 m/min.",
+      "en": "Flagship German rotogravure press configurable up to 14 print decks, split into high-speed Model S (600 m/min) and versatile Model A."
+    },
+    "highlights": {
+      "vi": [
+        "Phiên bản HELIOSTAR II S đạt tốc độ 500–600 m/min với khổ in rộng 800–1600 mm cho các vật liệu đòi hỏi khắt khe.",
+        "Phiên bản HELIOSTAR II A đạt 400–500 m/min với khổ in 800–1300 mm tối ưu chi phí bao bì mềm.",
+        "Cho phép lắp đặt tới 14 cụm in (decks) phục vụ đồng thời nhiều màu đặc biệt, phủ vecni hoặc cán ghép.",
+        "Chu vi trục lặp lại 450–920 mm tương thích chuẩn công nghiệp châu Âu."
+      ],
+      "en": [
+        "HELIOSTAR II S runs 500–600 m/min across 800–1600 mm print widths for demanding films.",
+        "HELIOSTAR II A runs 400–500 m/min across 800–1300 mm widths for cost-efficient flexible packaging.",
+        "Modular architecture scales up to 14 print decks for complex spot-colour and inline coating jobs.",
+        "Standard 450–920 mm repeat range with rapid cylinder and trolley changeovers."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra định kỳ cân bằng động trục in ở tốc độ 500–600 m/min, hệ thống bôi trơn/làm mát ổ bi và góc nghiêng dao gạt.",
+      "en": "Verify cylinder dynamic balance for 500–600 m/min runs, inspect bearing cooling, and calibrate doctor-blade angle."
+    },
+    "sparesNote": "High-speed coated/lamella doctor blades, Shaftless cones, Chill roller rotary unions, W&H register spares",
+    "image": "/images/machines/wh-heliostar-ii.jpg"
+  },
+  {
+    "id": "uteco-next-450",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 16,
+    "brand": "Uteco",
+    "model": "NEXT 450",
+    "origin": {
+      "vi": "Ý",
+      "en": "Italy"
+    },
+    "driveType": "Electronic Shaft Drive (ELS)",
+    "maxSpeed": "450 m/min",
+    "webWidth": "Up to 1450 mm (Print 1420 mm)",
+    "repeatRange": "450 – 920 mm (min 300 mm variants)",
+    "colours": "Up to 10 colours (10+0, 9+1, 8+2)",
+    "tension": "Auto shaftless turret (1270 / 1020 mm)",
+    "summary": {
+      "vi": "Máy in ống đồng hiệu suất cao của Ý cho đơn hàng ngắn–trung bình, tích hợp hệ thống thông gió tiết kiệm năng lượng Cube.",
+      "en": "High-efficiency Italian ELS rotogravure press engineered for short-to-medium runs with Cube energy-saving ventilation."
+    },
+    "highlights": {
+      "vi": [
+        "Cấu hình lên tới 10 trạm màu (10+0, 9+1, 8+2) với hệ thống xe đẩy thay nhanh rút ngắn thời gian dừng máy.",
+        "Cuộn xả/thu tự động không trục đường kính lớn (xả tới 1270 mm, thu tới 1020 mm) nạp cuộn tự động.",
+        "Hệ thống thông gió Cube tuần hoàn khí nóng độc lập tích hợp cảm biến nồng độ dung môi LEL.",
+        "In tốt trên đa dạng màng: BOPP, OPP, MET-PET, OPA, LDPE, LLDPE, PLA, giấy và màng ghép."
+      ],
+      "en": [
+        "Configurable up to 10 colours (10+0, 9+1, 8+2) with fast make-ready trolley exchange.",
+        "Automatic shaftless turret unwinder (up to 1270 mm) and rewinder (up to 1020 mm) with auto roll loading.",
+        "Cube ventilation system provides independent air supply/exhaust with automatic LEL recirculation.",
+        "Versatile substrate range including BOPP, OPP, MET-PET, OPA, LDPE, LLDPE, PLA, and paper."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Hiệu chuẩn đầu dò LEL trong buồng sấy Cube định kỳ, kiểm tra áp lực tay kẹp cuộn xả 1270 mm và phớt bơm mực.",
+      "en": "Calibrate Cube dryer LEL sensors periodically, inspect 1270 mm unwind chuck arms, and maintain trolley ink pumps."
+    },
+    "sparesNote": "LEL dryer sensors, Unwind chuck arms, Fast-exchange trolley couplings, Doctor blades & Splice labels",
+    "image": "/images/machines/uteco-next-450.jpg"
+  },
+  {
+    "id": "comexi-r2",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 17,
+    "brand": "Comexi",
+    "model": "COMEXI R2",
+    "origin": {
+      "vi": "Tây Ban Nha",
+      "en": "Spain"
+    },
+    "driveType": "Direct Drive · Siemens SIMOTION",
+    "maxSpeed": "High-speed packaging class",
+    "webWidth": "950 – 1300 mm (1050 mm std)",
+    "repeatRange": "450 – 920 mm",
+    "colours": "Commonly 5–6+ colours (6+0, 5+1)",
+    "tension": "Turret Ø1000 mm unwind/rewind",
+    "summary": {
+      "vi": "Máy in ống đồng truyền động trực tiếp Siemens SIMOTION, nổi bật với hệ thống mực thể tích biến thiên giảm hao phí mực.",
+      "en": "Direct-drive rotogravure press powered by Siemens SIMOTION automation, variable-volume ink trays, and BST Eltromat inspection."
+    },
+    "highlights": {
+      "vi": [
+        "Trang bị tự động hóa Siemens SIMOTION kèm màn hình cảm ứng HMI riêng tại từng trạm in.",
+        "Hệ thống cấp mực thể tích biến thiên (variable-volume ink system) giảm tối đa lượng mực dư cuối lô.",
+        "Tích hợp sẵn kiểm soát độ nhớt tự động, camera soi màng và chồng màu BST Eltromat cùng tùy chọn khử tĩnh điện Enulec.",
+        "Sấy trao đổi nhiệt dầu tải nhiệt (thermo-oil) kèm cảm biến IR và kiểm soát LEL."
+      ],
+      "en": [
+        "Built on Siemens SIMOTION direct-drive motion control with local touchscreen HMIs on every station.",
+        "Variable-volume ink system cuts residual ink waste significantly on short runs.",
+        "Integrates automatic viscosity control, BST Eltromat register/video inspection, and optional Enulec ESA.",
+        "Thermo-oil heat-exchanger dryers with LEL control, IR sensors, and extended final-unit drying hood."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra khớp nối dầu tải nhiệt (thermo-oil rotary union), vệ sinh thấu kính camera BST và thanh khử tĩnh điện Enulec.",
+      "en": "Inspect thermo-oil rotary unions, clean BST camera optics, and service Enulec electrostatic assist bars."
+    },
+    "sparesNote": "Siemens SIMOTION modules, BST Eltromat cameras/sensors, Enulec ESA bars, Thermo-oil rotary unions",
+    "image": "/images/machines/comexi-r2.jpg"
+  },
+  {
+    "id": "cerutti-r98x",
+    "group": "eu",
+    "section": "machines-eu",
+    "order": 18,
+    "brand": "Cerutti",
+    "model": "R98X / R982",
+    "origin": {
+      "vi": "Ý",
+      "en": "Italy"
+    },
+    "driveType": "Electronic Line Shaft (ELS)",
+    "maxSpeed": "450 m/min",
+    "webWidth": "1300 – 1680 mm",
+    "repeatRange": "450 – 920 mm",
+    "colours": "Multi-station wide-web",
+    "tension": "Heavy-duty ELS tension",
+    "summary": {
+      "vi": "Dòng máy thế hệ mới khổ rộng lên tới 1680 mm của Cerutti (Ý), chuyên dụng cho bao bì mềm sản lượng lớn và ghép màng.",
+      "en": "Wide-web Italian rotogravure workhorse (1300–1680 mm) engineered for 450 m/min continuous packaging runs."
+    },
+    "highlights": {
+      "vi": [
+        "Tốc độ cơ khí tới 450 m/min với kết cấu khung gang nặng triệt tiêu rung động ở khổ màng lớn.",
+        "Dải khổ màng rộng từ 1300 mm (trên bản R982) mở rộng lên tới 1680 mm (trên bản R98X).",
+        "Chu vi trục 450–920 mm, đồng bộ pha bằng trục điện tử ELS.",
+        "Phiên bản R960 cùng hệ sinh thái Cerutti đáp ứng phân khúc 350 m/min khổ 1300 mm (khổ in 1250 mm)."
+      ],
+      "en": [
+        "Runs up to 450 m/min with high-rigidity frames suppressing harmonic vibration on wide webs.",
+        "Covers 1300 mm standard builds (R982) up to 1680 mm wide-format configurations (R98X).",
+        "450–920 mm cylinder repeat range with electronic line shaft synchronization.",
+        "Shares engineering DNA with the 350 m/min Cerutti R960 (1300 mm web / 1250 mm print) series."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra độ phẳng và áp lực ép cân hai đầu trên trục ép cao su khổ rộng 1300–1680 mm và bạc đạn ngõng trục.",
+      "en": "Verify nip pressure symmetry across 1300–1680 mm wide impression rollers and inspect journal bearings."
+    },
+    "sparesNote": "Wide-web impression roller sleeves, Heavy-duty bearings, ELS encoders, Long doctor blades & Chucks",
+    "image": "/images/machines/cerutti-r98x.png"
+  },
+  {
+    "id": "fuji-kikai-fts",
+    "group": "jp-kr",
+    "section": "machines-jp-kr",
+    "order": 20,
+    "brand": "Fuji Kikai Kogyo",
+    "model": "FTS / MD Series (Speedy Arm)",
+    "origin": {
+      "vi": "Nhật Bản",
+      "en": "Japan"
+    },
+    "driveType": "Precision Servo · Speedy Arm",
+    "maxSpeed": "250 m/min (Press) · 300 m/min (Coater)",
+    "webWidth": "1150 – 1300 mm (Coater up to 2650 mm)",
+    "repeatRange": "400 – 900 mm",
+    "colours": "Multi-station Japanese precision",
+    "tension": "Ø600–800 mm unwind/rewind",
+    "summary": {
+      "vi": "Máy in ống đồng Nhật Bản nổi tiếng với cánh tay nâng trục Speedy Arm giúp 1 người thay trục nhanh chóng và độ chính xác màng cực mỏng.",
+      "en": "Japanese precision rotogravure and thin-film coating line featuring the ergonomic Speedy Arm for single-operator cylinder changes."
+    },
+    "highlights": {
+      "vi": [
+        "Trang bị cơ cấu Speedy Arm hỗ trợ 1 nhân viên thao tác thay trục khắc an toàn, nhanh gọn.",
+        "Tốc độ in màng nhựa chuẩn tới 250 m/min (các dòng tráng phủ chuyên dụng đạt 10–300 m/min).",
+        "Khổ trục/màng chuẩn 1150–1300 mm, chu vi trục 400–900 mm, cuộn xả/thu Ø600–800 mm.",
+        "Độ chính xác cơ khí rất cao, được ứng dụng cả trong tráng phủ màng ngăn pin Lithium-ion."
+      ],
+      "en": [
+        "Ergonomic Speedy Arm enables safe, fast cylinder changeovers by a single operator.",
+        "Standard film printing speed up to 250 m/min (specialized slurry/coating lines 10–300 m/min).",
+        "1150–1300 mm cylinder widths, 400–900 mm repeats, and Ø600–800 mm reel handling.",
+        "High web-handling precision also trusted for thin-film and Li-ion battery separator coating."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Bảo dưỡng khớp thủy lực/khí nén của cánh tay nâng Speedy Arm và kiểm tra độ đảo trục (runout) trên ngõng trục.",
+      "en": "Service Speedy Arm pneumatic/hydraulic lifting linkages and check cylinder journal runout tolerances."
+    },
+    "sparesNote": "Speedy Arm actuators/seals, Precision Japanese bearings, Doctor blades, Rotary joints & Tension sensors",
+    "image": "/images/machines/fuji-kikai-fts.jpg"
+  },
+  {
+    "id": "sam-gravure",
+    "group": "jp-kr",
+    "section": "machines-jp-kr",
+    "order": 21,
+    "brand": "Sung An Machinery (SAM)",
+    "model": "SAM Packaging / R2R Gravure",
+    "origin": {
+      "vi": "Hàn Quốc",
+      "en": "South Korea"
+    },
+    "driveType": "Precision Roll-to-Roll Servo",
+    "maxSpeed": "250 – 350 m/min (Packaging)",
+    "webWidth": "600 – 1200+ mm (150–762 mm R2R)",
+    "repeatRange": "Custom modular",
+    "colours": "Multi-station modular",
+    "tension": "Ultra-low to heavy-duty R2R",
+    "summary": {
+      "vi": "Hệ thống in ống đồng và tráng ghép cuộn-sang-cuộn hàng đầu Hàn Quốc, mạnh về kiểm soát lực căng màng mỏng và điện tử in ấn.",
+      "en": "Korean industrial roll-to-roll gravure and coater-laminator systems engineered for both packaging converting and high-precision R2R electronics."
+    },
+    "highlights": {
+      "vi": [
+        "Các dây chuyền in bao bì công nghiệp đạt tốc độ 250–350 m/min trên khổ màng 600–1200+ mm.",
+        "Các dòng R2R phòng sạch chuyên cho điện tử in ấn vận hành chính xác ở dải tốc độ thấp 0.5–50 m/min.",
+        "Thế mạnh vượt trội về tích hợp in ống đồng kèm đầu tráng phủ (coater-laminator) nhiều lớp.",
+        "Kiểm soát lực căng vòng kín ổn định cho cả màng cực mỏng dễ biến dạng."
+      ],
+      "en": [
+        "Heavy-duty packaging rotogravure configurations run at 250–350 m/min across 600–1200+ mm webs.",
+        "Cleanroom R2R electronics lines deliver micron-level registration at 0.5–50 m/min.",
+        "Modular integration of gravure printing stations with precision slot-die or gravure coater-laminators.",
+        "Closed-loop tension architecture protects delicate thin films against stretching."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra hệ thống bù lực căng trên các lô dẫn màng không tải và hiệu chuẩn cảm biến lực căng từng vùng sấy.",
+      "en": "Verify free-spinning idler bearings and calibrate inter-zone loadcell tension controllers."
+    },
+    "sparesNote": "Loadcell tension sensors, Precision idler bearings, Doctor blade holders, Ink pumps & Web guide sensors",
+    "image": "/images/machines/sam-gravure.jpg"
+  },
+  {
+    "id": "hsing-wei-els",
+    "group": "tw-in",
+    "section": "machines-tw-in",
+    "order": 22,
+    "brand": "Hsing Wei Machine",
+    "model": "HW ELS Series",
+    "origin": {
+      "vi": "Đài Loan",
+      "en": "Taiwan"
+    },
+    "driveType": "Electronic Line Shaft (ELS)",
+    "maxSpeed": "300 m/min",
+    "webWidth": "1000 / 1200 / 1500 mm",
+    "repeatRange": "424 – 895 mm (Ø135 – Ø285 mm)",
+    "colours": "Multi-colour packaging",
+    "tension": "Closed-loop auto tension",
+    "summary": {
+      "vi": "Dòng máy trục điện tử Đài Loan rất quen thuộc tại các nhà máy bao bì Việt Nam, vận hành ổn định 300 m/min với khổ tới 1500 mm.",
+      "en": "Popular Taiwanese ELS rotogravure press in Southeast Asian packaging plants, running up to 300 m/min across 1000–1500 mm webs."
+    },
+    "highlights": {
+      "vi": [
+        "Tốc độ thiết kế tới 300 m/min trên dòng ELS (các dòng truyền thống ROTO/HWA/HWAI chạy 130–250 m/min).",
+        "Ba tùy chọn khổ vật liệu thông dụng: 1000 mm, 1200 mm và 1500 mm (khổ trục tương ứng 1050 / 1250 / 1550 mm).",
+        "Dải chu vi trục 424–895 mm (đường kính Ø135–Ø285 mm) phù hợp hầu hết kích thước túi bao bì.",
+        "Chi phí vận hành và phụ tùng thay thế dễ tiếp cận tại thị trường Đông Nam Á."
+      ],
+      "en": [
+        "ELS series runs up to 300 m/min (complementing 130–250 m/min ROTO, HWA, and HWAI lines).",
+        "Standard 1000, 1200, and 1500 mm web widths (cylinder widths 1050 / 1250 / 1550 mm).",
+        "Supports 424–895 mm cylinder repeat (Ø135–Ø285 mm diameter).",
+        "Accessible spare-part sourcing and straightforward operator ergonomics."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra định kỳ đầu kẹp trục không tâm, phớt xi lanh nâng hạ lô ép và làm sạch mắt đọc chồng màu.",
+      "en": "Inspect shaftless cylinder chucks, impression nip pneumatic seals, and optical register heads regularly."
+    },
+    "sparesNote": "Shaftless cylinder chucks, Impression rollers, Pneumatic nip kits, Doctor blades & Auto-register sensors",
+    "image": "/images/machines/hsing-wei-els.jpg"
+  },
+  {
+    "id": "worldly-wrp-els",
+    "group": "tw-in",
+    "section": "machines-tw-in",
+    "order": 23,
+    "brand": "Worldly Industrial",
+    "model": "WRP-HHI / WRP-HI (ELS)",
+    "origin": {
+      "vi": "Đài Loan",
+      "en": "Taiwan"
+    },
+    "driveType": "ELS (HHI) / MLS (AS-MV)",
+    "maxSpeed": "300 – 350 m/min",
+    "webWidth": "1000 / 1200 / 1300 mm (600–1600 mm)",
+    "repeatRange": "350 – 900 mm",
+    "colours": "Multi-colour modular",
+    "tension": "Auto tension control",
+    "summary": {
+      "vi": "Hệ sinh thái máy in ống đồng Đài Loan đa phân khúc từ trục cơ 200 m/min đến dòng cao tốc trục điện tử WRP-HHI 350 m/min.",
+      "en": "Multi-tier Taiwanese rotogravure lineup scaling from 200 m/min mechanical shaft (WRP-AS) up to 350 m/min ELS high-speed (WRP-HHI)."
+    },
+    "highlights": {
+      "vi": [
+        "Dải sản phẩm phân cấp rõ: WRP-AS (200 m/min), WRP-MV (250 m/min), WRP-HI (300 m/min) và WRP-HHI ELS (tới 350 m/min).",
+        "Khổ màng chuẩn 1000 / 1200 / 1300 mm (có cấu hình rộng từ 600 đến 1600 mm).",
+        "Dải chu vi trục rộng 350–900 mm đáp ứng cả đơn hàng nhãn màng co nhỏ lẫn bao bì lớn.",
+        "Hỗ trợ nâng cấp linh hoạt giữa hệ truyền động trục cơ (MLS) và trục điện tử (ELS)."
+      ],
+      "en": [
+        "Clear speed tiers: WRP-AS (200 m/min), WRP-MV (250 m/min), WRP-HI (300 m/min), and WRP-HHI ELS (350 m/min).",
+        "High-speed configurations cover 1000 / 1200 / 1300 mm web widths (full range 600–1600 mm).",
+        "Wide 350–900 mm repeat range serves both small shrink labels and large laminated bags.",
+        "Available in both Mechanical Line Shaft (MLS) and Electronic Line Shaft (ELS) builds."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Với bản trục cơ MLS cần bôi trơn/kiểm tra hộp số truyền động; với bản ELS kiểm tra encoder và đồng bộ lực căng.",
+      "en": "Check mechanical shaft gearboxes on MLS builds; verify servo encoders and tension loops on ELS models."
+    },
+    "sparesNote": "Servo encoders / Gearbox couplings, Doctor blades, Ink diaphragm pumps, Air shafts & Heating elements",
+    "image": "/images/machines/worldly-wrp-els.png"
+  },
+  {
+    "id": "pelican-solomark-6450",
+    "group": "tw-in",
+    "section": "machines-tw-in",
+    "order": 24,
+    "brand": "Pelican Rotoflex",
+    "model": "SOLOMARK 6450 / 6400",
+    "origin": {
+      "vi": "Ấn Độ",
+      "en": "India"
+    },
+    "driveType": "Shaftless Electronic Line Shaft (ELS)",
+    "maxSpeed": "400 – 450 m/min",
+    "webWidth": "Up to 1300 mm",
+    "repeatRange": "450 – 920 mm (400–800 mm opt)",
+    "colours": "Multi-station flexible",
+    "tension": "60 – 400 N",
+    "summary": {
+      "vi": "Máy in ống đồng ELS thế hệ mới của Pelican (kế thừa kỹ thuật hợp tác cùng Cerutti R982), đạt 450 m/min và dải lực căng 60–400 N.",
+      "en": "Next-generation shaftless ELS rotogravure press achieving 400–450 m/min speeds and 60–400 N web tension stability."
+    },
+    "highlights": {
+      "vi": [
+        "Solomark 6400 đạt 400 m/min và Solomark 6450 (cùng dòng Pelican Cerutti R982) đạt tốc độ cơ khí tới 450 m/min.",
+        "Khổ vật liệu tối đa 1300 mm, chu vi trục 450–920 mm (hoặc 400–800 mm theo cấu hình).",
+        "Dải kiểm soát lực căng 60–400 N phù hợp màng BOPP, PET, giấy và ghép nhôm.",
+        "Truyền động trục điện tử không tâm (shaftless ELS) tối ưu tốc độ đổi trục."
+      ],
+      "en": [
+        "Solomark 6400 runs up to 400 m/min; Solomark 6450 / Pelican Cerutti R982 reaches 450 m/min.",
+        "Supports up to 1300 mm web width with 450–920 mm (or 400–800 mm) repeat ranges.",
+        "Wide 60–400 N web tension range handles films, paper, and foil laminates reliably.",
+        "Shaftless ELS drive reduces mechanical backlash and setup downtime."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra cân bằng đầu kẹp trục không tâm ở 450 m/min và hiệu chuẩn cảm biến lực căng dải 60–400 N.",
+      "en": "Audit shaftless chuck balance at 450 m/min and calibrate tension loadcells across 60–400 N."
+    },
+    "sparesNote": "Shaftless chucks, Tension loadcells, BST register/web-guide spares, Doctor blades & Ink pumps",
+    "image": "/images/machines/pelican-solomark-6450.png"
+  },
+  {
+    "id": "uflex-rotoflex-els",
+    "group": "tw-in",
+    "section": "machines-tw-in",
+    "order": 25,
+    "brand": "UFLEX Engineering",
+    "model": "ROTOFLEX ELS Standard",
+    "origin": {
+      "vi": "Ấn Độ",
+      "en": "India"
+    },
+    "driveType": "ELS / MLS Options",
+    "maxSpeed": "300 m/min (ELS) · 200–250 m/min (MLS)",
+    "webWidth": "1050 – 1320 mm (Cyl 1370 mm)",
+    "repeatRange": "Flexible packaging standard",
+    "colours": "Multi-station packaging",
+    "tension": "Auto closed-loop",
+    "summary": {
+      "vi": "Dòng máy phổ biến của tập đoàn bao bì UFLEX, có đủ lựa chọn từ bản trục cơ kinh tế đến bản ELS khổ rộng 1320 mm.",
+      "en": "Versatile rotogravure platform from UFLEX Engineering offered in both 300 m/min ELS (1320 mm web) and 250 m/min MLS builds."
+    },
+    "highlights": {
+      "vi": [
+        "Bản ELS Standard chạy khổ màng 1050–1320 mm (khổ trục tới 1370 mm) với tốc độ tới 300 m/min.",
+        "Bản Rotoflex Standard (MLS) chạy khổ 650–1020 mm ở tốc độ 250 m/min phục vụ xưởng quy mô vừa.",
+        "Được thiết kế trực tiếp từ kinh nghiệm vận hành nhà máy bao bì màng ghép quy mô lớn của UFLEX.",
+        "Dễ phối ghép với các dòng máy chia cuộn và ghép màng cùng hệ sinh thái UFLEX."
+      ],
+      "en": [
+        "ELS Standard handles 1050–1320 mm webs (up to 1370 mm cylinder width) at 300 m/min.",
+        "Rotoflex Standard MLS covers 650–1020 mm webs at 250 m/min for mid-size converters.",
+        "Engineered around real high-volume flexible packaging converting demands.",
+        "Pairs cleanly with downstream laminators and slitters."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra trục ép, độ ổn định quạt sấy và bảo dưỡng định kỳ bơm tuần hoàn mực cùng bộ lọc cặn.",
+      "en": "Inspect impression nip pressure, dryer fan balance, and ink pump circulation filters."
+    },
+    "sparesNote": "Impression roller sleeves, Ink pump kits, Doctor blades, Rotary unions & Web-guide sensors",
+    "image": "/images/machines/uflex-rotoflex-els.jpg"
+  },
+  {
+    "id": "beiren-fr450-els",
+    "group": "cn",
+    "section": "machines-cn",
+    "order": 26,
+    "brand": "Shaanxi Beiren (Bắc Nhân)",
+    "model": "FR450ELS (PERFECT Series)",
+    "origin": {
+      "vi": "Trung Quốc",
+      "en": "China"
+    },
+    "driveType": "ELS · B&R / ABB Servo",
+    "maxSpeed": "450 m/min",
+    "webWidth": "1300 mm (Cylinder 1350 mm)",
+    "repeatRange": "Flexible film standard",
+    "colours": "Multi-station high-speed",
+    "tension": "Non-contact dancer · ± 0.1 mm register",
+    "summary": {
+      "vi": "Dòng máy chủ lực tốc độ cao 450 m/min của Shaanxi Beiren dùng kiến trúc servo B&R/ABB, nối cuộn tự động và sai số chồng màu ≤ ± 0.1 mm.",
+      "en": "Flagship 450 m/min Shaanxi Beiren PERFECT ELS press powered by B&R/ABB servos, ± 0.1 mm register, and dual-turret flying splicing."
+    },
+    "highlights": {
+      "vi": [
+        "Hệ truyền động trục điện tử ELS (kiến trúc B&R hoặc ABB) cho từng trạm in giữ độ chính xác chồng màu ≤ ± 0.1 mm.",
+        "Khổ màng tối đa 1300 mm (khổ trục 1350 mm), cuộn xả/thu tháp đôi Ø1000 mm nối cuộn bay không dừng máy.",
+        "Cảm biến dancer không tiếp xúc đo lực căng vòng kín và bộ nhớ PLC lưu hàng nghìn công thức đơn hàng.",
+        "Tùy chọn gia nhiệt sấy bằng điện trở, dầu tải nhiệt hoặc hơi nước cho BOPP, OPP, BOPA, CPP, PET, giấy."
+      ],
+      "en": [
+        "Individual station servo ELS drive (B&R / ABB architecture) achieving ≤ ± 0.1 mm register accuracy.",
+        "1300 mm max web (1350 mm cylinder) with Ø1000 mm dual-turret automatic non-stop flying splice.",
+        "Non-contact dancer roller sensors for closed-loop tension and PLC recipe storage for thousands of jobs.",
+        "Configurable electric, thermal oil, or steam drying for BOPP, OPP, BOPA, CPP, PET, cellophane, and paper."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra mắt đọc cảm biến dancer không tiếp xúc, hệ thống tem/dao cắt nối cuộn bay và mô-đun servo từng trạm.",
+      "en": "Inspect non-contact dancer sensors, flying-splice knives/labels, and per-unit servo drive cooling."
+    },
+    "sparesNote": "B&R / ABB ELS modules, Flying-splice tapes & Alu labels, Non-contact dancer sensors, Doctor blades & Chucks",
+    "image": "/images/machines/beiren-fr450-els.webp"
+  },
+  {
+    "id": "beiren-fr350-els",
+    "group": "cn",
+    "section": "machines-cn",
+    "order": 27,
+    "brand": "Shaanxi Beiren (Bắc Nhân)",
+    "model": "FR350ELS",
+    "origin": {
+      "vi": "Trung Quốc",
+      "en": "China"
+    },
+    "driveType": "ELS · PLC Recipe Control",
+    "maxSpeed": "350 m/min (up to 400 m/min)",
+    "webWidth": "1050 mm / 1250 mm",
+    "repeatRange": "Flexible film standard",
+    "colours": "Multi-station ELS",
+    "tension": "Closed-loop Ø1000 mm",
+    "summary": {
+      "vi": "Mẫu máy in ống đồng ELS rất phổ biến tại Việt Nam, cân bằng giữa tốc độ 350 m/min, khổ 1050/1250 mm và độ chính xác chồng màu ± 0.1 mm.",
+      "en": "Widely adopted 350 m/min ELS film press in 1050 mm and 1250 mm web widths with ± 0.1 mm register and multi-source drying."
+    },
+    "highlights": {
+      "vi": [
+        "Hai phiên bản khổ rộng thông dụng nhất tại xưởng Việt Nam: 1050 mm và 1250 mm.",
+        "Tốc độ vận hành tới 350 m/min (các bản nâng cấp đạt 400 m/min) với sai số chồng màu ≤ ± 0.1 mm.",
+        "Tích hợp đầy đủ căn chỉnh chồng màu tự động (pre-register) và màn hình cảm ứng quản lý đơn hàng.",
+        "Chạy ổn định trên màng co PVC, BOPP, PET, BOPA, PE, CPP và giấy."
+      ],
+      "en": [
+        "Offered in popular 1050 mm and 1250 mm web widths suited to standard flexible packaging orders.",
+        "350 m/min rated speed (upgraded variants up to 400 m/min) holding ≤ ± 0.1 mm register.",
+        "Features automatic pre-register positioning and PLC touchscreen recipe management.",
+        "Handles BOPP, PET, BOPA, PE, CPP, PVC, and paper substrates with electric, thermal oil, or steam heat."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Vệ sinh bộ lọc gió khoang sấy, kiểm tra áp suất phanh/trục hơi xả cuộn Ø1000 mm và bôi trơn thanh trượt dao gạt.",
+      "en": "Clean dryer air filters, check Ø1000 mm reel brake/air-shaft pressure, and lubricate doctor-blade oscillation slides."
+    },
+    "sparesNote": "PLC/Servo spares, Pneumatic cylinder seal kits, Doctor blades, Rotary unions & Web guide sensors",
+    "image": "/images/machines/beiren-fr350-els.webp"
+  },
+  {
+    "id": "songde-say1000d-els",
+    "group": "cn",
+    "section": "machines-cn",
+    "order": 28,
+    "brand": "Songde / Sotech (Tùng Đức)",
+    "model": "SAY1000D (ELS)",
+    "origin": {
+      "vi": "Trung Quốc",
+      "en": "China"
+    },
+    "driveType": "Electronic Line Shaft (ELS)",
+    "maxSpeed": "300 m/min",
+    "webWidth": "650 – 2500 mm",
+    "repeatRange": "410 – 940 mm",
+    "colours": "Modular custom decks",
+    "tension": "Closed-loop servo tension",
+    "summary": {
+      "vi": "Dòng máy ELS của Zhongshan Songde có dải khổ màng tùy biến cực rộng (650–2500 mm) phục vụ cả bao bì lẫn màng trang trí.",
+      "en": "Zhongshan Songde ELS gravure press offering 300 m/min speeds and ultra-flexible 650–2500 mm web customization."
+    },
+    "highlights": {
+      "vi": [
+        "Tốc độ in tối đa tới 300 m/min với hệ truyền động trục điện tử ELS.",
+        "Khổ vật liệu tùy biến rộng từ 650 mm lên tới 2500 mm cho cả bao bì mềm lẫn vật liệu trang trí.",
+        "Bước lặp trục (chu vi) từ 410 đến 940 mm đáp ứng đa dạng kích thước sản phẩm.",
+        "Dễ đặt phụ tùng tiêu chuẩn (bạc đạn, xi lanh khí nén, phớt bơm mực, dao gạt)."
+      ],
+      "en": [
+        "Delivers up to 300 m/min printing speed via Electronic Line Shaft drive.",
+        "Highly customizable web widths spanning 650 mm to 2500 mm for packaging or decorative substrates.",
+        "410–940 mm cylinder repeat range supports diverse packaging and decor formats.",
+        "Uses standard industrial bearings, pneumatic actuators, ink pumps, and doctor blades."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Với các máy khổ rộng > 1500 mm, kiểm tra kỹ độ võng trục ép cao su và căn chỉnh đồng đều lực tỳ dao gạt hai bên.",
+      "en": "On wide > 1500 mm builds, verify impression roller deflection and balanced left/right doctor blade pressure."
+    },
+    "sparesNote": "Wide impression rollers, Backing blades & Doctor blades, Air shafts, Ink pumps & Register heads",
+    "image": "/images/machines/songde-say1000d-els.jpg"
+  },
+  {
+    "id": "fangbang-els",
+    "group": "cn",
+    "section": "machines-cn",
+    "order": 29,
+    "brand": "Zhejiang Fangbang",
+    "model": "Fangbang ELS Series",
+    "origin": {
+      "vi": "Trung Quốc",
+      "en": "China"
+    },
+    "driveType": "Computer-Controlled ELS",
+    "maxSpeed": "320 m/min (Print 160–300 m/min)",
+    "webWidth": "850 / 1050 / 1250 mm",
+    "repeatRange": "Standard film cylinder",
+    "colours": "Multi-colour computer register",
+    "tension": "Auto computer tension",
+    "summary": {
+      "vi": "Dòng máy in ống đồng điều khiển vi tính của Chiết Giang Phương Bang đạt tốc độ cơ khí 320 m/min trên 3 khổ chuẩn 850, 1050, 1250 mm.",
+      "en": "Zhejiang Fangbang computer-controlled ELS gravure press rated up to 320 m/min mechanical speed across 850, 1050, and 1250 mm webs."
+    },
+    "highlights": {
+      "vi": [
+        "Tốc độ cơ khí tối đa tới 320 m/min; tốc độ in thực tế 160–300 m/min tùy model (từ dòng chuẩn AZJ-8850B đến ELS cao cấp).",
+        "Ba khổ màng phổ biến 850 mm, 1050 mm và 1250 mm cho BOPP, PET, PVC, PE, giấy và màng nhôm.",
+        "Điều khiển lực căng và chồng màu tự động bằng máy tính trung tâm.",
+        "Phù hợp các nhà máy bao bì mềm vừa và lớn cần tối ưu chi phí đầu tư."
+      ],
+      "en": [
+        "Up to 320 m/min mechanical speed and 160–300 m/min printing speed across standard and ELS tiers.",
+        "Available in 850, 1050, and 1250 mm web widths for BOPP, PET, PVC, PE, paper, and foil.",
+        "Computer-controlled register tracking and closed-loop tension regulation.",
+        "Practical capital-to-speed fit for mid-to-large flexible packaging converters."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra mắt đọc quang học hệ thống chồng màu vi tính và bảo dưỡng bộ phanh từ / loadcell đầu xả cuộn.",
+      "en": "Inspect computer register optical sensors and service unwind magnetic brakes and loadcells."
+    },
+    "sparesNote": "Register sensors, Magnetic brakes/loadcells, Doctor blades, Ink pump kits & Heating elements",
+    "image": "/images/machines/fangbang-els.jpg"
+  },
+  {
+    "id": "kete-ktgp",
+    "group": "cn",
+    "section": "machines-cn",
+    "order": 30,
+    "brand": "Kete Group",
+    "model": "KTGP-ES (ELS) & KTGP-MS (MLS)",
+    "origin": {
+      "vi": "Trung Quốc",
+      "en": "China"
+    },
+    "driveType": "ELS (KTGP-ES) / MLS (KTGP-MS)",
+    "maxSpeed": "250 m/min (Print ~200 m/min)",
+    "webWidth": "850 / 1050 / 1250 / 1350 mm",
+    "repeatRange": "Cylinder Ø120 – Ø300 mm",
+    "colours": "Multi-colour packaging",
+    "tension": "Auto tension control",
+    "summary": {
+      "vi": "Dòng máy kinh tế phổ thông KTGP của Kete có đủ hai phiên bản trục cơ (MS) và trục điện tử (ES), dải đường kính trục Ø120–Ø300 mm.",
+      "en": "Versatile Kete KTGP rotogravure series offered in both Mechanical (MS) and Electronic Shaft (ES) builds up to 250 m/min."
+    },
+    "highlights": {
+      "vi": [
+        "Phiên bản KTGP-ES (trục điện tử ELS) đạt tốc độ cơ khí 250 m/min (tốc độ in thực tế khoảng 200 m/min).",
+        "Phiên bản KTGP-MS (trục cơ MLS) vận hành ở dải 120–250 m/min tối ưu cho xưởng khởi đầu hoặc đơn hàng ngắn.",
+        "Đa dạng khổ màng 850 / 1050 / 1250 / 1350 mm (toàn dải dòng máy 600–1800 mm), đường kính trục Ø120–Ø300 mm.",
+        "Phụ tùng tiêu chuẩn dễ thay thế tại chỗ (trục hơi, bơm mực, dao gạt, van khí nén)."
+      ],
+      "en": [
+        "KTGP-ES (ELS) reaches 250 m/min mechanical speed (~200 m/min print speed).",
+        "KTGP-MS (MLS) spans 120–250 m/min for cost-sensitive and entry-to-mid packaging lines.",
+        "Standard 850 / 1050 / 1250 / 1350 mm web widths (full lineup 600–1800 mm) and Ø120–Ø300 mm cylinders.",
+        "Uses widely available standard air shafts, diaphragm ink pumps, and pneumatic valves."
+      ]
+    },
+    "maintenanceFocus": {
+      "vi": "Kiểm tra dây đai/trục truyền động cơ khí trên bản KTGP-MS và giữ sạch máng mực, bộ lọc bơm trên cả hai phiên bản.",
+      "en": "Inspect mechanical transmission belts/couplings on KTGP-MS and keep ink tray filters clean on all units."
+    },
+    "sparesNote": "Air shafts & chucks, Diaphragm ink pumps, Standard doctor blades, Pneumatic valves & Tension controllers",
+    "image": "/images/machines/kete-ktgp.jpg"
+  }
+]

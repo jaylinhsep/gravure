@@ -1,0 +1,235 @@
+---
+title: "Khắc phục lỗi máy in ống đồng & In cuộn qua Ma trận 12 lỗi phổ biến (Luminite / Lead Lasers)"
+description: "Tài liệu dịch trọn bộ ma trận chẩn đoán 10 nhóm nguyên nhân và 12 lỗi in phổ biến kèm ảnh soi tram Lead Lasers: Dot Gain, Gear Marks, Halo, Feathering, Doughnuts, Skip Out, Misregister, Mottled Image, Filling In, Bridging, Pinholing, Dirty Print."
+lang: "vi"
+slugKey: "common-printing-defects-12"
+order: 13
+section: "operation"
+keywords: "khắc phục lỗi máy in ống đồng, sửa lỗi trên máy in ống đồng, tài liệu kỹ thuật máy in ống đồng, ma trận lỗi in ấn, Lead Lasers, dot gain, misregister, skip out, feathering, filling in"
+ogImage: "/images/manuals/defects12/00-diagnosis-grid.webp"
+sourcePdf: "Luminite Products Corp. — 12 Common Printing Defects & How to Fix Them (20 trang, ảnh Lead Lasers)"
+searchTags:
+  - diagnostic grid
+  - dot gain
+  - gear marks
+  - halo
+  - feathering
+  - doughnuts
+  - skip out
+  - misregister
+  - mottled image
+  - filling in
+  - bridging
+  - pinholing
+  - dirty print
+---
+
+import PdfFigure from '../../../components/PdfFigure.astro';
+
+Cẩm nang **12 Common Printing Defects & How to Fix Them** (kèm bộ ảnh soi kính hiển vi từ **Lead Lasers**) hệ thống hóa phương pháp truy vết chéo **từ hiện tượng thực tế về nguyên nhân gốc** trên dây chuyền in cuộn tốc độ cao (áp dụng trực tiếp cho cả in ống đồng & in flexo bao bì khi chẩn đoán áp lực khe ép, độ nhớt mực, pH, tốc độ sấy và độ đảo trục).
+
+<PdfFigure
+  src="/images/manuals/defects12/00-diagnosis-grid.webp"
+  alt="Ma trận chẩn đoán 12 lỗi in phổ biến đối chiếu với 10 nhóm nguyên nhân kỹ thuật"
+  title="Ma trận Chẩn đoán Lỗi In & Nguyên nhân Gốc (12 Lỗi × 10 Nguyên nhân)"
+  caption="Mỗi vòng tròn cam trên bảng đánh dấu mối tương quan trực tiếp giữa triệu chứng lỗi in và 1 trong 10 thông số máy/mực cần hiệu chỉnh."
+/>
+
+## Bảng đối chiếu nhanh 12 Lỗi × 10 Nguyên nhân kỹ thuật
+
+| Lỗi in | Áp lực (Pressure) | Cơ khí (Mechanics) | Thể tích ô cấp mực | Truyền mực (Transfer) | Độ nhớt (Viscosity) | Độ pH mực | Trương nở (Swelling) | Tốc độ sấy (Drying) | Nhiễm bẩn (Contam.) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Nở điểm tram (Dot Gain)** | ● | ● | ● | ● | ● | | ● | | |
+| **2. Dấu bánh răng (Gear Marks)** | ● | ● | | | | | | | |
+| **3. Viền quầng (Halo)** | ● | | ● | ● | ● | | ● | | |
+| **4. Răng cưa / Nhòe lông (Feathering)** | ● | | | | | | | | |
+| **5. Hạt tram rỗng tâm (Doughnuts)** | ● | | ● | ● | | | ● | | |
+| **6. Mất mực / Nhảy mực (Skip Out)** | ● | ● | ● | ● | ● | | | | |
+| **7. Lệch chồng màu (Misregister)** | ● | ● | | | | | ● | | |
+| **8. Loang vỏ cam (Mottled Image)** | | | | ● | ● | | | ● | |
+| **9. Bít chữ / Lấp khoảng trắng (Filling In)** | ● | | ● | ● | ● | | ● | | ● |
+| **10. Bết cầu tram (Bridging)** | ● | ● | ● | | | | ● | | ● |
+| **11. Lỗ kim (Pinholing)** | | ● | | | ● | ● | | ● | ● |
+| **12. In bẩn đốm (Dirty Print)** | | ● | ● | | ● | ● | | ● | |
+
+---
+
+## Chi tiết 12 lỗi in phổ biến & Hướng dẫn khắc phục
+
+### 1. Nở điểm tram (Dot Gain)
+<PdfFigure
+  src="/images/manuals/defects12/01-dot-gain.webp"
+  alt="Ảnh phóng đại điểm tram đỏ bị nở kích thước Dot Gain (Lead Lasers)"
+  title="Lỗi 1: Nở điểm tram (Dot Gain) — Ảnh Lead Lasers"
+  caption="Kích thước điểm tram in trên màng phình to hơn kích thước thiết kế trên trục khắc."
+/>
+
+* **Triệu chứng:** Điểm tram in thực tế nở to hơn hình khắc gốc, làm sậm hình và bít vùng chuyển tông.
+* **Nguyên nhân:** Áp lực ép quá lớn; khuôn/bản quá dày hoặc trương nở dung môi; sai độ nhớt/thể tích ô cấp mực; cụm ép mòn hoặc lệch; kẹt bọt khí dưới lớp đệm; trục ép cao su hoặc trục khắc bẩn.
+* **Cách khắc phục:** Hạ lực ép xuống ngưỡng tiếp xúc tối thiểu (**kiss print**); dùng bản/đệm mỏng hơn hoặc thay bản bị trương dung môi; giữ chuẩn độ nhớt mực; giảm thể tích ô cấp hoặc tăng mật độ ô tram (LPI); sửa chữa bạc đạn/bánh răng/trục mòn; rửa sạch lô ép và trục in.
+
+---
+
+### 2. Dấu bánh răng (Gear Marks)
+<PdfFigure
+  src="/images/manuals/defects12/02-gear-marks.webp"
+  alt="Ảnh mẫu các sọc ngang đều nhau do lỗi Gear Marks (Lead Lasers)"
+  title="Lỗi 2: Dấu bánh răng (Gear Marks) — Ảnh Lead Lasers"
+  caption="Các vạch song song xuất hiện đều đặn ngang khổ màng theo bước răng cơ khí."
+/>
+
+* **Triệu chứng:** Chuỗi đường sọc song song chạy ngang vật liệu lặp lại theo chu kỳ đều đặn.
+* **Nguyên nhân:** Bánh răng sứt mẻ/sai kích thước; đường kính trục lõi quá nhỏ; lực ép quá mạnh; áp suất mực trong buồng dao gạt quá cao; **độ đảo đồng tâm TIR** vượt dung sai; rung cộng hưởng điện–cơ ở tốc độ chạy.
+* **Cách khắc phục:** Kiểm tra tình trạng bánh răng & đường kính lõi trục; đưa áp lực ép về bình thường; giảm áp buồng mực; cân chỉnh đồng tâm TIR; thay đổi tốc độ máy thoát khỏi vùng cộng hưởng rung; dùng máy [truyền động servo ELS không trục răng](/vi/machines/) cho hàng tram mịn.
+
+---
+
+### 3. Viền quầng (Halo)
+<PdfFigure
+  src="/images/manuals/defects12/03-halo.webp"
+  alt="Ảnh soi lỗi viền quầng Halo tràn mực ra ngoài mép nét in"
+  title="Lỗi 3: Viền quầng (Halo) — Ảnh Lead Lasers"
+  caption="Mực bị ép tràn tạo viền mảnh chạy dọc mép ngoài vùng chữ/nền đậm."
+/>
+
+* **Triệu chứng:** Mực bị đẩy tràn ra ngoài ranh giới mép vùng in trên vật liệu.
+* **Nguyên nhân:** Áp lực ép quá nặng hoặc không đều hai bên; cấp quá nhiều mực; lớp đệm/lô quá cứng; chênh lệch tốc độ giữa trục in và băng màng.
+* **Cách khắc phục:** Cân bằng áp lực đều suốt chiều dài trục; chuyển sang vật liệu đệm/lô mềm hơn; giảm thể tích ô cấp; hiệu chuẩn lại TIR ống lót/trục và đồng bộ tốc độ giữa trục với băng màng.
+
+---
+
+### 4. Tưa lông / Răng cưa mép nét (Feathering)
+<PdfFigure
+  src="/images/manuals/defects12/04-feathering.webp"
+  alt="Ảnh soi kính lúp mép chữ bị tưa răng cưa Feathering (Lead Lasers)"
+  title="Lỗi 4: Mép tưa răng cưa (Feathering) — Ảnh Lead Lasers"
+  caption="Đường biên ký tự xuất hiện các gai mực li ti lởm chởm dưới kính lúp kiểm tra."
+/>
+
+* **Triệu chứng:** Mép xung quanh vùng in bị tưa xơ, không sắc nét.
+* **Nguyên nhân:** Mực đóng cặn quanh điểm tram làm tăng diện tích tiếp xúc; sai áp lực ép; dư mực hoặc mực khô trên bề mặt; tĩnh điện; tốc độ sấy sai; hỗn hợp dung môi không cân đối; bụi vật liệu hoặc sai sức căng bề mặt.
+* **Cách khắc phục:** Chỉnh lại áp lực khe ép; cân bằng tốc độ máy và tốc độ sấy (dùng dung môi chậm nếu khô quá nhanh, luôn đậy nắp máng mực); giữ ổn định độ nhớt không để dung môi bay hơi thất thường; vệ sinh trục & màng; lắp thanh khử tĩnh điện; đo lại chỉ số dyne bề mặt vật liệu.
+
+---
+
+### 5. Hạt tram rỗng tâm / Vòng tròn Donut (Doughnuts)
+<PdfFigure
+  src="/images/manuals/defects12/05-doughnuts.webp"
+  alt="Ảnh hiển vi điểm tram bị khuyết mực ở giữa giống hình vòng Donut (Lead Lasers)"
+  title="Lỗi 5: Hạt tram rỗng tâm (Doughnuts) — Ảnh Lead Lasers"
+  caption="Lòng giữa điểm tram trắng nhạt trong khi vành ngoài đậm tạo hình chiếc vòng nhẫn."
+/>
+
+* **Triệu chứng:** Điểm tram bị bẹp, khuyết tâm giữa giống hình bánh donut hoặc trượt méo hình dạng.
+* **Nguyên nhân:** Lực ép khe nip quá cao; lô ép/đệm quá cứng; độ nhớt mực quá thấp; mực kéo sợi (draw) dài; tốc độ trục lệch tốc độ màng.
+* **Cách khắc phục:** Giảm áp lực ép; dùng vật liệu đệm/lô mềm hơn; tinh chỉnh độ dính/độ nhớt bằng đúng hệ dung môi; kiểm tra đồng bộ tốc độ màng và trục.
+
+---
+
+### 6. Mất mực / Nhảy mực cục bộ (Skip Out)
+<PdfFigure
+  src="/images/manuals/defects12/06-skip-out.webp"
+  alt="Ảnh mẫu lỗi mất mực Skip Out tại vùng chữ trắng trên nền màu"
+  title="Lỗi 6: Mất mực cục bộ (Skip Out) — Ảnh Lead Lasers"
+  caption="Một số vị trí mực truyền rất nhạt hoặc mất hẳn do bọt/rung khe ép hoặc bít ô mực."
+/>
+
+* **Triệu chứng:** Mực trên vật liệu bị nhạt hẳn hoặc mất trắng từng vùng ngẫu nhiên.
+* **Nguyên nhân:** Áp lực tiếp xúc không đều; áp lực ép quá thấp; trục/khuôn nảy (bouncing); không song song hai đầu trạm in; khóa cơ khí trạm in bị rơ; tắc mực khô trong ô cấp; hỏng bạc đạn/bánh răng.
+* **Cách khắc phục:** Cân chỉnh áp lực ép đồng đều và chỉnh song song 2 đầu trục theo chiều ngang; kiểm tra trục, bu-lông, vòng bi, bánh răng xem có mòn/rơ không; siết chặt khóa trạm in; vệ sinh tẩy khô ô khắc bằng hóa chất chuyên dụng.
+
+---
+
+### 7. Lệch chồng màu (Misregister)
+<PdfFigure
+  src="/images/manuals/defects12/07-misregister.webp"
+  alt="Ảnh mẫu các lớp màu C-M-Y-K lệch vị trí gây nhòe hình Misregister"
+  title="Lỗi 7: Lệch chồng màu (Misregister) — Ảnh Lead Lasers"
+  caption="Các màu tách lớp chồng không khớp tọa độ (vượt ngưỡng ± 0.25 mm), khiến chữ nhỏ và biên ảnh bị bóng đôi."
+/>
+
+* **Triệu chứng:** Các màu in đặt sai vị trí tương đối làm ảnh tổng thể bị nhòe mờ hoặc lệch viền.
+* **Nguyên nhân:** Lắp đặt/khóa vị trí trục sai pha; lô bù chồng màu (compensating roller) chưa đặt về tâm; máy lệch tâm; lô dẫn hướng quay sượng/bẩn vòng bi; hư bánh răng truyền động; **nhiệt độ màng quá cao làm giãn màng**; lực căng màng sai.
+* **Cách khắc phục:** Kiểm tra độ chuẩn lắp trục và căn chỉnh thẳng hàng máy; bôi trơn hoặc thay thế [vòng bi lô dẫn hướng](/vi/accessories/#chuck-web-handling); đưa lô bù chồng màu ngang/dọc về giữa rồi chỉnh lại; hiệu chuẩn lực căng màng (xem dải lực căng từng dòng máy tại [Thư viện 20 dòng máy](/vi/machines/)); **hạ nhiệt độ buồng sấy**; đối chiếu [mắt đọc chồng màu BST & chuẩn dung sai ± 0.25 mm](/vi/docs/sig-specifics/).
+
+---
+
+### 8. In loang vỏ cam (Mottled Image)
+<PdfFigure
+  src="/images/manuals/defects12/08-mottled-image.webp"
+  alt="Ảnh mẫu mảng bệt đỏ bị loang lổ vân vỏ cam Mottled Image (Lead Lasers)"
+  title="Lỗi 8: Mảng bệt loang vỏ cam (Mottled Image) — Ảnh Lead Lasers"
+  caption="Màu nền bệt không phẳng mịn mà nổi vân sần nhấp nhô như vỏ cam do truyền mực và thấm ướt kém."
+/>
+
+* **Triệu chứng:** Phổ biến nhất trên các mảng màu bệt: bề mặt lổn nhổn giống vỏ cam, đậm nhạt loang không đều.
+* **Nguyên nhân:** Mực truyền kém hoặc không thấm ướt đều lên vật liệu; độ nhớt hoặc độ đục mực thấp; lô ép bẩn/trầy; tồn dư hóa chất trên trục; bề mặt trục bám cặn.
+* **Cách khắc phục:** Tăng nhẹ áp lực ép phù hợp; chỉnh lại cân bằng dung môi, độ nhớt và độ đục mực; xử lý corona đạt sức căng bề mặt màng; vệ sinh [trục ép cao su](/vi/accessories/#ink-pumps-pneumatics) và tẩy sạch bề mặt trục in; điều chỉnh tăng độ dày màng mực.
+
+---
+
+### 9. Bít chữ nhỏ / Lấp khoảng trắng (Filling In)
+<PdfFigure
+  src="/images/manuals/defects12/09-filling-in.webp"
+  alt="Ảnh phóng đại vùng chữ và tram bị bít lấp mực Filling In (Lead Lasers)"
+  title="Lỗi 9: Bít chữ & Lấp khoảng trống (Filling In) — Ảnh Lead Lasers"
+  caption="Mực thừa tích tụ lấp kín các khe trắng quanh chữ nhỏ và điểm tram mịn."
+/>
+
+* **Triệu chứng:** Mực dư tích tụ tràn vào các khoảng không in, đặc biệt ở chữ nhỏ hoặc vùng tram mịn.
+* **Nguyên nhân:** Chuyển quá nhiều mực; không kiểm soát được **độ pH và độ nhớt**; sai cân bằng dung môi; thiết kế chữ/tram chưa phù hợp; trục/lô lắp sai; bụi giấy hoặc hạt pigment to; mực dư từ trạm trước truyền sang.
+* **Cách khắc phục:** Giảm thể tích ô cấp; tăng áp lực [dao gạt mực](/vi/accessories/#doctor-blades) hoặc độ kín buồng dao; cân bằng tốc độ khô giữa các trạm màu; duy trì **pH và độ nhớt hằng định**, luôn đậy nắp thùng mực; dùng mực hạt pigment nghiền siêu mịn; vệ sinh bơm, ống dẫn và máng mực.
+
+---
+
+### 10. Bết cầu tram (Bridging)
+<PdfFigure
+  src="/images/manuals/defects12/10-bridging.webp"
+  alt="Ảnh hiển vi các hạt tram nối cầu mực với nhau lỗi Bridging"
+  title="Lỗi 10: Bết cầu tram (Bridging) — Ảnh Lead Lasers"
+  caption="Các điểm tram đứng gần nhau bị cầu mực nối dính bất thường làm bệt vùng chuyển sắc."
+/>
+
+* **Triệu chứng:** Các điểm tram tách rời bị dính cầu nối vào nhau bất thường.
+* **Nguyên nhân:** Thể tích ô cấp quá lớn; độ nhớt quá cao; tần số tram quá mịn so với mực; bụi giấy bám trên bề mặt; áp lực quá mạnh.
+* **Cách khắc phục:** Chọn trục có thể tích ô nhỏ hơn hoặc LPI cao hơn; hiệu chỉnh áp lực ép; cân đối tỷ lệ tần số tram giữa trục và hình ảnh; hạ độ nhớt; vệ sinh trục và kiểm tra chất lượng giấy.
+
+---
+
+### 11. Lỗ kim (Pinholing)
+<PdfFigure
+  src="/images/manuals/defects12/11-pinholing.webp"
+  alt="Ảnh mẫu nền đỏ bị các chấm lỗ kim nhỏ không ăn mực Pinholing"
+  title="Lỗi 11: Lỗ kim (Pinholing) — Ảnh Lead Lasers"
+  caption="Màng mực không phủ kín liên tục, chừa lại các lỗ thủng tròn li ti trên nền màu."
+/>
+
+* **Triệu chứng:** Mực không che phủ hết bề mặt vùng in, để lại các lỗ trống nhỏ li ti.
+* **Nguyên nhân:** Mực khô trên trục chưa kịp truyền; màng mực không tạo được lớp liên tục; ô khắc bị mòn hoặc bít bẩn; lô ép bẩn; bề mặt vật liệu gồ ghề/nhiễm dầu từ chối mực.
+* **Cách khắc phục:** Chỉnh độ nhớt mực; tăng độ dày lớp mực; tăng tốc độ máy hoặc dùng dung môi chậm hơn đồng bộ công suất sấy; kiểm tra độ mòn trục in; vệ sinh lô ép; xác nhận lại mức xử lý bề mặt Corona của màng.
+
+---
+
+### 12. In bẩn đốm (Dirty Print)
+<PdfFigure
+  src="/images/manuals/defects12/12-dirty-print.webp"
+  alt="Ảnh mẫu bản in bị các đốm mực lấm tấm Dirty Print (Lead Lasers)"
+  title="Lỗi 12: In bẩn đốm (Dirty Print) — Ảnh Lead Lasers"
+  caption="Các hạt bụi mực khô và đốm lấm tấm bám loang khiến bề mặt sản phẩm mất sạch sẽ."
+/>
+
+* **Triệu chứng:** Xuất hiện các đốm mực khô, cặn lấm tấm làm bản in trông bẩn nhòe.
+* **Nguyên nhân:** Trục/bản bẩn; mực khô kết tủa; cấp dư mực; độ nhớt sai; mực thừa pigment; mực nhiễm bẩn; áp lực lắp đặt không chuẩn.
+* **Cách khắc phục:** Rửa sạch trục và lô; giảm độ nhớt và giữ độ đồng nhất mực; cân lại áp lực *kiss impression* và **áp lực dao gạt mực**; lọc tạp chất mực; dùng extender cân lại lực màu.
+
+---
+
+## Giải pháp phòng ngừa từ công nghệ Ống lót (Sleeves) & Trục chuẩn
+
+Tài liệu nhấn mạnh: phần lớn lỗi **lệch chồng màu (Misregister)**, **độ đảo TIR**, **rung Bouncing** và **Nở điểm tram** bắt nguồn từ lắp đặt khuôn/ống lót không đồng tâm. Việc sử dụng hệ thống **ống lót đàn hồi (Elastomer Sleeves)** hoặc **hệ thống trục khắc không tâm (Shaftless / Air-assist mandrel)** với dung sai TIR cực nhỏ giúp loại bỏ độ rơ lắp đặt, chống biến dạng hóa chất và cho tốc độ lên bài ổn định dài lâu.
+
+---
+
+<div class="callout">
+  <strong>Kết hợp chẩn đoán đa tầng:</strong> Sử dụng bảng ma trận này cùng <a href="/vi/docs/viscosity-gravure-troubleshooting/">28 lỗi độ nhớt NVC</a> và <a href="/vi/docs/eurosac-printing-defects/">17 ảnh mẫu EUROSAC</a> để hình thành bộ chuẩn <strong>sửa lỗi trên máy in ống đồng</strong> toàn diện cho đội ngũ kỹ thuật xưởng.
+</div>

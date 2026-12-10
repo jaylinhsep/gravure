@@ -1,0 +1,84 @@
+{
+  "lang": "en",
+  "diagramKey": "printing-unit",
+  "title": "Single Printing Unit Cross-Section",
+  "subtitle": "Direct ink transfer from low-viscosity ink tray through engraved cells and doctor blade onto the substrate.",
+  "aspectRatio": "16 / 9",
+  "parts": [
+    {
+      "id": "impression-cylinder",
+      "code": "IMP-01",
+      "name": "Impression Cylinder",
+      "zone": "Upper nip assembly",
+      "x": 50.0,
+      "y": 27.0,
+      "summary": "Presses the laminate or film firmly against the engraved printing cylinder so ink transfers cleanly out of every cell.",
+      "specs": [
+        { "label": "Cover material", "value": "Solvent-resistant rubber (NBR / EPDM)" },
+        { "label": "Nip balance", "value": "Symmetric drive-side & operator-side load" }
+      ],
+      "maintenance": "Inspect rubber for glazing, solvent swelling, or nicks; always disengage nip pressure at stops.",
+      "defects": "Uneven nip pressure creates side-to-side density variation or missing halftone dots."
+    },
+    {
+      "id": "substrate-web",
+      "code": "WEB-02",
+      "name": "Substrate / Laminate Web",
+      "zone": "Printing nip path",
+      "x": 27.1,
+      "y": 44.1,
+      "summary": "Continuous roll web passing through the nip between the rubber impression roller and engraved cylinder.",
+      "specs": [
+        { "label": "Print surface", "value": "Outer PE layer or Corona-treated film" },
+        { "label": "Barcode axis", "value": "Oriented parallel to printing direction" }
+      ],
+      "maintenance": "Verify surface energy (dyne level) and keep pre-nip guide rollers free of dried ink.",
+      "defects": "Contaminated or under-treated film causes poor ink adhesion and tape-test failure."
+    },
+    {
+      "id": "doctor-blade",
+      "code": "BLD-03",
+      "name": "Doctor Blade Assembly",
+      "zone": "Cylinder wiping edge",
+      "x": 34.4,
+      "y": 53.3,
+      "summary": "Scrapes surplus ink off the non-printing chrome surface, leaving ink strictly inside the engraved cells.",
+      "specs": [
+        { "label": "Blade angle", "value": "Approx. 55° to 65° contact" },
+        { "label": "Oscillation", "value": "Lateral stroke for uniform wear" }
+      ],
+      "maintenance": "Inspect blade edge prior to run, replace nicked blades immediately, and clean blade holders.",
+      "defects": "Nicked edges or trapped debris cause axial streaks; excessive blade pressure wears chrome prematurely."
+    },
+    {
+      "id": "printing-cylinder",
+      "code": "CYL-04",
+      "name": "Engraved Printing Cylinder",
+      "zone": "Primary image carrier",
+      "x": 50.0,
+      "y": 63.0,
+      "summary": "Chrome-plated copper cylinder engraved with microscopic mirror-image cells that rotate directly through the ink trough.",
+      "specs": [
+        { "label": "Cell geometry", "value": "Variable depth & area per tone" },
+        { "label": "Outer shell", "value": "Hard chrome protective plating" }
+      ],
+      "maintenance": "Flush cells thoroughly with matched solvent immediately after run and apply protective oil in storage.",
+      "defects": "Dried ink inside cells (cell plugging) causes pinholes and broken fine typography."
+    },
+    {
+      "id": "ink-tray",
+      "code": "INK-05",
+      "name": "Ink Tray & Viscosity Loop",
+      "zone": "Station sump",
+      "x": 58.3,
+      "y": 82.6,
+      "summary": "Holds low-viscosity ink for cylinder immersion, paired with continuous pump filtration and viscosity control.",
+      "specs": [
+        { "label": "Viscosity", "value": "Low-viscosity solvent/water ink" },
+        { "label": "Circulation", "value": "Filtered pump loop & solvent dosing" }
+      ],
+      "maintenance": "Keep tray covers seated to curb solvent evaporation and clean ink return mesh filters each job.",
+      "defects": "Overly viscous ink causes whiskering or flooding; overly thin ink washes out solid densities."
+    }
+  ]
+}

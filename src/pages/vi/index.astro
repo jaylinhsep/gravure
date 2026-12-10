@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MachineExplorer from '../../components/MachineExplorer.astro';
+---
+
+<BaseLayout
+  title="Tài Liệu Kỹ Thuật Máy In Ống Đồng | Sửa & Khắc Phục Lỗi — GravureDocs"
+  description="Kho tài liệu kỹ thuật máy in ống đồng chuẩn quốc tế: hướng dẫn sửa lỗi trên máy in ống đồng, khắc phục lỗi bản in kèm ảnh thực tế, tiêu chuẩn SIG V7, 20 dòng máy & phụ kiện."
+  keywords="tài liệu kỹ thuật máy in ống đồng, sửa lỗi trên máy in ống đồng, khắc phục lỗi máy in ống đồng, nguyên lý máy in ống đồng, trục khắc ống đồng, dao gạt mực"
+  lang="vi"
+  currentPath="/vi/"
+  alternateUrl="/en/"
+>
+  <div class="container">
+    <section class="opening-stage">
+      <div class="opening-header">
+        <div class="opening-copy">
+          <h1>
+            <span class="gradient-text">Tài liệu kỹ thuật máy in ống đồng</span> &amp; Mô hình linh kiện
+          </h1>
+          <p>
+            Chọn trực tiếp linh kiện trên sơ đồ để tra thông số vận hành, hướng dẫn <strong>sửa lỗi trên máy in ống đồng</strong>, quy trình bảo trì 20 dòng máy và tiêu chuẩn chế bản SIG V7.
+          </p>
+        </div>
+
+        <a class="btn-primary" href="/vi/docs/operation/">
+          Sửa lỗi máy in ống đồng →
+        </a>
+      </div>
+
+      <MachineExplorer lang="vi" initialKey="press-line" />
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">Tài liệu kỹ thuật máy in ống đồng &amp; Sửa lỗi thực chiến</h2>
+      <p class="section-lead">
+        Tổng hợp toàn bộ tài liệu chuyên ngành đã biên dịch song ngữ Anh–Việt kèm ảnh mẫu hiển vi: từ nguyên lý cấu tạo trục khắc, hệ sấy 3T đến cách <strong>khắc phục lỗi máy in ống đồng</strong> trực tiếp tại chuyền in.
+      </p>
+
+      <div class="module-grid">
+        <a class="module-link" href="/vi/docs/fundamentals/">
+          <div>
+            <h3>Nguyên lý và cấu tạo máy in</h3>
+            <p>Cơ chế truyền mực qua ô khắc lõm, dao gạt, trục ép cao su và cấu trúc 3 lớp thép, đồng, crôm của trục in.</p>
+          </div>
+          <span class="module-arrow">Đọc tài liệu →</span>
+        </a>
+
+        <a class="module-link" href="/vi/docs/gravure-engineering-textbook/">
+          <div>
+            <h3>Giáo trình Kỹ thuật In Ống Đồng (AGPC)</h3>
+            <p>Tài liệu kỹ thuật chuyên sâu: Carbon Tissue, Helio Klischograph, trục đồng 320 µm, dao gạt ESR, lô ép NIPCO &amp; sấy 3T.</p>
+          </div>
+          <span class="module-arrow">Đọc giáo trình →</span>
+        </a>
+
+        <a class="module-link" href="/vi/docs/hell-engraving-service/">
+          <div>
+            <h3>Bảo trì đầu khắc HELL &amp; Lỗi Ringing / Dragging</h3>
+            <p>Quy trình bảo trì đầu khắc Sprint, đo kiểm tĩnh/động DSP và khắc phục lỗi rung kéo cạnh trên trục đồng.</p>
+          </div>
+          <span class="module-arrow">Xem tài liệu HELL →</span>
+        </a>
+
+        <a class="module-link" href="/vi/docs/operation/">
+          <div>
+            <h3>Sửa lỗi trên máy in ống đồng (SOP 5 bước)</h3>
+            <p>Quy trình đứng máy 5 bước chuẩn từ pha độ nhớt mực đến vệ sinh cuối ca kèm bảng xử lý sọc dao, bít tram, lệch màu.</p>
+          </div>
+          <span class="module-arrow">Mở cẩm nang SOP →</span>
+        </a>
+
+        <a class="module-link" href="/vi/docs/viscosity-gravure-troubleshooting/">
+          <div>
+            <h3>Sửa 28 lỗi độ nhớt &amp; dòng mực (Norcross NVC)</h3>
+            <p>Hướng dẫn chẩn đoán 28 lỗi độ nhớt mực, bít ô tram, tách lớp, bọt mực, mắt cá, lem màu và mài mòn lớp crôm.</p>
+          </div>
+          <span class="module-arrow">Tra 28 lỗi mực →</span>
+        </a>
+
+        <a class="module-link" href="/vi/docs/eurosac-printing-defects/">
+          <div>
+            <h3>Khắc phục 17 lỗi in kèm ảnh mẫu (EUROSAC)</h3>
+            <p>Đối chiếu 17 bộ ảnh soi thực tế: In bẩn, Lỗ kim Pinholing, Bết cầu tram, Halo, Bouncing, Ghosting, Scoring &amp; Gear Marks.</p>
+          </div>
+          <span class="module-arrow">Xem 17 ảnh lỗi →</span>
+        </a>
+
+        <a class="module-link" href="/vi/docs/common-printing-defects-12/">
+          <div>
+            <h3>Ma trận 12 lỗi phổ biến (Luminite / Lead Lasers)</h3>
+            <p>Bảng tra chéo 10 nguyên nhân – 12 lỗi in kèm ảnh phóng đại Dot Gain, Feathering, Doughnuts, Skip Out &amp; Misregister.</p>
+          </div>
+          <span class="module-arrow">Mở ma trận lỗi →</span>
+        </a>
+
+        <a class="module-link" href="/vi/docs/sig-specifics/">
+          <div>
+            <h3>Đặc thù tiêu chuẩn SIG V7 &amp; Hình chế bản</h3>
+            <p>Thứ tự 5 trạm màu, mực nhũ, ngưỡng tràn mực 55%–65%, dung sai ± 0.25 mm và bộ <span style="text-decoration: underline;">ảnh chế bản Đúng/Sai V7</span>.</p>
+          </div>
+          <span class="module-arrow">Xem chuẩn SIG V7 →</span>
+        </a>
+
+        <a class="module-link" href="/vi/machines/">
+          <div>
+            <h3>Thư viện 20 dòng máy &amp; 13 nhóm Spare Parts</h3>
+            <p>Hồ sơ kỹ thuật 20 máy (BOBST, W&amp;H, Uteco, Cerutti, Fuji, Beiren, Hsing Wei) liên kết thẳng tới kho phụ kiện Heimann 2024.</p>
+          </div>
+          <span class="module-arrow">Khám phá 20 dòng máy →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">Thông số giới hạn cần nhớ khi đứng máy</h2>
+      <p class="section-lead">
+        Các ngưỡng dung sai và thông số in ống đồng được đối chiếu trực tiếp từ tiêu chuẩn SIG V7 (mã tài liệu I-G-0146-en) và giáo trình kỹ thuật quốc tế.
+      </p>
+
+      <div class="glass-panel table-scroll" style="padding: 8px 20px;">
+        <div class="prose">
+          <table>
+            <thead>
+              <tr>
+                <th>Hạng mục kiểm tra</th>
+                <th>Giá trị chuẩn</th>
+                <th>Ý nghĩa thực tế &amp; Liên kết xử lý</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dung sai chồng màu (Register)</td>
+                <td><code>± 0.25 mm</code></td>
+                <td>Vượt ngưỡng dễ xuất hiện <a href="/vi/docs/common-printing-defects-12/#7-lệch-chồng-màu-misregister">lỗi lệch chồng màu Misregister</a> và hở mép trắng.</td>
+              </tr>
+              <tr>
+                <td>Điểm tram nhỏ nhất / vùng ổn định</td>
+                <td><code>5%</code> / <code>18%</code></td>
+                <td>Dưới 5% không truyền mực; đối chiếu bảng <a href="/vi/docs/sig-designing/">chế bản SIG V7</a>.</td>
+              </tr>
+              <tr>
+                <td>Ngưỡng tràn ô mực (Flooding)</td>
+                <td><code>55% đến 65%</code></td>
+                <td>Tránh trôi tông hoặc <a href="/vi/docs/eurosac-printing-defects/#7-bết-cầu-tram-bridging">bết cầu tram Bridging</a>; kiểm bằng kính soi ở 60%.</td>
+              </tr>
+              <tr>
+                <td>Tổng lượng mực tối đa</td>
+                <td><code>300%</code></td>
+                <td>Bảo đảm sấy khô dung môi qua buồng sấy theo <a href="/vi/docs/gravure-engineering-textbook/">nguyên lý 3T</a>.</td>
+              </tr>
+              <tr>
+                <td>Sai lệch đường hàn dọc</td>
+                <td><code>± 2.0 mm (ngang)</code></td>
+                <td>Chừa vùng an toàn ít nhất <code>2.5 mm</code> tính từ đường nối dọc carton.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

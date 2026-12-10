@@ -1,0 +1,69 @@
+{
+  "lang": "en",
+  "diagramKey": "cylinder-structure",
+  "title": "Engraved Cylinder Structure",
+  "subtitle": "Three-layer construction (Steel core, engraved copper layer, chrome plating) and diamond-stylus cell geometry.",
+  "aspectRatio": "16 / 9",
+  "parts": [
+    {
+      "id": "steel-core",
+      "code": "CYL-ST",
+      "name": "Steel Base Core",
+      "zone": "Structural inner core",
+      "x": 27.6,
+      "y": 42.6,
+      "summary": "Precision-balanced steel cylinder body built to withstand high nip pressures and runout-free rotation at 150 to 300 m/min.",
+      "specs": [
+        { "label": "Role", "value": "Torque & nip load support" },
+        { "label": "Lifecycle", "value": "De-chromed & re-copper plated" }
+      ],
+      "maintenance": "Check total indicator runout (TIR), journal seating, and bearing sleeves before mounting.",
+      "defects": "Bent journals or imbalance create periodic chatter bands and register drift."
+    },
+    {
+      "id": "copper-layer",
+      "code": "CYL-CU",
+      "name": "Copper Engraving Layer & Diamond Stylus",
+      "zone": "Image engraving medium",
+      "x": 48.4,
+      "y": 33.0,
+      "summary": "Thin electroplated copper layer where a diamond-head stylus cuts a mirror image directly from digital prepress separations.",
+      "specs": [
+        { "label": "Standard method", "value": "Electro-mechanical diamond engraving" },
+        { "label": "SIG laser options", "value": "HQH (< 0.20 mm) & XT (< 0.15 mm)" }
+      ],
+      "maintenance": "Polish copper surface to uniform hardness and verify cell depth on cylinder test proofs.",
+      "defects": "Uneven copper hardness alters stylus penetration depth and shifts tonal values."
+    },
+    {
+      "id": "engraved-cells",
+      "code": "CYL-CL",
+      "name": "Engraved Ink Cells",
+      "zone": "Microscopic ink pockets",
+      "x": 50.0,
+      "y": 74.1,
+      "summary": "Microscopic cells meter exact ink volume onto the substrate. Barcodes require ~30 µm line reduction to offset ink spread.",
+      "specs": [
+        { "label": "SIG screen angles", "value": "60/2-130°, 60/0-140°, 60/3-140°" },
+        { "label": "Flooding threshold", "value": "55% to 65% cell overflow range" }
+      ],
+      "maintenance": "Inspect 60% tone proofs with a linen tester to confirm sharp cell walls without uncontrolled bridging.",
+      "defects": "Overflow at 55% to 65% shifts tonal curve; oversized metallic pigments fail to release from screened cells."
+    },
+    {
+      "id": "chrome-layer",
+      "code": "CYL-CR",
+      "name": "Protective Chrome Plating",
+      "zone": "Hard outer wear shell",
+      "x": 70.8,
+      "y": 40.7,
+      "summary": "Applied after engraving to shield soft copper cells from continuous friction against the steel doctor blade.",
+      "specs": [
+        { "label": "Role", "value": "Wear resistance & clean wiping" },
+        { "label": "Re-plating", "value": "Re-chrome when copper shows" }
+      ],
+      "maintenance": "Watch for circumferential score lines or copper show-through on high-volume runs.",
+      "defects": "Worn chrome causes background hazing (scumming) and accelerates cell volume loss."
+    }
+  ]
+}

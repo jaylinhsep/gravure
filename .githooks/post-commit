@@ -1,0 +1,7 @@
+#!/bin/sh
+# Auto-push committed changes to GitHub origin cleanly (non-blocking if offline)
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if git remote get-url origin >/dev/null 2>&1; then
+  echo "[auto-push] Pushing $BRANCH to origin..."
+  GIT_TERMINAL_PROMPT=0 git push -u origin "$BRANCH" || echo "[auto-push] Warning: push failed (offline or auth required). Run 'git push' manually later."
+fi

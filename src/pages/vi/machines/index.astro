@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MachineDirectory from '../../../components/MachineDirectory.astro';
+---
+
+<BaseLayout
+  title="20 Dòng Máy In Ống Đồng Thịnh Hành & Tài Liệu Kỹ Thuật | GravureDocs"
+  description="Thư viện tài liệu kỹ thuật máy in ống đồng gồm 20 model thịnh hành (BOBST, W&H, Uteco, Cerutti, Fuji Kikai, Beiren, Hsing Wei), thông số ELS/MLS, SOP sửa lỗi & phụ tùng."
+  keywords="tài liệu kỹ thuật máy in ống đồng, 20 dòng máy in ống đồng, sửa lỗi trên máy in ống đồng, BOBST MASTER RS 6003, W&H Heliostar, Beiren FR450"
+  lang="vi"
+  currentPath="/vi/machines/"
+  alternateUrl="/en/machines/"
+  breadcrumbs={[
+    { label: 'Tài liệu kỹ thuật máy in ống đồng', href: '/vi/' },
+    { label: '20 Dòng máy in ống đồng' },
+  ]}
+>
+  <div class="container">
+    <section class="opening-stage">
+      <div class="opening-header">
+        <div class="opening-copy">
+          <h1>
+            <span class="gradient-text">Thư viện 20 dòng máy</span> in ống đồng thịnh hành
+          </h1>
+          <p>
+            Sắp xếp khoa học theo 4 phân khu thị trường kèm thông số tốc độ, khổ màng, hệ truyền động ELS/MLS, tài liệu <a href="/vi/docs/operation/">sửa lỗi trên máy in ống đồng</a> và danh mục phụ tùng thay thế.
+          </p>
+        </div>
+
+        <a class="btn-primary" href="/vi/accessories/">
+          Kho Phụ kiện &amp; Spares
+        </a>
+      </div>
+    </section>
+
+    <MachineDirectory lang="vi" />
+  </div>
+</BaseLayout>

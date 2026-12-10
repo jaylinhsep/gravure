@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MachineExplorer from '../../components/MachineExplorer.astro';
+---
+
+<BaseLayout
+  title="GravureDocs | Rotogravure Printing Technical Manuals & Defect Troubleshooting"
+  description="Comprehensive rotogravure technical documentation covering interactive press diagrams, viscosity & macro defect troubleshooting guides, 20 press models, SIG V7 & Heimann accessories."
+  keywords="rotogravure printing technical manual, gravure troubleshooting guide, rotogravure printing defects, Helio Klischograph, doctor blade, NVC viscosity, EUROSAC printing issues"
+  lang="en"
+  currentPath="/en/"
+  alternateUrl="/vi/"
+>
+  <div class="container">
+    <section class="opening-stage">
+      <div class="opening-header">
+        <div class="opening-copy">
+          <h1>
+            <span class="gradient-text">Rotogravure technical manuals</span> &amp; interactive press schematics
+          </h1>
+          <p>
+            Select any assembly directly on the schematic to inspect operating parameters, troubleshoot press defects with real macro photography, and compare 20 rotogravure press handbooks.
+          </p>
+        </div>
+
+        <a class="btn-primary" href="/en/docs/operation/">
+          Troubleshooting Hub →
+        </a>
+      </div>
+
+      <MachineExplorer lang="en" initialKey="press-line" />
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">Core Technical Manuals &amp; Defect Troubleshooting Libraries</h2>
+      <p class="section-lead">
+        Structured engineering references spanning cylinder engraving, doctor blade metallurgy, 3T drying thermodynamics, and visual defect diagnosis across 5 translated manuals.
+      </p>
+
+      <div class="module-grid">
+        <a class="module-link" href="/en/docs/fundamentals/">
+          <div>
+            <h3>Press fundamentals</h3>
+            <p>Intaglio ink metering, doctor blade and impression nip mechanics, and three-layer cylinder construction.</p>
+          </div>
+          <span class="module-arrow">Read basics →</span>
+        </a>
+
+        <a class="module-link" href="/en/docs/gravure-engineering-textbook/">
+          <div>
+            <h3>Gravure Engineering Textbook (AGPC)</h3>
+            <p>Deep engineering reference: Carbon Tissue, Helio Klischograph, 320 µm copper plating, ESR blades, NIPCO &amp; 3T drying.</p>
+          </div>
+          <span class="module-arrow">Read textbook →</span>
+        </a>
+
+        <a class="module-link" href="/en/docs/hell-engraving-service/">
+          <div>
+            <h3>HELL Engraving Service &amp; Ringing/Dragging</h3>
+            <p>Sprint engraving head static &amp; dynamic DSP measurement curves, maintenance workflow, and thermal drift control.</p>
+          </div>
+          <span class="module-arrow">Open HELL guide →</span>
+        </a>
+
+        <a class="module-link" href="/en/docs/operation/">
+          <div>
+            <h3>5-Stage Press SOP &amp; Troubleshooting</h3>
+            <p>Shop-floor runbook from viscosity prep to cylinder wash-up plus fast root-cause remediation matrix.</p>
+          </div>
+          <span class="module-arrow">Read SOP →</span>
+        </a>
+
+        <a class="module-link" href="/en/docs/viscosity-gravure-troubleshooting/">
+          <div>
+            <h3>NVC 28-Defect Viscosity Guide (Norcross)</h3>
+            <p>Diagnose and resolve 28 ink-flow faults: cell plugging, dot skip, fisheyes, foaming, misting, scumming &amp; streaking.</p>
+          </div>
+          <span class="module-arrow">Browse 28 defects →</span>
+        </a>
+
+        <a class="module-link" href="/en/docs/eurosac-printing-defects/">
+          <div>
+            <h3>17 Visual Defect Fixes (EUROSAC)</h3>
+            <p>Real magnified sample plates covering Dirty Printing, Pinholing, Bridging, Halo, Bouncing, Ghosting &amp; Gear Marks.</p>
+          </div>
+          <span class="module-arrow">View 17 plates →</span>
+        </a>
+
+        <a class="module-link" href="/en/docs/common-printing-defects-12/">
+          <div>
+            <h3>12 Common Defects Grid (Lead Lasers)</h3>
+            <p>10-cause diagnosis matrix and macro photos for Dot Gain, Feathering, Doughnuts, Skip Out, Misregister &amp; Filling In.</p>
+          </div>
+          <span class="module-arrow">Open grid →</span>
+        </a>
+
+        <a class="module-link" href="/en/docs/sig-specifics/">
+          <div>
+            <h3>SIG V7 Specifics &amp; Visual Prepress</h3>
+            <p>Five-station colour sequence, metallic ink rules, 55%–65% flooding limits, and Do/Don't prepress plates.</p>
+          </div>
+          <span class="module-arrow">Read SIG V7 →</span>
+        </a>
+
+        <a class="module-link" href="/en/machines/">
+          <div>
+            <h3>20 Press Models &amp; 13 Spare Part Groups</h3>
+            <p>Technical handbooks for 20 presses (BOBST, W&amp;H, Uteco, Cerutti, Fuji, Beiren, Hsing Wei) plus Heimann 2024 spares.</p>
+          </div>
+          <span class="module-arrow">Browse 20 presses →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">Shop-floor reference tolerances</h2>
+      <p class="section-lead">
+        Key production limits compiled from the SIG V7 standard (Document I-G-0146-en) and rotogravure press engineering textbooks.
+      </p>
+
+      <div class="glass-panel table-scroll" style="padding: 8px 20px;">
+        <div class="prose">
+          <table>
+            <thead>
+              <tr>
+                <th>Checkpoint</th>
+                <th>Standard Limit</th>
+                <th>Shop-Floor Impact &amp; Fix Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Register tolerance</td>
+                <td><code>± 0.25 mm</code></td>
+                <td>Drift causes white flashes or <a href="/en/docs/common-printing-defects-12/#7-misregister">Misregister</a> blur.</td>
+              </tr>
+              <tr>
+                <td>First tone / min stable area</td>
+                <td><code>5%</code> / <code>18%</code></td>
+                <td>Follow <a href="/en/docs/sig-designing/">SIG V7 visual prepress rules</a> for smooth vignetting.</td>
+              </tr>
+              <tr>
+                <td>Cell flooding limit</td>
+                <td><code>55% to 65%</code></td>
+                <td>Prevents tone shift and <a href="/en/docs/eurosac-printing-defects/#7-bridging">dot Bridging</a>; inspect 60% proof patches.</td>
+              </tr>
+              <tr>
+                <td>Maximum ink coverage</td>
+                <td><code>300%</code></td>
+                <td>Ensures complete solvent evaporation via <a href="/en/docs/gravure-engineering-textbook/">Three Ts drying</a>.</td>
+              </tr>
+              <tr>
+                <td>Longitudinal seam deviation</td>
+                <td><code>± 2.0 mm (horizontal)</code></td>
+                <td>Keep graphic elements at least <code>2.5 mm</code> clear of the seam connection line.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

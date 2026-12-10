@@ -1,0 +1,596 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  lang: 'vi' | 'en';
+}
+
+const { lang } = Astro.props;
+const taxonomyEntries = await getCollection('accessoryTaxonomy');
+const catalogEntries = await getCollection('accessories');
+
+const taxonomy = taxonomyEntries[0]?.data;
+const domains = [...(taxonomy?.domains ?? [])].sort((a, b) => a.order - b.order);
+const subCategories = [...(taxonomy?.subCategories ?? [])].sort((a, b) => a.order - b.order);
+const catalogs = catalogEntries.map((c) => c.data);
+
+const allItems = catalogs.flatMap((cat) =>
+  cat.items.map((item) => ({
+    ...item,
+    machineId: cat.machineId,
+    brand: cat.brand,
+  }))
+);
+
+const t = lang === 'vi'
+  ? {
+      allDomains: 'Tất cả công đoạn',
+      machineLabel: 'Dòng máy / Hãng',
+      allMachines: 'Tất cả dòng máy',
+      searchLabel: 'Tìm mã hoặc tên linh kiện',
+      searchPlaceholder: 'Ví dụ: A01-0001, dao gạt, PS10...',
+      subCountLabel: 'phân mục chuẩn',
+      itemCountLabel: 'nhóm vật tư / thiết bị',
+      orderCol: 'Mã đặt hàng',
+      nameCol: 'Phụ kiện / Thiết bị & Ứng dụng',
+      machineCol: 'Dòng máy / Trang',
+      specsCol: 'Thông số',
+      emptyMsg: 'Không có phụ kiện nào khớp với bộ lọc hiện tại.',
+      resetBtn: 'Đặt lại bộ lọc',
+    }
+  : {
+      allDomains: 'All stages',
+      machineLabel: 'Machine / Brand',
+      allMachines: 'All machine lines',
+      searchLabel: 'Search code or accessory',
+      searchPlaceholder: 'e.g. A01-0001, doctor blade, SpectroDens...',
+      subCountLabel: 'standard sub-accessories',
+      itemCountLabel: 'accessory groups',
+      orderCol: 'Order No.',
+      nameCol: 'Accessory & Application',
+      machineCol: 'Line / Ref',
+      specsCol: 'Specs',
+      emptyMsg: 'No accessories match the current filter.',
+      resetBtn: 'Reset filters',
+    };
+
+const catalogRootId = `accessories-catalog-${lang}`;
+---
+
+<div class="catalog-root" id={catalogRootId} data-catalog-root>
+  <!-- Filter bar: connected domain tabs + machine select + live search -->
+  <div class="catalog-controls glass-panel">
+    <div class="domain-tabs" role="tablist" aria-label={t.allDomains}>
+      <button type="button" role="tab" class="domain-tab is-active" aria-selected="true" data-domain="all">
+        {t.allDomains}
+      </button>
+      {domains.map((dom) => (
+        <button type="button" role="tab" class="domain-tab" aria-selected="false" data-domain={dom.id}>
+          {dom.title[lang]}
+        </button>
+      ))}
+    </div>
+
+    <div class="filter-inputs">
+      <label class="filter-field">
+        <span>{t.machineLabel}</span>
+        <select data-machine-filter>
+          <option value="all">{t.allMachines} ({catalogs.length})</option>
+          {catalogs.map((cat) => (
+            <option value={cat.machineId}>{cat.brand} — {cat.sourceDoc}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="filter-field filter-search">
+        <span>{t.searchLabel}</span>
+        <input type="search" placeholder={t.searchPlaceholder} data-search-input />
+      </label>
+    </div>
+  </div>
+
+  <!-- Sub-accessory grouped sections -->
+  <div class="domain-sections">
+    {domains.map((dom) => {
+      const domSubs = subCategories.filter((sc) => sc.domain === dom.id);
+      return (
+        <section class="domain-group" data-domain-section={dom.id}>
+          <div class="domain-header">
+            <h2>{dom.title[lang]}</h2>
+            <p>{dom.description[lang]}</p>
+          </div>
+
+          <div class="subcat-stack">
+            {domSubs.map((sub) => {
+              const subItems = allItems.filter((it) => it.subCategory === sub.id);
+              return (
+                <article
+                  class="subcat-block glass-panel"
+                  id={sub.id}
+                  data-subcat={sub.id}
+                  data-sub-domain={sub.domain}
+                >
+                  <div class="subcat-overview">
+                    <div class="subcat-media">
+                      <img
+                        src={sub.image}
+                        alt={sub.title[lang]}
+                        width="640"
+                        height="480"
+                        decoding="async"
+                      />
+                    </div>
+
+                    <div class="subcat-copy">
+                      <h3>{sub.title[lang]}</h3>
+                      <p>{sub.summary[lang]}</p>
+                      <div class="subcat-meta" data-sub-count>
+                        {subItems.length} {t.itemCountLabel}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="table-scroll">
+                    <table class="items-table">
+                      <thead>
+                        <tr>
+                          <th>{t.orderCol}</th>
+                          <th>{t.nameCol}</th>
+                          <th>{t.specsCol}</th>
+                          <th>{t.machineCol}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {subItems.map((item) => {
+                          const searchBlob = `${item.orderNo} ${item.name[lang]} ${item.application[lang]} ${item.brand} ${item.specs.map((s) => `${s.label[lang]} ${s.value}`).join(' ')}`.toLowerCase();
+                          return (
+                            <tr
+                              data-item-row
+                              data-item-machine={item.machineId}
+                              data-item-domain={item.domain}
+                              data-search={searchBlob}
+                            >
+                              <td class="col-order">
+                                <code>{item.orderNo}</code>
+                              </td>
+                              <td class="col-name">
+                                <strong>{item.name[lang]}</strong>
+                                <p>{item.application[lang]}</p>
+                              </td>
+                              <td class="col-specs">
+                                <dl class="item-spec-list">
+                                  {item.specs.map((sp) => (
+                                    <div>
+                                      <dt>{sp.label[lang]}:</dt>
+                                      <dd>{sp.value}</dd>
+                                    </div>
+                                  ))}
+                                </dl>
+                              </td>
+                              <td class="col-machine">
+                                <span>{item.brand}</span>
+                                <small>{item.pageRef}</small>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <div class="empty-state glass-panel" data-empty-state hidden>
+    <p>{t.emptyMsg}</p>
+    <button type="button" class="btn-primary" data-reset-filters>
+      {t.resetBtn}
+    </button>
+  </div>
+</div>
+
+<style>
+  .catalog-root {
+    display: grid;
+    gap: 28px;
+  }
+
+  .catalog-controls {
+    padding: 18px 20px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .domain-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .domain-tab {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+  }
+
+  .domain-tab:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .domain-tab.is-active {
+    background: #eff6ff;
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+
+  .filter-inputs {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    gap: 14px;
+    align-items: end;
+  }
+
+  .filter-field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .filter-field span {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .filter-field select,
+  .filter-field input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+    background: #ffffff;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    transition: border-color 0.18s var(--ease-out);
+  }
+
+  .filter-field select:focus,
+  .filter-field input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+  }
+
+  .domain-sections {
+    display: grid;
+    gap: 44px;
+  }
+
+  .domain-group[hidden] {
+    display: none;
+  }
+
+  .domain-header {
+    margin-bottom: 18px;
+  }
+
+  .domain-header h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .domain-header p {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    max-width: 65ch;
+  }
+
+  .subcat-stack {
+    display: grid;
+    gap: 22px;
+  }
+
+  .subcat-block {
+    padding: 22px;
+    display: grid;
+    gap: 18px;
+    background: #ffffff;
+  }
+
+  .subcat-block[hidden] {
+    display: none;
+  }
+
+  .subcat-overview {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .subcat-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid var(--border-glass);
+  }
+
+  .subcat-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .subcat-copy {
+    display: grid;
+    gap: 8px;
+  }
+
+  .subcat-copy h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .subcat-copy p {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    max-width: 65ch;
+  }
+
+  .subcat-meta {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent-blue);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #ffffff;
+    min-width: 680px;
+  }
+
+  .items-table th,
+  .items-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-glass);
+    vertical-align: top;
+  }
+
+  .items-table th {
+    background: #f1f5f9;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .items-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .items-table tr[hidden] {
+    display: none;
+  }
+
+  .col-order {
+    width: 190px;
+  }
+
+  .col-order code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--accent-blue);
+    display: inline-block;
+  }
+
+  .col-name strong {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .col-name p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .col-specs {
+    width: 240px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item-spec-list {
+    display: grid;
+    gap: 4px;
+  }
+
+  .item-spec-list div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .item-spec-list dt {
+    color: var(--text-muted);
+  }
+
+  .item-spec-list dd {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .col-machine {
+    width: 130px;
+    white-space: nowrap;
+  }
+
+  .col-machine span {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .col-machine small {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .empty-state {
+    padding: 32px;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .empty-state[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .filter-inputs {
+      grid-template-columns: 1fr;
+    }
+
+    .subcat-overview {
+      grid-template-columns: 1fr;
+    }
+
+    .subcat-block {
+      padding: 16px;
+    }
+  }
+</style>
+
+<script define:vars={{ catalogRootId, itemCountLabel: t.itemCountLabel }}>
+  const root = document.getElementById(catalogRootId);
+  if (root) {
+    const domainTabs = root.querySelectorAll('[data-domain]');
+    const machineSelect = root.querySelector('[data-machine-filter]');
+    const searchInput = root.querySelector('[data-search-input]');
+    const domainSections = root.querySelectorAll('[data-domain-section]');
+    const emptyState = root.querySelector('[data-empty-state]');
+    const resetBtn = root.querySelector('[data-reset-filters]');
+
+    let activeDomain = 'all';
+    let activeMachine = 'all';
+    let searchTerm = '';
+
+    const applyFilters = () => {
+      let totalVisibleItems = 0;
+
+      domainSections.forEach((sec) => {
+        const domId = sec.getAttribute('data-domain-section');
+        const domMatches = activeDomain === 'all' || domId === activeDomain;
+        let domVisibleCount = 0;
+
+        sec.querySelectorAll('[data-subcat]').forEach((subBlock) => {
+          let subVisibleCount = 0;
+
+          subBlock.querySelectorAll('[data-item-row]').forEach((row) => {
+            const machineMatch =
+              activeMachine === 'all' ||
+              row.getAttribute('data-item-machine') === activeMachine;
+            const searchBlob = row.getAttribute('data-search') || '';
+            const textMatch = !searchTerm || searchBlob.includes(searchTerm);
+            const showRow = domMatches && machineMatch && textMatch;
+
+            row.hidden = !showRow;
+            if (showRow) {
+              subVisibleCount += 1;
+              domVisibleCount += 1;
+              totalVisibleItems += 1;
+            }
+          });
+
+          const countEl = subBlock.querySelector('[data-sub-count]');
+          if (countEl) {
+            countEl.textContent = `${subVisibleCount} ${itemCountLabel}`;
+          }
+          subBlock.hidden = subVisibleCount === 0;
+        });
+
+        sec.hidden = domVisibleCount === 0;
+      });
+
+      if (emptyState) {
+        emptyState.hidden = totalVisibleItems > 0;
+      }
+    };
+
+    domainTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeDomain = tab.getAttribute('data-domain') || 'all';
+        domainTabs.forEach((t) => {
+          const isCurrent = t === tab;
+          t.classList.toggle('is-active', isCurrent);
+          t.setAttribute('aria-selected', String(isCurrent));
+        });
+        applyFilters();
+      });
+    });
+
+    if (machineSelect) {
+      machineSelect.addEventListener('change', () => {
+        activeMachine = machineSelect.value;
+        applyFilters();
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value.trim().toLowerCase();
+        applyFilters();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        activeDomain = 'all';
+        activeMachine = 'all';
+        searchTerm = '';
+        if (machineSelect) machineSelect.value = 'all';
+        if (searchInput) searchInput.value = '';
+        domainTabs.forEach((t) => {
+          const isAll = t.getAttribute('data-domain') === 'all';
+          t.classList.toggle('is-active', isAll);
+          t.setAttribute('aria-selected', String(isAll));
+        });
+        applyFilters();
+      });
+    }
+  }
+</script>

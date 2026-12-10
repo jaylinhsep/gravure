@@ -1,0 +1,55 @@
+---
+title: "Rotogravure Press Operation & Defect Troubleshooting Hub"
+description: "Five-stage rotogravure press operating SOP and complete defect troubleshooting hub covering doctor blade streaks, cell plugging, misregister, flooding, and blocking."
+lang: "en"
+slugKey: "operation"
+order: 2
+section: "operation"
+keywords: "rotogravure press troubleshooting, gravure printing defects, doctor blade streaking, cell plugging, misregister, ink viscosity control"
+ogImage: "/images/manuals/eurosac/16-scoring-streaking.webp"
+---
+
+This standard operating workflow applies to multi-station industrial rotogravure presses from pre-shift setup through end-of-run cylinder preservation.
+
+## Five-stage press operation workflow
+
+### Stage 1: Pre-run inspection and ink preparation
+* Verify compressed air supply, unwind/rewind air-shaft pressure, dryer exhaust airflow, and static eliminators.
+* Confirm substrate roll specification, check surface treatment (dyne level), and reject reels with edge damage.
+* Adjust ink and solvent blend to target viscosity for planned line speed; start filtered ink recirculation.
+* Clean protective oil or oxidation from engraved cylinders with compatible solvent before mounting.
+
+### Stage 2: Cylinder mounting, doctor blade setup, and webbing
+* Mount cylinders in the specified unit sequence and torque cone chucks evenly to prevent journal runout.
+* Install a fresh doctor blade, set contact angle around 55° to 65° with light uniform pressure, and engage lateral oscillation.
+* Thread the web through tension loadcells, web guide, every printing nip and overhead dryer, and secure onto the rewind core.
+
+### Stage 3: Crawl speed and register calibration
+* Start at crawl speed (20 to 40 m/min), engage balanced impression nip pressure, and bring dryer zones to temperature.
+* Inspect margin register marks and activate automatic optical register tracking between Unit 1 and downstream stations.
+* Pull a first-off sheet to check colour against the approved proof, verify ink adhesion, and scan barcodes.
+
+### Stage 4: Production run monitoring
+* Ramp smoothly to production speed (typically 120 to 250 m/min) once tension, drying, and register stabilize.
+* Check ink viscosity every 20 to 30 minutes and dose solvent to offset evaporation loss.
+* Confirm dried ink film and acceptable residual solvent levels before the web enters the rewinder.
+
+### Stage 5: Ink drain and end-of-shift cleaning
+* Disengage impression rollers and doctor blades, then drain surplus ink into sealed containers.
+* Flush cylinder cells, ink pans, pump lines, and blade holders thoroughly before ink dries inside cells.
+* Store cylinders on dry racks and coat with rust-preventive oil for long-term storage.
+
+## Common defect troubleshooting matrix
+
+| Defect Symptom | Typical Root Cause | Corrective Action |
+| :--- | :--- | :--- |
+| **Axial ink streaks (Doctor blade streaking)** | Nicked blade edge, dried ink particle trapped under blade, or screened metallic ink. | Clean blade holder, fit a fresh [doctor blade](/en/accessories/#doctor-blades), filter ink tray; compare [Scoring / Streaking photos](/en/docs/eurosac-printing-defects/#16-scoring--streaking). |
+| **Colour misregistration** | Unstable web tension, excessive dryer heat stretching film, or fouled register sensors. | Re-balance loadcells, trim dryer heat, clean [BST optical sensors](/en/accessories/#register-drive-electronics); see [Misregister fixes](/en/docs/common-printing-defects-12/#7-misregister). |
+| **White flashes around text** | Register movement exceeds trapping overlap or trapping was omitted in prepress. | Hold station register within ± 0.25 mm; inspect spreading/trapping in [SIG V7 Designing](/en/docs/sig-designing/). |
+| **Cell plugging / Pinholes** | Fast-drying ink curing inside shallow cells at low press speeds. | Add retarder solvent; consult [NVC Viscosity Guide](/en/docs/viscosity-gravure-troubleshooting/#3-cell-plugging-drying-in) and [EUROSAC Pinholing](/en/docs/eurosac-printing-defects/#6-pinholing). |
+| **Cell flooding / Tonal drift** | Low viscosity or halftone screens hitting the 55% to 65% cell overflow zone. | Restore target viscosity, inspect 60% patch, or resolve [Bridging](/en/docs/eurosac-printing-defects/#7-bridging). |
+| **Ink blocking in finished roll** | Retained solvent trapped inside the web combined with excessive rewind tension. | Boost dryer airflow per [3T drying principles](/en/docs/gravure-engineering-textbook/), reduce speed, and soften rewind tension. |
+
+<div class="callout">
+  <strong>Deep-Dive Troubleshooting Libraries:</strong> Inspect all 28 ink-flow remedies in the <a href="/en/docs/viscosity-gravure-troubleshooting/">Norcross NVC Viscosity eGuide</a>, compare 17 macro specimens in the <a href="/en/docs/eurosac-printing-defects/">EUROSAC Visual Guide</a>, or trace root causes in the <a href="/en/docs/common-printing-defects-12/">12 Common Defects Diagnostic Grid</a>.
+</div>

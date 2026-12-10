@@ -1,0 +1,248 @@
+---
+import '../styles/theme.css';
+import GlobalSearch from '../components/GlobalSearch.astro';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  lang: 'vi' | 'en';
+  currentPath?: string;
+  alternateUrl?: string;
+  keywords?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  lang,
+  currentPath = '',
+  alternateUrl,
+  keywords,
+  ogImage = '/images/sig-v7/printing-machine-schema.webp',
+  ogType = 'website',
+  breadcrumbs = [],
+  jsonLd,
+} = Astro.props;
+
+const isVi = lang === 'vi';
+const viHref = isVi ? currentPath || '/vi/' : alternateUrl || '/vi/';
+const enHref = !isVi ? currentPath || '/en/' : alternateUrl || '/en/';
+
+const origin = Astro.site?.origin ?? 'https://gravuredocs.com';
+const canonicalPath = currentPath || (isVi ? '/vi/' : '/en/');
+const canonicalUrl = new URL(canonicalPath, origin).href;
+const viAlternateUrl = new URL(viHref, origin).href;
+const enAlternateUrl = new URL(enHref, origin).href;
+const ogImageUrl = new URL(ogImage, origin).href;
+
+const defaultKeywords = isVi
+  ? 'tài liệu kỹ thuật máy in ống đồng, sửa lỗi trên máy in ống đồng, khắc phục lỗi máy in ống đồng, vận hành máy in ống đồng, trục khắc ống đồng, dao gạt mực'
+  : 'rotogravure printing technical manual, gravure troubleshooting guide, rotogravure printing defects, gravure cylinder, doctor blade';
+
+const navItems = isVi
+  ? [
+      { label: 'Tổng quan', href: '/vi/' },
+      { label: 'Tài liệu kỹ thuật', href: '/vi/docs/fundamentals/' },
+      { label: 'Sửa lỗi máy in', href: '/vi/docs/operation/' },
+      { label: 'SIG V7', href: '/vi/docs/sig-specifics/' },
+      { label: '20 Dòng máy', href: '/vi/machines/' },
+      { label: 'Phụ kiện & Spares', href: '/vi/accessories/' },
+    ]
+  : [
+      { label: 'Overview', href: '/en/' },
+      { label: 'Tech Manuals', href: '/en/docs/fundamentals/' },
+      { label: 'Troubleshooting', href: '/en/docs/operation/' },
+      { label: 'SIG V7', href: '/en/docs/sig-specifics/' },
+      { label: '20 Presses', href: '/en/machines/' },
+      { label: 'Accessories', href: '/en/accessories/' },
+    ];
+
+const schemaList: Record<string, unknown>[] = [];
+
+if (canonicalPath === '/vi/' || canonicalPath === '/en/') {
+  schemaList.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'GravureDocs',
+    url: canonicalUrl,
+    inLanguage: isVi ? 'vi-VN' : 'en-US',
+    description,
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  schemaList.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.label,
+      ...(b.href ? { item: new URL(b.href, origin).href } : {}),
+    })),
+  });
+}
+
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) {
+    schemaList.push(...jsonLd);
+  } else {
+    schemaList.push(jsonLd);
+  }
+}
+---
+
+<!doctype html>
+<html lang={isVi ? 'vi' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords || defaultKeywords} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="vi" href={viAlternateUrl} />
+    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={viAlternateUrl} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="GravureDocs" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={isVi ? 'vi_VN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={isVi ? 'en_US' : 'vi_VN'} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {schemaList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      {isVi ? 'Chuyển đến nội dung chính' : 'Skip to main content'}
+    </a>
+
+    <header class="site-header">
+      <a class="brand" href={isVi ? '/vi/' : '/en/'}>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8.5" r="4.5" stroke="#bfdbfe" stroke-width="1.8" />
+            <circle cx="12" cy="16.5" r="4.5" stroke="#ffffff" stroke-width="1.8" />
+            <path d="M4 12.5H20" stroke="#e0f2fe" stroke-width="1.5" stroke-dasharray="2 2" />
+          </svg>
+        </span>
+        <span>GravureDocs</span>
+      </a>
+
+      <nav class="nav-links" id="primary-nav" aria-label={isVi ? 'Điều hướng chính' : 'Primary navigation'}>
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={currentPath === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="header-actions">
+        <GlobalSearch lang={lang} />
+
+        <div class="lang-switch" role="group" aria-label={isVi ? 'Chọn ngôn ngữ' : 'Language switcher'}>
+          <a href={viHref} class={isVi ? 'active' : ''} hreflang="vi">VI</a>
+          <a href={enHref} class={!isVi ? 'active' : ''} hreflang="en">EN</a>
+        </div>
+
+        <button
+          type="button"
+          class="mobile-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label={isVi ? 'Mở menu' : 'Toggle menu'}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner footer-seo-grid">
+        <div class="footer-col">
+          <p class="footer-brand-note">
+            {isVi
+              ? 'GravureDocs — Kho Tài liệu kỹ thuật máy in ống đồng, hướng dẫn sửa lỗi trên máy in ống đồng, 20 dòng máy và phụ kiện Heimann 2024.'
+              : 'GravureDocs — Rotogravure printing technical manual, press troubleshooting guides, 20 press models, and Heimann 2024 accessories.'}
+          </p>
+        </div>
+        <nav class="footer-seo-links" aria-label={isVi ? 'Liên kết tài liệu kỹ thuật' : 'Technical documentation links'}>
+          {isVi ? (
+            <>
+              <a href="/vi/docs/fundamentals/">Tài liệu kỹ thuật máy in ống đồng</a>
+              <a href="/vi/docs/gravure-engineering-textbook/">Giáo trình kỹ thuật trục khắc &amp; sấy 3T</a>
+              <a href="/vi/docs/operation/">Sửa lỗi trên máy in ống đồng</a>
+              <a href="/vi/docs/eurosac-printing-defects/">Khắc phục lỗi máy in ống đồng</a>
+              <a href="/vi/docs/viscosity-gravure-troubleshooting/">Sửa lỗi theo độ nhớt (NVC)</a>
+              <a href="/vi/docs/common-printing-defects-12/">Ma trận 12 lỗi in phổ biến</a>
+              <a href="/vi/docs/hell-engraving-service/">Bảo trì đầu khắc HELL</a>
+              <a href="/vi/machines/">20 dòng máy in ống đồng</a>
+              <a href="/vi/accessories/">Phụ kiện &amp; Spare Parts</a>
+            </>
+          ) : (
+            <>
+              <a href="/en/docs/fundamentals/">Rotogravure printing technical manual</a>
+              <a href="/en/docs/gravure-engineering-textbook/">Gravure cylinder &amp; 3T drying textbook</a>
+              <a href="/en/docs/operation/">Rotogravure press troubleshooting</a>
+              <a href="/en/docs/eurosac-printing-defects/">17 visual printing defect fixes</a>
+              <a href="/en/docs/viscosity-gravure-troubleshooting/">NVC ink &amp; viscosity troubleshooting</a>
+              <a href="/en/docs/common-printing-defects-12/">12 common defects diagnostic matrix</a>
+              <a href="/en/docs/hell-engraving-service/">HELL engraving head maintenance</a>
+              <a href="/en/machines/">20 rotogravure press models</a>
+              <a href="/en/accessories/">Accessories &amp; Spare Parts</a>
+            </>
+          )}
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector('.mobile-toggle');
+      const nav = document.getElementById('primary-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+          const open = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+    </script>
+  </body>
+</html>

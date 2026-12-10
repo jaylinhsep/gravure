@@ -1,0 +1,484 @@
+---
+import { cartonLayers, fillingSteps } from '../data/sig-v7-process';
+
+interface Props {
+  lang: 'vi' | 'en';
+}
+
+const { lang } = Astro.props;
+const compId = `sig-filling-${lang}`;
+const isVi = lang === 'vi';
+---
+
+<div class="sig-visual-stack" id={compId} data-sig-filling>
+  <!-- Part 1: 5-layer Carton Structure + Converting Path (PDF Page 4) -->
+  <div class="visual-card">
+    <div class="visual-head">
+      <h3>{isVi ? 'Cấu trúc 5 lớp Carton & Tạo phôi Sleeve (Trang 03 PDF)' : '5-Layer Carton Structure & Sleeve Converting (PDF Page 03)'}</h3>
+      <p>{isVi ? 'Dòng chảy từ cuộn bìa thô qua tráng PE/Nhôm, in ống đồng trên lớp PE ngoài đến bế gấp thành phôi.' : 'Laminate flow from raw board through PE/Al barriers, outer PE rotogravure print, creasing, and sleeve dispatch.'}</p>
+    </div>
+
+    <div class="carton-diagram-wrap">
+      <svg viewBox="0 0 920 260" class="sig-svg" role="img" aria-label="SIG 5-layer carton laminate and converting flow">
+        <!-- Grid -->
+        <g stroke="rgba(37, 99, 235, 0.08)" stroke-width="1">
+          <path d="M20 65H900M20 130H900M20 195H900" />
+        </g>
+
+        <!-- Roll + 5 Layers peel diagram -->
+        <circle cx="84" cy="115" r="46" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+        <circle cx="84" cy="115" r="15" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+        <text x="84" y="182" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">RAW BOARD</text>
+
+        <!-- Layer bands -->
+        <path d="M130 78 H290 L315 110 H130 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+        <path d="M130 98 H310 L330 128 H130 Z" fill="#93c5fd" fill-opacity="0.55" stroke="#3b82f6" stroke-width="1.5" />
+        <path d="M130 116 H330 L345 144 H130 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+        <path d="M130 132 H345 L360 158 H130 Z" fill="#bfdbfe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1.5" />
+        <path d="M130 148 H360 L375 174 H130 Z" fill="#f59e0b" fill-opacity="0.45" stroke="#d97706" stroke-width="1.8" />
+
+        <text x="215" y="64" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">PE / AL / PE + GRAVURE PRINT</text>
+
+        <!-- Arrow to converting stages -->
+        <line x1="385" y1="128" x2="425" y2="128" stroke="#1d4ed8" stroke-width="2.5" />
+        <path d="M417 122 L427 128 L417 134" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+
+        <!-- Converting steps: Creasing -> Folding -> Sleeve Dispatch -> SIG Bloc / Fit -->
+        <rect x="435" y="72" width="120" height="112" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+        <rect x="455" y="88" width="80" height="58" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <line x1="475" y1="88" x2="475" y2="146" stroke="#d97706" stroke-dasharray="3 2" />
+        <line x1="515" y1="88" x2="515" y2="146" stroke="#d97706" stroke-dasharray="3 2" />
+        <text x="495" y="168" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">{isVi ? 'Bế & Tạo nếp' : 'Crease & Punch'}</text>
+
+        <line x1="560" y1="128" x2="588" y2="128" stroke="#1d4ed8" stroke-width="2" />
+        <path d="M582 123 L590 128 L582 133" fill="none" stroke="#1d4ed8" stroke-width="2" />
+
+        <rect x="594" y="72" width="120" height="112" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+        <polygon points="632,88 676,88 682,146 626,146" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+        <line x1="654" y1="88" x2="654" y2="146" stroke="#1d4ed8" stroke-width="2" />
+        <text x="654" y="168" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">{isVi ? 'Gấp & Hàn dọc' : 'Fold & Seal'}</text>
+
+        <line x1="718" y1="128" x2="746" y2="128" stroke="#1d4ed8" stroke-width="2" />
+        <path d="M740 123 L748 128 L740 133" fill="none" stroke="#1d4ed8" stroke-width="2" />
+
+        <!-- Formed Carton Box (SIG Bloc / Fit) -->
+        <rect x="752" y="54" width="140" height="150" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+        <polygon points="790,94 834,82 864,94 820,106" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+        <polygon points="790,94 820,106 820,174 790,162" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+        <polygon points="820,106 864,94 864,162 820,174" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" />
+        <text x="822" y="194" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">SIG Bloc / SIG Fit</text>
+      </svg>
+    </div>
+
+    <div class="layers-grid">
+      {cartonLayers.map((layer) => (
+        <div class="layer-item">
+          <div class="layer-num">{layer.order}</div>
+          <div>
+            <strong>{layer.title[lang]}</strong>
+            <p>{layer.detail[lang]}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Part 2: Interactive 9-Step SIG Filling Machine (PDF Page 6) -->
+  <div class="visual-card">
+    <div class="visual-head">
+      <h3>{isVi ? 'Quy trình 9 bước trên máy chiết rót vô trùng SIG (Trang 05 PDF)' : '9-Step Aseptic Filling Process in SIG Machine (PDF Page 05)'}</h3>
+      <p>{isVi ? 'Bấm vào từng trạm số (1 đến 9) trên sơ đồ máy bên dưới để xem chi tiết thao tác.' : 'Select any numbered station (1 to 9) on the machine schematic below to inspect its exact operation.'}</p>
+    </div>
+
+    <div class="machine-stage">
+      <div class="machine-stage-inner">
+        <svg viewBox="0 0 960 440" class="sig-svg" role="img" aria-label="SIG 9-step aseptic filling machine schematic">
+        <!-- Engineering grid -->
+        <g stroke="rgba(37, 99, 235, 0.07)" stroke-width="1">
+          <path d="M30 80H930M30 160H930M30 240H930M30 320H930M30 400H930" />
+        </g>
+
+        <!-- Overhead tanks: Sterile air, H2O2, Product -->
+        <g>
+          <rect x="380" y="34" width="90" height="86" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="425" y="74" text-anchor="middle" fill="#0c4a6e" font-size="12" font-weight="700">STERILE AIR</text>
+          <rect x="480" y="58" width="76" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <text x="518" y="94" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">H₂O₂</text>
+          <path d="M582 32 C582 18 648 18 648 32 V120 H582 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+          <text x="615" y="82" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700">PRODUCT</text>
+          <!-- Supply pipes -->
+          <line x1="470" y1="120" x2="470" y2="232" stroke="#0284c7" stroke-width="2.5" />
+          <line x1="518" y1="120" x2="518" y2="232" stroke="#d97706" stroke-width="2.5" />
+          <line x1="582" y1="120" x2="582" y2="218" stroke="#15803d" stroke-width="2.5" />
+        </g>
+
+        <!-- Machine frame -->
+        <rect x="70" y="186" width="800" height="196" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+
+        <!-- Magazine (1) -->
+        <g class="fill-part" data-fill-target="magazine">
+          <rect x="148" y="148" width="144" height="44" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+          <text x="220" y="138" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">MAGAZINE</text>
+        </g>
+
+        <!-- Mandrel Wheel (2, 3, 4, 5) -->
+        <g>
+          <circle cx="290" cy="296" r="68" fill="#ffffff" stroke="#475569" stroke-width="2.5" />
+          <circle cx="290" cy="296" r="24" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+        </g>
+
+        <!-- Aseptic Tunnel (6A, 6B, 6C, 7, 8) -->
+        <rect x="424" y="218" width="292" height="106" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+        <rect x="434" y="232" width="180" height="78" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-dasharray="4 3" />
+        <text x="524" y="346" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="700">ASEPTIC AREA (6A · 6B · 6C)</text>
+
+        <!-- Individual station targets -->
+        <rect class="fill-part" data-fill-target="extraction" x="296" y="206" width="44" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+        <rect class="fill-part" data-fill-target="bottom-activation" x="242" y="274" width="40" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <rect class="fill-part" data-fill-target="bottom-folding" x="256" y="320" width="44" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+        <rect class="fill-part" data-fill-target="bottom-pressing" x="318" y="314" width="44" height="44" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+
+        <rect class="fill-part" data-fill-target="aseptic-sterile" x="448" y="246" width="42" height="56" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <rect class="fill-part" data-fill-target="aseptic-drying" x="498" y="246" width="42" height="56" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+        <rect class="fill-part" data-fill-target="aseptic-filling" x="558" y="246" width="44" height="56" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+
+        <rect class="fill-part" data-fill-target="top-sealing" x="612" y="246" width="42" height="56" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" />
+        <rect class="fill-part" data-fill-target="top-forming" x="664" y="246" width="42" height="56" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+
+        <!-- Off-conveyor (9) -->
+        <g class="fill-part" data-fill-target="discharge">
+          <path d="M726 266 L836 226 L844 252 L734 292 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+          <rect x="752" y="218" width="24" height="36" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" />
+        </g>
+      </svg>
+
+      {fillingSteps.map((step, idx) => (
+        <button
+          type="button"
+          class={`fill-pin ${idx === 0 ? 'is-active' : ''}`}
+          style={`left: ${step.x}%; top: ${step.y}%;`}
+          data-fill-pin={step.id}
+          aria-label={`${step.num}: ${step.title[lang]}`}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {step.num}
+        </button>
+      ))}
+      </div>
+    </div>
+
+    <!-- Active station readout -->
+    <div class="fill-detail-wrap">
+      {fillingSteps.map((step, idx) => (
+        <div class="fill-detail" data-fill-detail={step.id} hidden={idx !== 0}>
+          <div class="fill-detail-top">
+            <span class="fill-badge">{step.num}</span>
+            <h4>{step.title[lang]}</h4>
+            <span class="fill-stage-name">{step.stage[lang]}</span>
+          </div>
+          <p>{step.detail[lang]}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Compact 1..9 selector pills -->
+    <div class="fill-step-grid">
+      {fillingSteps.map((step, idx) => (
+        <button
+          type="button"
+          class={`fill-step-btn ${idx === 0 ? 'is-active' : ''}`}
+          data-fill-btn={step.id}
+        >
+          <span class="step-num">{step.num}</span>
+          <span class="step-txt">{step.title[lang]}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .sig-visual-stack {
+    display: grid;
+    gap: 24px;
+    margin-block: 24px;
+  }
+
+  .visual-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-glass);
+    background: #f8fafc;
+    display: grid;
+    gap: 16px;
+  }
+
+  .visual-head h3 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+
+  .visual-head p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .carton-diagram-wrap,
+  .machine-stage {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    background: #ffffff;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .machine-stage-inner {
+    position: relative;
+    width: 100%;
+    min-width: 600px;
+  }
+
+  .sig-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .layers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 10px;
+  }
+
+  .layer-item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border-glass);
+    align-items: start;
+  }
+
+  .layer-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: var(--accent-blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .layer-item strong {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .layer-item p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .fill-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    min-width: 28px;
+    height: 28px;
+    padding-inline: 5px;
+    border-radius: 999px;
+    border: 2px solid #1d4ed8;
+    background: #ffffff;
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    transition: transform 0.16s var(--ease-out), background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+  }
+
+  .fill-pin:hover,
+  .fill-pin.is-active {
+    transform: translate(-50%, -50%) scale(1.16);
+    background: #1d4ed8;
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.22);
+    z-index: 4;
+  }
+
+  .machine-stage :global(.fill-part.is-highlighted) {
+    filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.45));
+    stroke: #1d4ed8;
+    stroke-width: 2.5;
+  }
+
+  .fill-detail {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(37, 99, 235, 0.25);
+    display: grid;
+    gap: 8px;
+  }
+
+  .fill-detail[hidden] {
+    display: none;
+  }
+
+  .fill-detail-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .fill-badge {
+    min-width: 28px;
+    height: 28px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    background: var(--accent-blue);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .fill-detail-top h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+
+  .fill-stage-name {
+    margin-left: auto;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  .fill-detail p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .fill-step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 8px;
+  }
+
+  .fill-step-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+    background: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+  }
+
+  .fill-step-btn:hover {
+    border-color: var(--border-strong);
+  }
+
+  .fill-step-btn.is-active {
+    background: #eff6ff;
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    font-weight: 600;
+  }
+
+  .step-num {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .fill-step-btn.is-active .step-num {
+    background: var(--accent-blue);
+    color: #ffffff;
+  }
+
+  .step-txt {
+    line-height: 1.3;
+  }
+
+  @media (max-width: 640px) {
+    .fill-pin {
+      min-width: 22px;
+      height: 22px;
+      font-size: 0.65rem;
+    }
+
+    .visual-card {
+      padding: 14px;
+    }
+  }
+</style>
+
+<script define:vars={{ compId }}>
+  const root = document.getElementById(compId);
+  if (root) {
+    const pins = root.querySelectorAll('[data-fill-pin]');
+    const btns = root.querySelectorAll('[data-fill-btn]');
+    const details = root.querySelectorAll('[data-fill-detail]');
+    const targets = root.querySelectorAll('[data-fill-target]');
+
+    const activate = (id) => {
+      pins.forEach((p) => {
+        const match = p.getAttribute('data-fill-pin') === id;
+        p.classList.toggle('is-active', match);
+        p.setAttribute('aria-pressed', String(match));
+      });
+      btns.forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-fill-btn') === id);
+      });
+      details.forEach((d) => {
+        d.hidden = d.getAttribute('data-fill-detail') !== id;
+      });
+      targets.forEach((t) => {
+        t.classList.toggle('is-highlighted', t.getAttribute('data-fill-target') === id);
+      });
+    };
+
+    pins.forEach((p) =>
+      p.addEventListener('click', () => activate(p.getAttribute('data-fill-pin')))
+    );
+    btns.forEach((b) =>
+      b.addEventListener('click', () => activate(b.getAttribute('data-fill-btn')))
+    );
+  }
+</script>

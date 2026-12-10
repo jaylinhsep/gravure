@@ -1,0 +1,236 @@
+{
+  "domains": [
+    {
+      "id": "pre-press",
+      "order": 1,
+      "title": {
+        "vi": "Pre-Press (Chế bản & Gia công trục)",
+        "en": "Pre-Press (Cylinder Prep & Engraving)"
+      },
+      "description": {
+        "vi": "Hóa chất mạ điện, mài đánh bóng, dao kim cương khắc trục, sửa lỗi bề mặt và thiết bị đo kiểm trục ống đồng.",
+        "en": "Galvanic plating baths, cylinder grinding, diamond engraving styli, plus/minus correction, and cylinder metrology."
+      }
+    },
+    {
+      "id": "press-room",
+      "order": 2,
+      "title": {
+        "vi": "Press Room (Phòng máy in & Vận hành)",
+        "en": "Press Room (Consumables & Inspection)"
+      },
+      "description": {
+        "vi": "Vật tư nối cuộn, dao gạt mực, thiết bị đo màu và dư lượng dung môi, hệ thống vệ sinh màng và đèn chớp soi bản in.",
+        "en": "Flying-splice consumables, doctor blades, press QC analyzers, web/cylinder cleaning systems, and inspection strobes."
+      }
+    },
+    {
+      "id": "spare-parts",
+      "order": 3,
+      "title": {
+        "vi": "Spare Parts (Phụ tùng thay thế theo máy)",
+        "en": "Spare Parts (Press Wear & OEM Assemblies)"
+      },
+      "description": {
+        "vi": "Phụ tùng hao mòn cơ khí, khí nén, bơm mực, trục ép cao su và hệ thống cảm biến điều khiển dùng cho 20 dòng máy in ống đồng.",
+        "en": "Mechanical wear components, pneumatic actuators, ink pumps, impression rollers, and web/register electronics for rotogravure presses."
+      }
+    },
+    {
+      "id": "service",
+      "order": 4,
+      "title": {
+        "vi": "Service (Phân tích & Hiệu chuẩn)",
+        "en": "Service (Lab Analysis & Calibration)"
+      },
+      "description": {
+        "vi": "Phân tích hóa chất bể mạ, kiểm nghiệm nước thải, hiệu chuẩn thiết bị đo và cung cấp máy in ống đồng qua sử dụng.",
+        "en": "Galvanic electrolyte and waste water lab testing, measuring device calibration, and second-hand press commissioning."
+      }
+    }
+  ],
+  "subCategories": [
+    {
+      "id": "galvanic-prep",
+      "domain": "pre-press",
+      "order": 1,
+      "image": "/images/accessories/galvanic-prep.jpg",
+      "title": {
+        "vi": "Tẩy rửa, Mạ Niken / Đồng / Crôm & Tẩy crôm",
+        "en": "Galvanic Baths, Plating & Dechroming"
+      },
+      "summary": {
+        "vi": "Muối tẩy dầu điện phân, dung dịch tách lớp Ballard, điện cực đồng/niken/titan và hóa chất tẩy crôm không ăn mòn đồng.",
+        "en": "Electrolytic degreasing salts, Ballard separating solutions, nickel/copper/chrome anodes, and copper-safe dechroming agents."
+      }
+    },
+    {
+      "id": "surface-finishing",
+      "domain": "pre-press",
+      "order": 2,
+      "image": "/images/accessories/surface-finishing.jpg",
+      "title": {
+        "vi": "Tiện đồng, Mài đá, Đánh bóng & Lọc bể mạ",
+        "en": "Milling, Grinding, Polishing & Filtration"
+      },
+      "summary": {
+        "vi": "Dầu cắt gọt, dao tiện Polishmaster/CFM, đá mài thép/đồng/crôm, phim đánh bóng và lõi lọc PP/than hoạt tính cho bể mạ.",
+        "en": "Cutting oils, Polishmaster/CFM cutters, steel/copper/chrome grinding stones, finishing tapes, and depth filter cartridges."
+      }
+    },
+    {
+      "id": "engraving-tools",
+      "domain": "pre-press",
+      "order": 3,
+      "image": "/images/accessories/engraving-tools.jpg",
+      "title": {
+        "vi": "Khắc cơ điện tử & Đầu kim kim cương",
+        "en": "Electromechanical Engraving & Diamond Styli"
+      },
+      "summary": {
+        "vi": "Dầu trượt đầu khắc, phụ tùng HelioKlischograph và đầu kim kim cương góc 110° đến 140°, dao gạt bavia và đế trượt.",
+        "en": "Engraving sliding oils, HelioKlischograph spares, diamond styli (110° to 140° / 12 kHz / OHIO), burr cutters, and sliding shoes."
+      }
+    },
+    {
+      "id": "cylinder-correction",
+      "domain": "pre-press",
+      "order": 4,
+      "image": "/images/accessories/cylinder-correction.jpg",
+      "title": {
+        "vi": "Sửa lỗi trục (Plus / Minus Correction)",
+        "en": "Cylinder Correction (Plus & Minus)"
+      },
+      "summary": {
+        "vi": "Hóa chất khắc sâu thêm (Plus), mạ bù thu nhỏ điểm tram (Minus), bút chì khắc tay WIDIA, cực than chì và bộ chỉnh lưu 15V.",
+        "en": "Re-etching solutions (Plus), galvanic nickel/copper build-up (Minus), Dalic graphite anodes, correction lacquers, and 15V rectifiers."
+      }
+    },
+    {
+      "id": "prepress-metrology",
+      "domain": "pre-press",
+      "order": 5,
+      "image": "/images/accessories/prepress-metrology.jpg",
+      "title": {
+        "vi": "Thiết bị đo kiểm trục & Soi ô tram",
+        "en": "Pre-Press Cylinder Metrology & Scopes"
+      },
+      "summary": {
+        "vi": "Máy đo độ nhám PS10, đo dày thành siêu âm TN-60, đo độ dày lớp mạ Minitest, đo độ cứng SD-H3 và kính soi tram Check-Master II / WH360.",
+        "en": "Roughness tester PS10, ultrasonic wall gauge TN-60, Minitest plating thickness, SD-H3 hardness tester, and Check-Master II / WH360."
+      }
+    },
+    {
+      "id": "web-splicing",
+      "domain": "press-room",
+      "order": 6,
+      "image": "/images/accessories/web-splicing.jpg",
+      "title": {
+        "vi": "Nối cuộn bay, Ống co bọc lô & Khử tĩnh điện",
+        "en": "Web Splicing, Shrinking Hose & Rotation"
+      },
+      "summary": {
+        "vi": "Keo và băng keo nối cuộn bay Autopaster, tem cảm biến nhôm, ống co bọc lô mực, dây đồng khử tĩnh điện Lametta và cốc đo nhớt Frikmar.",
+        "en": "Autopaster glues and flying-splice tapes, sensor labels, ink roller shrinking hose, Lametta static eliminators, and Frikmar viscosity cups."
+      }
+    },
+    {
+      "id": "doctor-blades",
+      "domain": "press-room",
+      "order": 7,
+      "image": "/images/accessories/doctor-blades.jpg",
+      "title": {
+        "vi": "Dao gạt mực, Dao đỡ & Thước đo góc dao",
+        "en": "Doctor Blades, Backing Blades & Angle Gauges"
+      },
+      "summary": {
+        "vi": "Đủ dòng dao gạt Standard, Lamella, Thép không gỉ, Phủ cứng Coated, Ultra, Wedge 15°, dao nhựa tổng hợp, dao đỡ và thước căn góc.",
+        "en": "Standard, Lamella, Stainless, Coated, Ultra, 15° Wedge, and synthetic doctor blades alongside backing blades and angle setting gauges."
+      }
+    },
+    {
+      "id": "press-qc",
+      "domain": "press-room",
+      "order": 8,
+      "image": "/images/accessories/press-qc.jpg",
+      "title": {
+        "vi": "Đo màu quang phổ, Dung môi & Mã vạch tại máy",
+        "en": "Press-Room QC, Residual Solvent & Barcode Scan"
+      },
+      "summary": {
+        "vi": "Máy đo màu SpectroDens, máy sắc ký khí QFID-100HR đo dư lượng 18 dung môi, máy đo áp lực ép N-5000 và máy quét mã vạch REA PC-SCAN.",
+        "en": "SpectroDens spectro-densitometer, QFID-100HR headspace solvent analyzer, N-5000 pressure gauge, and REA PC-SCAN barcode verifier."
+      }
+    },
+    {
+      "id": "cleaning-strobes",
+      "domain": "press-room",
+      "order": 9,
+      "image": "/images/accessories/cleaning-strobes.jpg",
+      "title": {
+        "vi": "Vệ sinh màng/trục tự động & Đèn chớp soi in",
+        "en": "Web/Cylinder Cleaning & Inspection Strobes"
+      },
+      "summary": {
+        "vi": "Hệ thống hút bụi màng không hóa chất C02-0070, máy rửa trục/linh kiện A02-0039/0040 và đèn chớp LED/Xenon RT Strobe & Rolux 2.0.",
+        "en": "Chemical-free web dust cleaners C02-0070, automated cylinder/parts washers A02-0039/0040, and Rolux 2.0 / RT Strobe LED units."
+      }
+    },
+    {
+      "id": "chuck-web-handling",
+      "domain": "spare-parts",
+      "order": 10,
+      "image": "/images/accessories/chuck-web-handling.svg",
+      "title": {
+        "vi": "Đầu kẹp Safety Chuck, Trục hơi & Khớp quay Rotary Union",
+        "en": "Safety Chucks, Shaftless Cones & Rotary Unions"
+      },
+      "summary": {
+        "vi": "Cụm đầu kẹp trục không tâm, ngàm kẹp, chốt khóa an toàn và khớp nối quay dẫn nước làm mát / dầu gia nhiệt cho lô máy in.",
+        "en": "Shaftless cylinder chucks, locking pins, unwind/rewind air-shaft bladders, and rotary unions for chill rollers and thermal oil drums."
+      }
+    },
+    {
+      "id": "ink-pumps-pneumatics",
+      "domain": "spare-parts",
+      "order": 11,
+      "image": "/images/accessories/ink-pumps-pneumatics.jpg",
+      "title": {
+        "vi": "Bơm mực màng khí nén, Trục ép cao su & Xi lanh khí nén",
+        "en": "Diaphragm Ink Pumps, Impression Rollers & Pneumatics"
+      },
+      "summary": {
+        "vi": "Bộ màng van bơm mực chịu dung môi, trục ép cao su bọc NBR/EPDM, bạc đạn trục ép, phớt xi lanh và van điện từ điều áp.",
+        "en": "Pneumatic double-diaphragm ink pump repair kits, solvent-resistant impression roller sleeves, bearings, cylinder seals, and solenoid valves."
+      }
+    },
+    {
+      "id": "register-drive-electronics",
+      "domain": "spare-parts",
+      "order": 12,
+      "image": "/images/accessories/register-drive-electronics.jpg",
+      "title": {
+        "vi": "Cảm biến chồng màu BST, Chỉnh biên & Hệ truyền động ELS",
+        "en": "Auto-Register Sensors, Web Guides & ELS Servo Spares"
+      },
+      "summary": {
+        "vi": "Mắt đọc chồng màu, cảm biến chỉnh biên siêu âm/quang học, đèn LED soi màng, thanh khử tĩnh điện ESA và mô-đun servo trục điện tử.",
+        "en": "BST/Eltromat register & edge sensors, PowerScope camera modules, ESA electrostatic assist bars, and Siemens/B&R ELS servo components."
+      }
+    },
+    {
+      "id": "lab-service",
+      "domain": "service",
+      "order": 13,
+      "image": "/images/accessories/lab-service.jpg",
+      "title": {
+        "vi": "Phân tích bể mạ, Hiệu chuẩn & Máy qua sử dụng",
+        "en": "Lab Analyses, Calibration & Pre-Owned Presses"
+      },
+      "summary": {
+        "vi": "Phân tích điện giải đồng/crôm và nước thải theo quy chuẩn, dịch vụ sửa chữa/hiệu chuẩn/cho thuê máy đo và lắp đặt máy in ống đồng cũ.",
+        "en": "Copper/chrome electrolyte and wastewater lab testing, on-site device calibration/rental, and turnkey used press relocation."
+      }
+    }
+  ]
+}

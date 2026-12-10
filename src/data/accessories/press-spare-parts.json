@@ -1,0 +1,148 @@
+{
+  "machineId": "rotogravure-press-spares",
+  "brand": "Multi-Brand Press Spares (20 Models)",
+  "catalogTitle": {
+    "vi": "Phụ tùng thay thế & Cụm thiết bị OEM cho 20 dòng máy in ống đồng",
+    "en": "Wear Parts & OEM Subsystem Spares Across 20 Rotogravure Press Models"
+  },
+  "sourceDoc": "OEM Sub-System & Press Maintenance Reference",
+  "summary": {
+    "vi": "Tổng hợp các cụm phụ tùng hao mòn và thiết bị phụ trợ dùng chung/đặc thù trên các dòng máy BOBST, W&H, Uteco, Comexi, Cerutti, Fuji Kikai, SAM, Hsing Wei, Worldly, Pelican, UFLEX, Shaanxi Beiren, Songde, Fangbang và Kete. Lưu ý: mã đặt hàng chính xác của hãng OEM cần đối chiếu theo số serial máy.",
+    "en": "Core wear parts and third-party subsystem spares deployed across BOBST, W&H, Uteco, Comexi, Cerutti, Fuji Kikai, SAM, Hsing Wei, Worldly, Pelican, UFLEX, Shaanxi Beiren, Songde, Fangbang, and Kete presses. Exact OEM part numbers are matched by machine serial number."
+  },
+  "items": [
+    {
+      "id": "sp-safety-chuck",
+      "domain": "spare-parts",
+      "subCategory": "chuck-web-handling",
+      "orderNo": "OEM by Chuck Size (Shaftless / Unwind)",
+      "pageRef": "Unwind / Unit",
+      "name": {
+        "vi": "Cụm đầu kẹp trục không tâm & Safety Chuck (Ngàm kẹp, Chốt khóa, Bạc đạn)",
+        "en": "Shaftless Cylinder Chucks & Unwind Safety Chucks (Jaws, Pins, Bearings)"
+      },
+      "application": {
+        "vi": "Kẹp định tâm trục khắc không dùng cốt xuyên trên các máy ELS tốc độ cao (BOBST RS 5003/6003, W&H HELIOSTAR II, Uteco Next 450, Beiren FR450ELS, Hsing Wei ELS). Hạng mục thay thế gồm ngàm kẹp, chốt khóa khí nén, lò xo và vòng bi đầu trục.",
+        "en": "Locks and drives shaftless cylinders and unwind/rewind reels on ELS presses (BOBST RS 5003/6003, W&H HELIOSTAR II, Uteco Next 450, Beiren FR450ELS). Wear items include locking jaws, pneumatic pins, springs, and drive flanges."
+      },
+      "specs": [
+        { "label": { "vi": "Cơ cấu truyền động", "en": "Actuation" }, "value": "Pneumatic / Mechanical lock" },
+        { "label": { "vi": "Dòng máy áp dụng", "en": "Press fit" }, "value": "All Shaftless ELS & Turret Unwinds" }
+      ]
+    },
+    {
+      "id": "sp-rotary-union",
+      "domain": "spare-parts",
+      "subCategory": "chuck-web-handling",
+      "orderNo": "OEM by Media & Thread (Water / Oil / Air)",
+      "pageRef": "Chill / Dryer",
+      "name": {
+        "vi": "Khớp nối quay Rotary Union & Bộ phớt than chì làm mát lô",
+        "en": "Rotary Unions & Carbon Seal Repair Kits (Water, Thermal Oil, Air)"
+      },
+      "application": {
+        "vi": "Cấp nước lạnh vào lô làm mát (Chill roller) sau buồng sấy hoặc dẫn dầu gia nhiệt trên các dòng máy BOBST, Comexi R2, Uteco Next 450, Beiren FR350/450ELS. Thay định kỳ vòng đệm carbon, phớt cơ khí và bộ O-ring chống rò rỉ.",
+        "en": "Transfers cooling water into chill rollers or thermal oil into heating drums on BOBST, Comexi R2, Uteco, and Beiren lines. Replace carbon seal rings, mechanical seals, springs, and O-ring kits."
+      },
+      "specs": [
+        { "label": { "vi": "Môi chất dẫn", "en": "Media" }, "value": "Chilled water / Thermal oil / Air" },
+        { "label": { "vi": "Hao mòn chính", "en": "Key wear parts" }, "value": "Carbon seal rings & O-rings" }
+      ]
+    },
+    {
+      "id": "sp-ink-pump-kit",
+      "domain": "spare-parts",
+      "subCategory": "ink-pumps-pneumatics",
+      "orderNo": "Diaphragm Kit (Solvent / Water-based)",
+      "pageRef": "Inking System",
+      "name": {
+        "vi": "Bộ màng bơm mực khí nén kép & Van bi một chiều",
+        "en": "Pneumatic Double-Diaphragm Ink Pump & Check Valve Kits"
+      },
+      "application": {
+        "vi": "Tuần hoàn mực liên tục từ thùng mực lên máng mực ở tất cả 20 dòng máy (tương thích cả hệ mực dung môi và gốc nước như trên BOBST MPI/HSM, Comexi R2, Fuji Kikai, Beiren, Songde, Kete). Thay bộ màng PTFE/Viton, van bi, phớt và ống dẫn chịu dung môi.",
+        "en": "Circulates solvent or water-based ink between ink tank and pan across all 20 press models (including BOBST MPI/HSM, Comexi R2, Fuji Kikai, Beiren, Kete). Replace PTFE diaphragms, check balls, O-rings, and hoses."
+      },
+      "specs": [
+        { "label": { "vi": "Vật liệu màng chịu dung môi", "en": "Diaphragm" }, "value": "PTFE / Solvent-resistant elastomer" },
+        { "label": { "vi": "Phạm vi sử dụng", "en": "Scope" }, "value": "All 20 rotogravure models" }
+      ]
+    },
+    {
+      "id": "sp-impression-roller",
+      "domain": "spare-parts",
+      "subCategory": "ink-pumps-pneumatics",
+      "orderNo": "Custom Width & Shore Hardness",
+      "pageRef": "Printing Unit",
+      "name": {
+        "vi": "Trục ép cao su (Impression Roller Sleeve), Bạc đạn & Ngõng trục",
+        "en": "Impression Roller Rubber Sleeves, Bearings & Core Journals"
+      },
+      "application": {
+        "vi": "Bọc cao su chịu dung môi/ESA ép băng màng vào trục khắc (khổ 600–1680 mm tùy dòng máy như Cerutti R98X, W&H HELIOSTAR II, Pelican Solomark, Hsing Wei, Worldly). Thay mới hoặc mài phục hồi khi cao su bị chai cứng, phồng dung môi hoặc rỗ mặt.",
+        "en": "Solvent/ESA-grade rubber roller sleeve pressing web onto engraved cylinder (600–1680 mm widths across Cerutti, W&H, Pelican, Hsing Wei, Worldly). Re-grind or re-cover upon glazing, swelling, or scoring."
+      },
+      "specs": [
+        { "label": { "vi": "Khổ rộng phổ biến", "en": "Width range" }, "value": "600 mm – 1680 mm (by model)" },
+        { "label": { "vi": "Linh kiện đi kèm", "en": "Associated parts" }, "value": "Precision bearings & journals" }
+      ]
+    },
+    {
+      "id": "sp-pneumatic-blade-clamp",
+      "domain": "spare-parts",
+      "subCategory": "ink-pumps-pneumatics",
+      "orderNo": "Pneumatic Seals & Quick-Lock Clamps",
+      "pageRef": "Nip & Blade",
+      "name": {
+        "vi": "Bộ phớt xi lanh khí nén ép lô, Kẹp giữ dao gạt & Van điện từ",
+        "en": "Pneumatic Nip Cylinder Seal Kits, Blade Clamps & Solenoid Valves"
+      },
+      "application": {
+        "vi": "Điều khiển lực ép trục cao su, đóng mở nhanh ngàm kẹp dao gạt mực và khóa đầu trục. Gồm bộ phớt piston, cảm biến hành trình từ (reed switch), kẹp thay nhanh dao gạt và van điều áp khí nén.",
+        "en": "Actuates impression nip load, doctor blade engagement, and chuck locking. Includes cylinder seal kits, piston rings, reed switches, quick-lock blade holders, and miniature air regulators."
+      },
+      "specs": [
+        { "label": { "vi": "Cụm tác động", "en": "Actuated zones" }, "value": "Impression nip, blade holder, chucks" },
+        { "label": { "vi": "Hao mòn định kỳ", "en": "Wear items" }, "value": "Seal kits, reed sensors, clamps" }
+      ]
+    },
+    {
+      "id": "sp-bst-register-guide",
+      "domain": "spare-parts",
+      "subCategory": "register-drive-electronics",
+      "orderNo": "BST EKR / PowerScope / Register Head",
+      "pageRef": "Web & Register",
+      "name": {
+        "vi": "Cảm biến chồng màu, Chỉnh biên Web Guide BST & Đèn LED soi màng",
+        "en": "BST Eltromat Register Heads, Edge Sensors & PowerScope Inspection"
+      },
+      "application": {
+        "vi": "Tích hợp phổ biến trên Comexi R2, UFLEX, Pelican, Shaanxi Beiren và nhiều máy Châu Á/Châu Âu để giữ sai số chồng màu ± 0.1 mm và dẫn biên cuộn màng. Phụ tùng gồm mắt đọc siêu âm/quang học, bộ truyền động chỉnh biên, thanh đèn LED và camera kiểm tra.",
+        "en": "Widely fitted on Comexi R2, UFLEX, Pelican, Beiren, and European lines for ± 0.1 mm register and web guiding. Spares include ultrasonic/optical edge sensors, motorized actuators, LED bars, and CCD camera optics."
+      },
+      "specs": [
+        { "label": { "vi": "Độ chính xác chồng màu", "en": "Register target" }, "value": "≤ ± 0.1 mm (ELS lines)" },
+        { "label": { "vi": "Hãng tích hợp phổ biến", "en": "Common OEM" }, "value": "BST eltromat / Enulec ESA" }
+      ]
+    },
+    {
+      "id": "sp-els-servo-trolley",
+      "domain": "spare-parts",
+      "subCategory": "register-drive-electronics",
+      "orderNo": "Siemens SIMOTION / B&R ACOPOS / Trolley",
+      "pageRef": "ELS Drive",
+      "name": {
+        "vi": "Cụm truyền động trục điện tử (ELS Servo), Loadcell lực căng & Trolley",
+        "en": "ELS Direct-Drive Servo Modules, Tension Loadcells & Trolley Connectors"
+      },
+      "application": {
+        "vi": "Thay thế trực tiếp trên các dòng máy trục điện tử như Comexi R2 (Siemens SIMOTION), Shaanxi Beiren FR350/450ELS (B&R / ABB), BOBST Flex Trolley và Hsing Wei/Worldly ELS. Gồm cảm biến lực căng loadcell, encoder góc pha trục, cáp servo và đầu nối nhanh xe đẩy mực.",
+        "en": "Core automation spares for ELS platforms including Comexi R2 (Siemens SIMOTION), Beiren FR350/450ELS (B&R / ABB), BOBST Flex Trolley, and Hsing Wei ELS: tension loadcells, rotary encoders, and trolley quick-couplings."
+      },
+      "specs": [
+        { "label": { "vi": "Nền tảng điều khiển", "en": "Drive platforms" }, "value": "Siemens SIMOTION / B&R / ABB" },
+        { "label": { "vi": "Phản hồi lực căng", "en": "Tension feedback" }, "value": "Non-contact dancer / Loadcell" }
+      ]
+    }
+  ]
+}
