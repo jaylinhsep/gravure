@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-const siteUrl = 'https://gravuredocs.com';
+const siteUrl = 'https://m.mucinbaobi.com';
 
 const staticPairs = [
   { vi: '/vi/', en: '/en/', priority: '1.0' },

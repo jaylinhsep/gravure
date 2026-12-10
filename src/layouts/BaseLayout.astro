@@ -37,7 +37,7 @@ const isVi = lang === 'vi';
 const viHref = isVi ? currentPath || '/vi/' : alternateUrl || '/vi/';
 const enHref = !isVi ? currentPath || '/en/' : alternateUrl || '/en/';
 
-const origin = Astro.site?.origin ?? 'https://gravuredocs.com';
+const origin = Astro.site?.origin ?? 'https://m.mucinbaobi.com';
 const canonicalPath = currentPath || (isVi ? '/vi/' : '/en/');
 const canonicalUrl = new URL(canonicalPath, origin).href;
 const viAlternateUrl = new URL(viHref, origin).href;

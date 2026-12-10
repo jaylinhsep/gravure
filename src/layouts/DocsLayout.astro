@@ -76,14 +76,16 @@ const breadcrumbs = [
   { label: title },
 ];
 
+const siteOrigin = Astro.site?.origin ?? 'https://m.mucinbaobi.com';
+
 const techArticleSchema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline: title,
   description,
   inLanguage: lang === 'vi' ? 'vi-VN' : 'en-US',
-  mainEntityOfPage: `https://gravuredocs.com${currentPath}`,
-  ...(ogImage ? { image: `https://gravuredocs.com${ogImage}` } : {}),
+  mainEntityOfPage: `${siteOrigin}${currentPath}`,
+  ...(ogImage ? { image: `${siteOrigin}${ogImage}` } : {}),
   publisher: {
     '@type': 'Organization',
     name: 'GravureDocs',

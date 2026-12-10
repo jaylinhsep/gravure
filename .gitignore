@@ -15,3 +15,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Cloudflare Wrangler cache & secrets
+.wrangler/
+.dev.vars*
