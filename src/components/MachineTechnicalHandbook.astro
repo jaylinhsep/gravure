@@ -401,6 +401,8 @@ const rootId = `handbook-${machineId}-${lang}`;
     margin-block: 24px 32px;
     display: grid;
     gap: 28px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .mhb-jumpbar {
@@ -430,6 +432,8 @@ const rootId = `handbook-${machineId}-${lang}`;
   .mhb-section {
     display: grid;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .mhb-h2 {
@@ -687,6 +691,8 @@ const rootId = `handbook-${machineId}-${lang}`;
     display: grid;
     gap: 12px;
     align-content: start;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .mhb-box h3 {
@@ -731,6 +737,8 @@ const rootId = `handbook-${machineId}-${lang}`;
     color: var(--text-primary);
     font-weight: 600;
     text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .mhb-tension-track {
@@ -852,7 +860,7 @@ const rootId = `handbook-${machineId}-${lang}`;
     .mhb-stage-grid,
     .mhb-params-grid,
     .mhb-ts-card {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .mhb-table-dl div {

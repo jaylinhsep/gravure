@@ -48,17 +48,20 @@ html {
   font-size: 16px;
   line-height: 1.6;
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
   min-height: 100vh;
+  max-width: 100%;
   background:
     radial-gradient(ellipse 80% 50% at 18% -10%, rgba(56, 189, 248, 0.16), transparent 65%),
     radial-gradient(ellipse 65% 45% at 85% 6%, rgba(37, 99, 235, 0.1), transparent 60%),
     linear-gradient(180deg, #ffffff 0%, #f8fafc 55%, #f1f5f9 100%);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -452,6 +455,9 @@ button {
 .prose {
   font-size: var(--text-body);
   color: var(--text-secondary);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .prose > * + * {
@@ -501,7 +507,9 @@ button {
   border-radius: 6px;
   background: rgba(37, 99, 235, 0.08);
   color: var(--accent-blue);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .table-scroll {
@@ -582,21 +590,60 @@ button {
 
 @media (max-width: 960px) {
   .docs-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
   .docs-sidebar {
     position: static;
+    min-width: 0;
+    max-width: 100%;
   }
 }
 
 @media (max-width: 640px) {
   .module-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding-inline: 12px;
+  }
+
+  .page-shell {
+    padding-top: 84px;
+    padding-bottom: 48px;
+  }
+
+  .docs-article {
+    padding: 18px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .prose table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose table th,
+  .prose table td {
+    min-width: 110px;
+    white-space: normal;
+  }
+
+  .prose table th:first-child,
+  .prose table td:first-child {
+    min-width: 150px;
+  }
+
+  .seo-hub {
+    padding: 16px 14px;
+  }
   .site-header {
     top: 10px;
     width: calc(100% - 20px);
@@ -657,10 +704,6 @@ button {
 
   .header-cta {
     display: none;
-  }
-
-  .docs-article {
-    padding: 20px;
   }
 }
 
